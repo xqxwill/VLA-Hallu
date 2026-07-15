@@ -1,0 +1,7 @@
+*.pth
+*.pt
+*.tar
+*.h5
+*.part*
+PointWorld-DROID-subset/
+pointworld_droid_subset_restored/

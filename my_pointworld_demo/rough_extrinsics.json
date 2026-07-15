@@ -1,0 +1,25 @@
+{
+  "assumption": {
+    "world_frame": "xarm_base",
+    "unit": "meter",
+    "cam0": "left tripod camera in the layout photo",
+    "cam1": "front-right tripod camera in the layout photo",
+    "note": "This is a rough manually estimated extrinsic only for qualitative visualization."
+  },
+  "cam0": {
+    "T_base_cam": [
+      [-0.9557, -0.1973,  0.2184,  0.1500],
+      [-0.2943,  0.6407, -0.7092,  0.4500],
+      [ 0.0000, -0.7420, -0.6703,  0.4500],
+      [ 0.0000,  0.0000,  0.0000,  1.0000]
+    ]
+  },
+  "cam1": {
+    "T_base_cam": [
+      [ 0.7844,  0.3278, -0.5266,  0.5500],
+      [ 0.6202, -0.4145,  0.6659, -0.3000],
+      [ 0.0000, -0.8490, -0.5285,  0.3500],
+      [ 0.0000,  0.0000,  0.0000,  1.0000]
+    ]
+  }
+}

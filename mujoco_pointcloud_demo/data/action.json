@@ -1,0 +1,262 @@
+{
+  "action_type": "joint_trajectory",
+  "robot": "franka_panda",
+  "unit": "rad",
+  "num_steps": 11,
+  "joint_names": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7"
+  ],
+  "joint_positions": [
+    [
+      0.022105746818945064,
+      0.8143352123273878,
+      0.8978541652117128,
+      -1.9169747150104435,
+      0.48156465108123575,
+      2.891101055677308,
+      0.3879912415088754
+    ],
+    [
+      0.2320333485691093,
+      0.703753963849518,
+      0.6942010582359481,
+      -1.903799718379931,
+      0.6154715089532095,
+      2.932932687291788,
+      0.6162580316952195
+    ],
+    [
+      1.4652541948562114,
+      0.6362403522607898,
+      -0.37903395249603944,
+      -2.052277464345379,
+      0.9782775017379859,
+      3.194331170660839,
+      1.5635659128144654
+    ],
+    [
+      0.6462159260501018,
+      0.5263449639581118,
+      0.43284473397608564,
+      -2.188973252653406,
+      0.7474360205776205,
+      3.109596176875397,
+      0.7290693596645755
+    ],
+    [
+      1.0733815414299048,
+      0.5239635673757971,
+      0.10504210541449749,
+      -2.1780553902925686,
+      1.001702003914519,
+      3.2506091624065787,
+      1.080435734998564
+    ],
+    [
+      0.7463901029644637,
+      0.5055066825481378,
+      0.49786960334538266,
+      -2.337253103270614,
+      0.8594973484343733,
+      3.444424381455062,
+      1.1302334584878486
+    ],
+    [
+      0.853114893268551,
+      0.5585746796579115,
+      0.4907861537646566,
+      -2.3848339095434508,
+      0.9853968081574594,
+      3.6525906407366016,
+      1.2755982824869911
+    ],
+    [
+      1.049915485080623,
+      0.5356493860002882,
+      0.2978478710653009,
+      -2.5541903985174925,
+      0.6561393598484163,
+      3.7525,
+      1.6912639564077876
+    ],
+    [
+      1.251863924432642,
+      0.49911204832088696,
+      0.23627874752136932,
+      -2.630291604605389,
+      0.7526152320398709,
+      3.7525,
+      1.807702822813768
+    ],
+    [
+      1.5512102269107853,
+      0.5022807743705107,
+      0.12196457031225136,
+      -2.6322579240657378,
+      0.8967806498051434,
+      3.7525,
+      1.8741071436054844
+    ],
+    [
+      1.679133669041356,
+      0.5153961918576133,
+      0.1470039647171049,
+      -2.5801696501318974,
+      1.075382884096913,
+      3.737934133321108,
+      1.8182195219464417
+    ]
+  ],
+  "gripper_positions": [
+    0.0,
+    0.04,
+    0.0,
+    0.04,
+    0.04,
+    0.04,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "description": "Move the robot arm from above the blue plate toward the red plate.",
+  "notes": {
+    "source_action_type": "absolute_end_effector_trajectory",
+    "source_coordinate_frame": "robot_base",
+    "source_num_steps": 50,
+    "selected_source_indices": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      24,
+      29,
+      34,
+      39,
+      44,
+      49
+    ],
+    "gripper_threshold": 0.5,
+    "open_width_m": 0.04,
+    "closed_width_m": 0.0,
+    "initial_joint_solution": [
+      0.2625815793992301,
+      0.6075319981758337,
+      0.41433155770244223,
+      -1.7962746084940844,
+      0.2603306599200545,
+      2.5907060940012796,
+      0.8413220076721019
+    ],
+    "ik_failed_waypoints": 0,
+    "ik_diagnostics": [
+      {
+        "output_step": 0,
+        "source_step": 0,
+        "success": true,
+        "position_error_m": 1.9459048974811106e-05,
+        "orientation_error_rad": 1.7088835682869448e-05,
+        "raw_gripper": 0.019171178340911865,
+        "gripper_open": false
+      },
+      {
+        "output_step": 1,
+        "source_step": 5,
+        "success": true,
+        "position_error_m": 9.753728879400268e-06,
+        "orientation_error_rad": 3.580678692385973e-05,
+        "raw_gripper": 0.9783040285110474,
+        "gripper_open": true
+      },
+      {
+        "output_step": 2,
+        "source_step": 10,
+        "success": true,
+        "position_error_m": 7.844071736460054e-05,
+        "orientation_error_rad": 0.00035330586471780956,
+        "raw_gripper": 0.052552729845047,
+        "gripper_open": false
+      },
+      {
+        "output_step": 3,
+        "source_step": 15,
+        "success": true,
+        "position_error_m": 3.4613242865036555e-05,
+        "orientation_error_rad": 0.0001602698078456712,
+        "raw_gripper": 1.0062482357025146,
+        "gripper_open": true
+      },
+      {
+        "output_step": 4,
+        "source_step": 20,
+        "success": true,
+        "position_error_m": 4.643041439108004e-05,
+        "orientation_error_rad": 0.00020493333974346253,
+        "raw_gripper": 0.9938911199569702,
+        "gripper_open": true
+      },
+      {
+        "output_step": 5,
+        "source_step": 24,
+        "success": true,
+        "position_error_m": 8.824054154297552e-05,
+        "orientation_error_rad": 0.00036006588410311615,
+        "raw_gripper": 0.9988113641738892,
+        "gripper_open": true
+      },
+      {
+        "output_step": 6,
+        "source_step": 29,
+        "success": true,
+        "position_error_m": 3.7796017238991405e-05,
+        "orientation_error_rad": 0.00013332159501359012,
+        "raw_gripper": 0.013730764389038086,
+        "gripper_open": false
+      },
+      {
+        "output_step": 7,
+        "source_step": 34,
+        "success": true,
+        "position_error_m": 9.994392708907864e-05,
+        "orientation_error_rad": 0.0007436302888432471,
+        "raw_gripper": -0.002903580665588379,
+        "gripper_open": false
+      },
+      {
+        "output_step": 8,
+        "source_step": 39,
+        "success": true,
+        "position_error_m": 9.847241366625105e-05,
+        "orientation_error_rad": 0.0007338195914265179,
+        "raw_gripper": 0.0046170055866241455,
+        "gripper_open": false
+      },
+      {
+        "output_step": 9,
+        "source_step": 44,
+        "success": true,
+        "position_error_m": 9.905413601134772e-05,
+        "orientation_error_rad": 0.0007368015760646206,
+        "raw_gripper": 0.0036632120609283447,
+        "gripper_open": false
+      },
+      {
+        "output_step": 10,
+        "source_step": 49,
+        "success": true,
+        "position_error_m": 3.969684156232221e-05,
+        "orientation_error_rad": 0.00014143528349682818,
+        "raw_gripper": -0.0013759136199951172,
+        "gripper_open": false
+      }
+    ]
+  }
+}

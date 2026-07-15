@@ -1,0 +1,3239 @@
+ROOT: /wuqingyaoa800/XQX/P/PointWorld
+num py files: 234
+
+========== Python files ==========
+arguments.py
+dataset_components/__init__.py
+dataset_components/cameras.py
+dataset_components/collate.py
+dataset_components/constants.py
+dataset_components/dataloader.py
+dataset_components/decoders.py
+dataset_components/pipeline.py
+dataset_components/robot.py
+dataset_components/transforms.py
+dataset_components/utils.py
+eval.py
+evaluation/__init__.py
+evaluation/annotation.py
+evaluation/meta.py
+evaluation/metrics.py
+evaluation/tester.py
+pointworld/__init__.py
+pointworld/base.py
+pointworld/checkpoint_contract.py
+pointworld/embeddings.py
+pointworld/losses.py
+pointworld/metrics.py
+pointworld/norm_stats.py
+pointworld/urdfpy_compat.py
+ptv3/__init__.py
+ptv3/module.py
+ptv3/ptv3.py
+ptv3/serialization/__init__.py
+ptv3/serialization/default.py
+ptv3/serialization/hilbert.py
+ptv3/serialization/z_order.py
+ptv3/structure.py
+ptv3/utils.py
+robot_sampler.py
+scene_featurizer.py
+third_party/dinov3/dinov3/__init__.py
+third_party/dinov3/dinov3/checkpointer/__init__.py
+third_party/dinov3/dinov3/checkpointer/checkpointer.py
+third_party/dinov3/dinov3/configs/__init__.py
+third_party/dinov3/dinov3/configs/config.py
+third_party/dinov3/dinov3/configs/train/__init__.py
+third_party/dinov3/dinov3/configs/train/multidist_tests/__init__.py
+third_party/dinov3/dinov3/data/__init__.py
+third_party/dinov3/dinov3/data/adapters.py
+third_party/dinov3/dinov3/data/augmentations.py
+third_party/dinov3/dinov3/data/collate.py
+third_party/dinov3/dinov3/data/datasets/__init__.py
+third_party/dinov3/dinov3/data/datasets/ade20k.py
+third_party/dinov3/dinov3/data/datasets/coco_captions.py
+third_party/dinov3/dinov3/data/datasets/decoders.py
+third_party/dinov3/dinov3/data/datasets/extended.py
+third_party/dinov3/dinov3/data/datasets/image_net.py
+third_party/dinov3/dinov3/data/datasets/image_net_22k.py
+third_party/dinov3/dinov3/data/datasets/nyu.py
+third_party/dinov3/dinov3/data/loaders.py
+third_party/dinov3/dinov3/data/masking.py
+third_party/dinov3/dinov3/data/meta_loaders.py
+third_party/dinov3/dinov3/data/samplers.py
+third_party/dinov3/dinov3/data/transforms.py
+third_party/dinov3/dinov3/distributed/__init__.py
+third_party/dinov3/dinov3/distributed/torch_distributed_primitives.py
+third_party/dinov3/dinov3/distributed/torch_distributed_wrapper.py
+third_party/dinov3/dinov3/env/__init__.py
+third_party/dinov3/dinov3/eval/__init__.py
+third_party/dinov3/dinov3/eval/accumulators.py
+third_party/dinov3/dinov3/eval/data.py
+third_party/dinov3/dinov3/eval/depth/__init__.py
+third_party/dinov3/dinov3/eval/depth/checkpoint_utils.py
+third_party/dinov3/dinov3/eval/depth/config.py
+third_party/dinov3/dinov3/eval/depth/configs/__init__.py
+third_party/dinov3/dinov3/eval/depth/data.py
+third_party/dinov3/dinov3/eval/depth/datasets/__init__.py
+third_party/dinov3/dinov3/eval/depth/datasets/datasets_utils.py
+third_party/dinov3/dinov3/eval/depth/eval.py
+third_party/dinov3/dinov3/eval/depth/loss.py
+third_party/dinov3/dinov3/eval/depth/metrics.py
+third_party/dinov3/dinov3/eval/depth/models/__init__.py
+third_party/dinov3/dinov3/eval/depth/models/dpt_head.py
+third_party/dinov3/dinov3/eval/depth/models/embed.py
+third_party/dinov3/dinov3/eval/depth/models/encoder.py
+third_party/dinov3/dinov3/eval/depth/models/linear_head.py
+third_party/dinov3/dinov3/eval/depth/run.py
+third_party/dinov3/dinov3/eval/depth/schedulers.py
+third_party/dinov3/dinov3/eval/depth/train.py
+third_party/dinov3/dinov3/eval/depth/transforms.py
+third_party/dinov3/dinov3/eval/depth/utils.py
+third_party/dinov3/dinov3/eval/depth/visualization_utils.py
+third_party/dinov3/dinov3/eval/detection/__init__.py
+third_party/dinov3/dinov3/eval/detection/config.py
+third_party/dinov3/dinov3/eval/detection/models/__init__.py
+third_party/dinov3/dinov3/eval/detection/models/backbone.py
+third_party/dinov3/dinov3/eval/detection/models/detr.py
+third_party/dinov3/dinov3/eval/detection/models/global_ape_decoder.py
+third_party/dinov3/dinov3/eval/detection/models/global_rpe_decomp_decoder.py
+third_party/dinov3/dinov3/eval/detection/models/position_encoding.py
+third_party/dinov3/dinov3/eval/detection/models/transformer.py
+third_party/dinov3/dinov3/eval/detection/models/transformer_encoder.py
+third_party/dinov3/dinov3/eval/detection/models/utils.py
+third_party/dinov3/dinov3/eval/detection/models/windows.py
+third_party/dinov3/dinov3/eval/detection/util/__init__.py
+third_party/dinov3/dinov3/eval/detection/util/box_ops.py
+third_party/dinov3/dinov3/eval/detection/util/misc.py
+third_party/dinov3/dinov3/eval/helpers.py
+third_party/dinov3/dinov3/eval/knn.py
+third_party/dinov3/dinov3/eval/linear.py
+third_party/dinov3/dinov3/eval/log_regression.py
+third_party/dinov3/dinov3/eval/metrics/__init__.py
+third_party/dinov3/dinov3/eval/metrics/classification.py
+third_party/dinov3/dinov3/eval/metrics/imagenet_c.py
+third_party/dinov3/dinov3/eval/results.py
+third_party/dinov3/dinov3/eval/segmentation/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/config.py
+third_party/dinov3/dinov3/eval/segmentation/configs/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/eval.py
+third_party/dinov3/dinov3/eval/segmentation/inference.py
+third_party/dinov3/dinov3/eval/segmentation/loss.py
+third_party/dinov3/dinov3/eval/segmentation/metrics.py
+third_party/dinov3/dinov3/eval/segmentation/models/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/backbone/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/backbone/dinov3_adapter.py
+third_party/dinov3/dinov3/eval/segmentation/models/heads/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/heads/linear_head.py
+third_party/dinov3/dinov3/eval/segmentation/models/heads/mask2former_head.py
+third_party/dinov3/dinov3/eval/segmentation/models/heads/mask2former_transformer_decoder.py
+third_party/dinov3/dinov3/eval/segmentation/models/heads/pixel_decoder.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/batch_norm.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ms_deform_attn.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/functions/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/functions/ms_deform_attn_func.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/modules/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/modules/ms_deform_attn.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/setup.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/src/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/src/cpu/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/src/cuda/__init__.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/test.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/position_encoding.py
+third_party/dinov3/dinov3/eval/segmentation/models/utils/transformer.py
+third_party/dinov3/dinov3/eval/segmentation/run.py
+third_party/dinov3/dinov3/eval/segmentation/schedulers.py
+third_party/dinov3/dinov3/eval/segmentation/train.py
+third_party/dinov3/dinov3/eval/segmentation/transforms.py
+third_party/dinov3/dinov3/eval/setup.py
+third_party/dinov3/dinov3/eval/text/__init__.py
+third_party/dinov3/dinov3/eval/text/ac_comp_parallelize.py
+third_party/dinov3/dinov3/eval/text/build_dinotxt.py
+third_party/dinov3/dinov3/eval/text/clip_loss.py
+third_party/dinov3/dinov3/eval/text/configs/__init__.py
+third_party/dinov3/dinov3/eval/text/dinotxt_model.py
+third_party/dinov3/dinov3/eval/text/gram_loss.py
+third_party/dinov3/dinov3/eval/text/text_tower.py
+third_party/dinov3/dinov3/eval/text/text_transformer.py
+third_party/dinov3/dinov3/eval/text/tokenizer.py
+third_party/dinov3/dinov3/eval/text/train_dinotxt.py
+third_party/dinov3/dinov3/eval/text/vision_tower.py
+third_party/dinov3/dinov3/eval/utils.py
+third_party/dinov3/dinov3/fsdp/__init__.py
+third_party/dinov3/dinov3/fsdp/ac_compile_parallelize.py
+third_party/dinov3/dinov3/hub/__init__.py
+third_party/dinov3/dinov3/hub/backbones.py
+third_party/dinov3/dinov3/hub/classifiers.py
+third_party/dinov3/dinov3/hub/depthers.py
+third_party/dinov3/dinov3/hub/detectors.py
+third_party/dinov3/dinov3/hub/dinotxt.py
+third_party/dinov3/dinov3/hub/segmentors.py
+third_party/dinov3/dinov3/hub/utils.py
+third_party/dinov3/dinov3/layers/__init__.py
+third_party/dinov3/dinov3/layers/attention.py
+third_party/dinov3/dinov3/layers/block.py
+third_party/dinov3/dinov3/layers/dino_head.py
+third_party/dinov3/dinov3/layers/ffn_layers.py
+third_party/dinov3/dinov3/layers/fp8_linear.py
+third_party/dinov3/dinov3/layers/layer_scale.py
+third_party/dinov3/dinov3/layers/patch_embed.py
+third_party/dinov3/dinov3/layers/rms_norm.py
+third_party/dinov3/dinov3/layers/rope_position_encoding.py
+third_party/dinov3/dinov3/layers/sparse_linear.py
+third_party/dinov3/dinov3/logging/__init__.py
+third_party/dinov3/dinov3/logging/helpers.py
+third_party/dinov3/dinov3/loss/__init__.py
+third_party/dinov3/dinov3/loss/dino_clstoken_loss.py
+third_party/dinov3/dinov3/loss/gram_loss.py
+third_party/dinov3/dinov3/loss/ibot_patch_loss.py
+third_party/dinov3/dinov3/loss/koleo_loss.py
+third_party/dinov3/dinov3/models/__init__.py
+third_party/dinov3/dinov3/models/convnext.py
+third_party/dinov3/dinov3/models/vision_transformer.py
+third_party/dinov3/dinov3/run/__init__.py
+third_party/dinov3/dinov3/run/init.py
+third_party/dinov3/dinov3/run/submit.py
+third_party/dinov3/dinov3/thirdparty/CLIP/__init__.py
+third_party/dinov3/dinov3/thirdparty/CLIP/clip/__init__.py
+third_party/dinov3/dinov3/thirdparty/CLIP/clip/simple_tokenizer.py
+third_party/dinov3/dinov3/thirdparty/__init__.py
+third_party/dinov3/dinov3/train/__init__.py
+third_party/dinov3/dinov3/train/cosine_lr_scheduler.py
+third_party/dinov3/dinov3/train/multidist_meta_arch.py
+third_party/dinov3/dinov3/train/param_groups.py
+third_party/dinov3/dinov3/train/ssl_meta_arch.py
+third_party/dinov3/dinov3/train/train.py
+third_party/dinov3/dinov3/utils/__init__.py
+third_party/dinov3/dinov3/utils/cluster.py
+third_party/dinov3/dinov3/utils/custom_callable.py
+third_party/dinov3/dinov3/utils/dtype.py
+third_party/dinov3/dinov3/utils/utils.py
+third_party/dinov3/hubconf.py
+third_party/dinov3/setup.py
+train.py
+training/__init__.py
+training/checkpointing.py
+training/trainer.py
+transform_utils.py
+utils.py
+visualization/__init__.py
+visualization/prediction_viz/__init__.py
+visualization/prediction_viz/config.py
+visualization/prediction_viz/sample.py
+visualization/prediction_viz/utils.py
+visualization/prediction_viz/visualizer.py
+visualization/viser_flow/__init__.py
+visualization/viser_flow/camera.py
+visualization/viser_flow/robot_flow.py
+visualization/viser_flow/robot_sampler_lite.py
+visualization/viser_flow/scene_builder.py
+visualization/viser_flow/timeline.py
+visualization/viser_flow/upsampling.py
+visualization/viser_tools/__init__.py
+visualization/viser_tools/camera_layers.py
+visualization/viser_tools/robot_overlays.py
+visualization/viser_tools/robot_state_adapter.py
+visualization/viser_tools/visualization_utils.py
+
+
+========== eval.py head ==========
+0001: # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+0002: # SPDX-License-Identifier: Apache-2.0
+0003: #
+0004: # Licensed under the Apache License, Version 2.0 (the "License");
+0005: # you may not use this file except in compliance with the License.
+0006: # You may obtain a copy of the License at
+0007: #
+0008: # http://www.apache.org/licenses/LICENSE-2.0
+0009: #
+0010: # Unless required by applicable law or agreed to in writing, software
+0011: # distributed under the License is distributed on an "AS IS" BASIS,
+0012: # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+0013: # See the License for the specific language governing permissions and
+0014: # limitations under the License.
+0015: 
+0016: from arguments import parse_args
+0017: from evaluation.tester import Tester
+0018: 
+0019: 
+0020: if __name__ == "__main__":
+0021:     args = parse_args()
+0022:     tester = Tester(args)
+0023:     tester.run_evaluation()
+
+
+========== Grep important patterns ==========
+
+----- arguments.py -----
+0020: from argparse import ArgumentParser
+0022: LOCAL_DATASET_DIR = os.environ.get('LOCAL_DATASET_DIR', '/dataset')
+0024:     'behavior': f'{LOCAL_DATASET_DIR}/behavior/wds',
+0025:     'droid': f'{LOCAL_DATASET_DIR}/droid/wds',
+0090:     parser.add_argument('--batch_size', '-b', type=int, default=22)
+0094:     parser.add_argument('--eval_freq', '-ef', type=int, default=600, help='Evaluate every N batches (equivalent to seconds in previous version)')
+0095:     parser.add_argument('--save_freq', '-sf', type=int, default=1800, help='Save checkpoint every N batches (equivalent to seconds in previous version)')
+0096:     parser.add_argument('--num_eval_batches', '-ntb', type=int, default=10)
+0097:     parser.add_argument('--model_path', type=str, required=False, help='Path to the model checkpoint to load')
+0107:         help='Optional comma-separated split override for training dataloader (for example: train or test).',
+0109:     # robot sampler
+0110:     parser.add_argument('--max_robot_points', '-mrp', type=int, default=500)
+0112:     parser.add_argument('--max_scene_points', '-msp', type=int, default=12000)
+0139:     parser.add_argument('--robot_features', '-rfeat', type=str, default='robot_flows,robot_colors,robot_normals,gripper_open,robot_velocity,robot_acceleration')
+0140:     parser.add_argument('--scene_features', '-sfeat', type=str, default='scene_flows,scene_colors,scene_normals,gripper_open,dist2robot')
+0152:     # robot + deployment options: selection handled via deploy/robots.py (ROBOT_TYPE)
+0155:     # predictor
+0158:     parser.add_argument('--predictor_dim', '-pd', type=int, default=256, help='Dimension of predictor')
+0167:     parser.add_argument('--eval_num_batches', '-enb', type=int, default=-1, help='Number of batches to evaluate (-1 for all)')
+0177:                         help='Viser viewer port for evaluation visualization.')
+0226:     args.robot_features = [name.strip() for name in args.robot_features.split(',')]
+0229:     expected_robot_features = [
+0230:         'robot_flows', 'robot_colors', 'robot_normals',
+0231:         'gripper_open', 'robot_velocity', 'robot_acceleration',
+0234:         'scene_flows', 'scene_colors', 'scene_normals',
+0235:         'gripper_open', 'dist2robot',
+0237:     if args.robot_features != expected_robot_features:
+0239:             f"Unsupported robot_features for release: {args.robot_features}. "
+0240:             f"Expected: {expected_robot_features}"
+
+----- dataset_components/__init__.py -----
+0016: # Intentionally empty; import modules directly from dataset_components.*.
+
+----- dataset_components/cameras.py -----
+0019: from dataset_components.utils import _stable_int_hash
+0041:         if '__' not in key and "_scene_flows" in key and key != "scene_flows":
+0042:             # Extract camera prefix from keys like "camera1_scene_flows"
+0090:                 # Extract the attribute part (e.g., "flows" from "camera1_scene_flows")
+0098:     # Process each selected camera prefix for the flow data
+0153:     assert 'scene_flows' in sample, "No scene flows found after sampling cameras"
+0154:     assert sample['scene_flows'].shape[1] > 0, "No points left after sampling cameras"
+0155:     assert 'robot_flows' in sample, "No robot flows found after sampling cameras"
+0156:     assert sample['robot_flows'].shape[1] > 0, "No points left after sampling cameras"
+
+----- dataset_components/collate.py -----
+0020: from dataset_components.constants import RELEASE_WEIGHT_GAMMA
+0023: def custom_collate_fn(batch, args):
+0026:     to the maximum found in the batch. Also creates new keys 'scene_exists' and
+0027:     'robot_exists' which are boolean masks indicating real (True) vs. padded (False) points.
+0030:         batch: List of samples, where each sample is a dict of torch.Tensors
+0033:     Assumes each item in `batch` is a dict of torch.Tensors with shapes:
+0034:         - scene_flows: (T, N_scene, D_scene)
+0035:         - robot_flows: (T, N_robot, D_robot)
+0042:               - 'robot_exists': (B, T, max_N_robot)
+0044:             Fields that don't have that shape are just stacked along the batch dimension.
+0090:     # 1) Find max number of scene/robot points across the batch
+0092:     N_robot_list = []
+0093:     for sample in batch:
+0094:         N_scene_list.append(sample['scene_flows'].shape[1])  # shape (T, N_scene, D)
+0095:         N_robot_list.append(sample['robot_flows'].shape[1])  # shape (T, N_robot, D)
+0099:     max_N_robot = max(N_robot_list)
+0104:     # 2) Build non-camera key buffers over intersection across the batch.
+0108:     for sample in batch:
+0131:             for sample in batch:
+0140:     for sample in batch:
+0151:     # We also want 'scene_exists' and 'robot_exists' in the final dictionary:
+0153:     robot_exists_list = []
+0155:     for sample in batch:
+0157:         T_s, N_scene = sample['scene_flows'].shape[:2]
+0158:         T_r, N_robot = sample['robot_flows'].shape[:2]
+0159:         assert T_s == T_r, "All time dimensions T must match in scene & robot for a given sample."
+0167:         robot_mask = torch.zeros((T, max_N_robot), dtype=torch.bool)
+0168:         robot_mask[:, :min(N_robot, max_N_robot)] = True
+0169:         robot_exists_list.append(robot_mask)
+0181:             # If it's a per-robot-point field (T, N_robot, ...), pad to max_N_robot
+0182:             elif is_per_point_field(v, N_robot) and 'robot' in k:
+0183:                 buffer_dict[k].append(pad_time_n(v, max_N_robot))
+0185:                 # Otherwise just store as-is (will stack along batch dimension)
+0195:         # Fill camera payload keys for mixed camera-count batches.
+0221:             # Embodiment‑specific kinematic fields: keep per-sample (lists) to support mixed-domain batches
+0231:             # Safe assert: check for shape consistency across batch samples
+0246:     # 4) Add the new 'scene_exists' and 'robot_exists' keys
+0248:     collated['robot_exists'] = torch.stack(robot_exists_list, dim=0)  # (B, T, max_N_robot)
+0258:     pred = ~context
+0259:     pred_exists_supervised = pred & exists & supervised
+0260:     # num_valid_supervision = pred_exists_supervised.sum()
+0266:     w[~pred_exists_supervised] = 0.0
+
+----- dataset_components/constants.py -----
+0035: RELEASE_PRED_HORIZON = 10
+0066:     "RELEASE_PRED_HORIZON",
+
+----- dataset_components/dataloader.py -----
+0023: import webdataset as wds
+0025: from dataset_components.cameras import sample_cameras
+0026: from dataset_components.collate import custom_collate_fn
+0027: from dataset_components.constants import (
+0031: from dataset_components.decoders import decode_data, build_flow_sample
+0032: from dataset_components.pipeline import sample_transform_pipeline
+0033: from dataset_components.robot import canonicalize_gripper_keys_and_flags
+0034: from robot_sampler import RobotSampler as TorchRobotSampler
+0035: from utils import resolve_robot_urdf
+0039:     """Gather WebDataset shard paths for a split or list of splits.
+0042:         data_dir: Base dataset directory for a domain.
+0072:             assert splits != 'train', "train dataset should always exist"
+0074:                 print(f"[rank={rank}] Warning: {splits} dataset not found, skipping")
+0084:             print(f"[rank={rank}] Warning: {split} dataset not found for {data_dir}, skipping this split")
+0097:     """Unify logic for selecting dataset splits for this loader.
+0112: def build_dataset(data_dir, domain, mode, args, rank=0, has_bimanual_robot=False, override_splits=None, force_resampled_eval=False):
+0114:     # set up webdataset
+0122:     # Initialize robot sampler once for this dataset (TorchRobotSampler on CPU).
+0123:     urdf_path = resolve_robot_urdf(domain)
+0125:         robot_sampler = TorchRobotSampler(
+0131:         raise ValueError(f"Unsupported domain '{domain}' for robot sampler (expected droid or behavior).")
+0150:     dataset = wds.WebDataset(
+0176:     dataset = (
+0177:         dataset
+0180:         .map(partial(build_flow_sample, domain=domain, robot_sampler=robot_sampler, max_robot_points=args.max_robot_points,
+0190:     dataset = sample_transform_pipeline(dataset, data_dir, domain, mode, args, has_bimanual_robot, rank=rank)
+0191:     return dataset
+0194: def build_dataloader(args, mode, rank=0, world_size=1, override_splits=None, force_resampled_eval=False):
+0201:     has_bimanual_robot = any('behavior' in domain for domain in training_domains)
+0210:     datasets = []
+0215:         dataset = build_dataset(data_dir, domain, mode, args, rank, has_bimanual_robot, override_splits=override_splits, force_resampled_eval=(force_resampled_eval and mode != 'train'))
+0216:         if dataset is not None:  # could be None if no shards are found for particular split for particular domain
+0217:             datasets.append(dataset)
+0218:             # Count shards for this dataset
+0228:                     sample_count += aggregate_dataset_metadata(data_dir, split)
+0230:                 sample_count = aggregate_dataset_metadata(data_dir, requested_splits)
+0233:     if len(datasets) == 0:
+0237:     freqs = [1.0 for _ in range(len(datasets))]  # equal frequency for all datasets
+0238:     if len(datasets) == 1:
+0239:         dataset = datasets[0]
+0243:             dataset = wds.RoundRobin(datasets, longest=False)
+0245:             dataset = wds.RandomMix(datasets, freqs)
+0247:     # Set the dataset length based on aggregated metadata
+0248:     # Calculate number of batches per rank such that all ranks together cover the full dataset
+0249:     total_batches_needed = int(np.ceil(total_samples / args.batch_size))
+0250:     batches_per_rank = int(np.ceil(total_batches_needed / world_size))
+0251:     assert batches_per_rank > 0, f"[{mode}] Batches per rank must be greater than 0, got {batches_per_rank} for total_batches_needed={total_batches_needed} and world_size={world_size}"
+0254:         print(f"[{mode}] Total samples across all datasets: {total_samples}")
+0255:         print(f"[{mode}] Total batches needed: {total_batches_needed}")
+0256:         print(f"[{mode}] Batches per rank (world_size={world_size}): {batches_per_rank}")
+0257:         print(f"[{mode}] Epoch length set to: {batches_per_rank}")
+0260:     # dataloader
+0267:     dataloader = wds.WebLoader(
+0268:         dataset,  # we are recommended to use dataset.batched() but it's not working with random mix
+0269:         batch_size=args.batch_size,
+0275:     ).with_length(batches_per_rank)
+0278:         'total_batches_needed': int(total_batches_needed),
+0279:         'batches_per_rank': int(batches_per_rank),
+0282:     return dataloader, info
+0285: def aggregate_dataset_metadata(data_dir: str, split: str) -> int:
+0287:     Aggregate metadata from all rank files to get total sample count for a dataset split.
+0290:         data_dir: Path to the dataset directory
+0291:         split: Dataset split ('train' or 'test')
+
+----- dataset_components/decoders.py -----
+0030: from dataset_components.constants import B1K_GRIPPER_TRANSFORM, DROID_WRIST2TCP
+0031: from dataset_components.robot import (
+0034:     _get_robot_flows,
+0071:                               world_flows: np.ndarray) -> None:
+0078:         world_flows: (T, N, 3) output array for world points across timesteps
+0080:     T, N = world_flows.shape[0], world_flows.shape[1]
+0087:             world_flows[t, n, 0] = (pose_matrices[t, 0, 0] * local_x +
+0091:             world_flows[t, n, 1] = (pose_matrices[t, 1, 0] * local_x +
+0095:             world_flows[t, n, 2] = (pose_matrices[t, 2, 0] * local_x +
+0132:     """Decoder for B1K simulation WebDataset samples only."""
+0147:                     # Extract camera key (e.g., 'camera_left' from 'camera_left_scene_flows')
+0171:                 # Extract camera key (e.g., 'camera_left' from 'camera_left_scene_flows')
+0179:             # Expect extensionless keys that were decoded in dataset.decode_data
+0180:             local_points_key = f"{camera_key}_local_scene_points"
+0181:             local_colors_key = f"{camera_key}_local_scene_colors"
+0200:             flow_data = self._process_mesh_points_list(
+0210:                 'scene_flows': flow_data['flows'],
+0211:                 'scene_colors': flow_data['colors'],
+0212:                 'scene_normals': flow_data['normals'],
+0213:                 'scene_visibility': flow_data['visibility'],
+0218:                 # extensionless keys only (already decoded in dataset.decode_data)
+0241:             dict with 'flows', 'colors', 'normals', 'visibility'
+0246:                 'flows': np.zeros((num_frames, 0, 3), dtype=np.float32),
+0253:         world_flows = np.zeros((num_frames, total_points, 3), dtype=np.float32)
+0272:             mesh_world_flows = np.zeros((num_frames, n_points, 3), dtype=np.float32)
+0275:             transform_points_kernel(mesh_points, pose_matrices, mesh_world_flows)
+0279:             world_flows[:, point_offset:end_offset] = mesh_world_flows
+0287:             'flows': world_flows,
+0300:         sample: Raw sample from webdataset
+0301:         domain: Dataset domain (e.g., 'droid', 'behavior')
+0328:             # Release dataset contract: scene normals must be int8 quantized and decoded with fixed scale.
+0391:         sample: WebDataset sample dictionary
+0400:         if key.endswith('_scene_flows'):
+0401:             camera_keys.add(key.split('_scene_flows')[0])
+0405:         flows_key = f"{camera_key}_scene_flows"
+0406:         assert flows_key in sample, f"Expected key {flows_key} in sample but got {sample.keys()}"
+0408:             'scene_flows': sample[flows_key],
+0409:             'scene_colors': sample[f"{camera_key}_scene_colors"],
+0425:     - Adds scene_flows/colors/normals/visibility and depth_valid_mask
+0430:         camera_data[f"{camera_key}_scene_flows"] = camera_info['scene_flows']
+0432:         camera_data[f"{camera_key}_scene_colors"] = camera_info['scene_colors']
+0445: def build_flow_sample(sample, domain, robot_sampler, max_robot_points: int,
+0448:     Build unified sample dict with scene and robot flows for both 'behavior' (sim) and 'droid' (real).
+0471:     robot_data = _get_robot_flows(sample, robot_sampler, max_robot_points, domain, sampler_filter, seed=seed if deterministic else None)
+0475:     combined_data = {**robot_data, **camera_data}
+
+----- dataset_components/pipeline.py -----
+0018: import webdataset as wds
+0020: from dataset_components.cameras import convert_to_tensors
+0021: from dataset_components.constants import (
+0041: from dataset_components.robot import gather_features
+0042: from dataset_components.transforms import (
+0084: def sample_transform_pipeline(dataset, data_dir, domain, mode, args, has_bimanual_robot=False, rank: int = 0):
+0091:     dataset = (
+0092:         dataset
+0102:             dataset = (
+0103:                 dataset
+0106:                     max_scene_points=args.max_scene_points,
+0115:             dataset = (
+0116:                 dataset
+0125:                     max_scene_points=args.max_scene_points),
+0128:                     max_scene_points=args.max_scene_points))
+0149:         dataset = (
+0150:             dataset
+0153:                 max_scene_points=args.max_scene_points,
+0168:         'scene_flows',
+0172:         'robot_flows',
+0173:         'robot_features',
+0176:         'gt_scene_flows',
+0186:     # Only include both sides if any dataset in this run is bimanual (e.g., behavior in args.domains)
+0187:     if has_bimanual_robot:
+0204:     dataset = (
+0205:         dataset
+0207:                      robot_features=args.robot_features,
+0211:                     has_bimanual_robot=has_bimanual_robot,
+0217:     return dataset
+0226:     has_bimanual_robot: bool = False,
+0256:                 max_scene_points=args.max_scene_points,
+0278:                 max_scene_points=args.max_scene_points,
+0280:             sample = enforce_max_num_points(sample, max_scene_points=args.max_scene_points)
+0312:                 max_scene_points=args.max_scene_points,
+0331:         'scene_flows',
+0335:         'robot_flows',
+0336:         'robot_features',
+0339:         'gt_scene_flows',
+0349:     # Only include both sides if any dataset in this run is bimanual (e.g., behavior in args.domains)
+0350:     if has_bimanual_robot:
+0363:         final_fields += ['scene_colors', 'scene_normals']
+0370:         robot_features=args.robot_features,
+0374:         has_bimanual_robot=has_bimanual_robot,
+
+----- dataset_components/robot.py -----
+0021: from dataset_components.constants import RELEASE_CONTEXT_HORIZON
+0022: from dataset_components.transforms import compute_flow_derivatives, compute_robot_distances
+0023: from dataset_components.utils import _stable_int_hash
+0024: from robot_sampler import (
+0025:     RobotSampler as TorchRobotSampler,
+0027:     build_robotiq_joint_dict,
+0077:     """Keep both-arm robot flows but collapse gripper features onto a single side."""
+0100: def _allocate_bimanual_features(sample, feature_keys, fixed_dims, has_bimanual_robot):
+0102:     Unified helper function for allocating fixed dimensions for bimanual robot features.
+0104:     if has_bimanual_robot:
+0105:         T = sample['scene_flows'].shape[0]  # Get timesteps
+0128:         # Original behavior for non-bimanual robot domains
+0137:     robot_features=['robot_flows', 'robot_colors', 'robot_normals', 'gripper_open', 'robot_velocity', 'robot_acceleration'],
+0138:     scene_features=['scene_flows', 'scene_colors', 'scene_normals', 'gripper_open', 'dist2robot'],
+0141:     has_bimanual_robot=False,
+0144:     T, NS = sample['scene_flows'].shape[:2]
+0145:     _, NR = sample['robot_flows'].shape[:2]
+0147:     # Precompute derivatives for robot and scene flows if needed
+0148:     if 'robot_velocity' in robot_features or 'robot_acceleration' in robot_features:
+0149:         robot_velocity, robot_acceleration = compute_flow_derivatives(sample['robot_flows'])
+0150:     # Check if dist2robot is needed
+0151:     need_robot_dist = ('dist2robot' in scene_features)
+0153:     # Precompute robot distances if needed
+0155:     if need_robot_dist:
+0156:         # Initialize arrays to store per-timestep robot distances
+0159:         # Calculate for each timestep (always aggregate robot distances for all timesteps)
+0163:         scene_points_0 = sample['scene_flows'][0]  # (NS, 3)
+0165:             robot_points_t = sample['robot_flows'][t]  # (NR, 3)
+0166:             all_dists[t] = compute_robot_distances(scene_points_0, robot_points_t)
+0169:     # gather robot features
+0172:     for feat_name in robot_features:
+0173:         if feat_name == 'robot_colors':
+0174:             # use magenta for robot colors
+0180:             if has_bimanual_robot:
+0182:                 feat = _allocate_bimanual_features(sample, keys, 2, has_bimanual_robot)
+0186:         elif feat_name == 'robot_velocity':
+0187:             feat = robot_velocity  # Already computed above
+0188:         elif feat_name == 'robot_acceleration':
+0189:             feat = robot_acceleration  # Already computed above
+0199:     sample['robot_features'] = np.concatenate(feat_list, axis=-1)  # (T, NR, D)
+0208:             if has_bimanual_robot:
+0210:                 gripper_open_all = _allocate_bimanual_features(sample, keys, 2, has_bimanual_robot)
+0215:         elif feat_name == 'dist2robot':
+0217:                 "the current implementation of dist2robot is only supported for fixed context mode"
+0219:             assert all_dists is not None, "dist2robot is needed but robot relations were not precomputed"
+0220:             # Aggregate dist2robot across all timesteps
+0240: def _get_robot_flows(sample, robot_sampler, max_robot_points: int, domain: str,
+0243:         return _get_robot_flows_behavior(sample, robot_sampler, max_robot_points, gripper_filter, seed=seed)
+0245:         return _get_robot_flows_droid(sample, robot_sampler, max_robot_points, seed=seed)
+0285:     T = sample['scene_flows'].shape[0]
+0334: def _get_robot_flows_behavior(sample, robot_sampler: TorchRobotSampler, max_robot_points: int,
+0337:     Get robot flows for behavior domain using the robot sampler.
+0339:     # Presample robot points with gripper filtering
+0340:     robot_sampler.presample(max_robot_points, gripper_filter=gripper_filter, seed=seed)
+0342:     # Convert joint positions to the format expected by GPU robot sampler
+0349:     effective_joint_names = [name for name in robot_sampler.joint_names if name in name_to_idx]
+0351:         f"No matching joint names found between robot_sampler ({robot_sampler.joint_names}) and saved data ({sample['joint_names']}). "
+0356:     # Generate robot points in robot frame
+0357:     robot_flows, robot_colors, robot_normals = robot_sampler.compute_points(joint_dict)
+0359:     # Transform robot points to world frame using base pose if available
+0362:     robot_flows = robot_flows.cpu().numpy()  # (T, N, 3) in robot/base frame
+0363:     robot_normals = robot_normals.cpu().numpy()  # (T, N, 3) in robot/base frame
+0364:     robot_colors = robot_colors.cpu().numpy()
+0365:     # Apply per-frame rigid transform: for each t, apply T_b[t] to robot_flows[t]
+0366:     ones = np.ones(robot_flows.shape[:-1] + (1,), dtype=robot_flows.dtype)  # (T, N, 1)
+0367:     pts_h = np.concatenate([robot_flows, ones], axis=-1)  # (T, N, 4)
+0369:     robot_flows = np.einsum('tij,tkj->tki', T_b, pts_h)[..., :3]
+0372:     robot_normals = np.einsum('tij,tkj->tki', R_b, robot_normals)
+0375:     if robot_colors.dtype == np.uint8:
+0376:         robot_colors = robot_colors.astype(np.float32) / 255.0
+0378:     # Store robot data
+0379:     robot_data = {
+0380:         'robot_flows': robot_flows,
+0381:         'robot_normals': robot_normals,
+0382:         'robot_colors': robot_colors,
+0388:             robot_data[key] = sample[key]
+0390:     return robot_data
+0393: def _get_robot_flows_droid(sample, robot_sampler: TorchRobotSampler, max_robot_points: int,
+0396:     Get robot flows for droid domain using the robot sampler.
+0398:     robot_sampler.presample(max_robot_points, seed=seed)
+
+----- dataset_components/transforms.py -----
+0022: from dataset_components.constants import (
+0027: from dataset_components.utils import _rotate_xy, _stable_int_hash, fnv_hash_vec_nb
+0032: def _compute_bounds_mask_all_timesteps(flows, bounds_min, bounds_max):
+0034:     T, N = flows.shape[0], flows.shape[1]
+0039:             x, y, z = flows[t, i, 0], flows[t, i, 1], flows[t, i, 2]
+0068:     max_scene_points: int = 10000,
+0072:     Multi-sphere probabilistic SphereCrop for temporal scene/robot flow data.
+0077:     robot_flat = sample["robot_flows"].reshape(-1, 3)
+0078:     robot_kdt = cKDTree(robot_flat)
+0083:            (spheres_used == 0 or sample["scene_flows"].shape[1] > max_scene_points)):
+0084:         pts0 = sample["scene_flows"][0]
+0085:         dist2robot, _ = robot_kdt.query(pts0, k=1)
+0087:         # pick the top-K farthest from robot
+0088:         cand_idx = np.argsort(-dist2robot)[:num_candidates]
+0097:             d = dist2robot[idx]
+0116:     assert sample["scene_flows"].shape[1] > 0, (
+0117:         f"no points left after sphere crop (scene_flows shape: {sample['scene_flows'].shape})"
+0124:     Applies voxel-based downsampling (grid sampling) to "scene_flows" and
+0125:     "robot_flows". We collapse each unique voxel to exactly one point:
+0133:             - sample['scene_flows']: (T, N, 3)
+0134:             - sample['robot_flows']: (T, N, 3), etc.
+0186:         for a given prefix: "scene" or "robot".
+0187:         Example keys: scene_flows, scene_colors, scene_normals, ...
+0189:         base_key = f"{prefix}_flows"
+0195:         # Flows
+0212:     if "scene_flows" in sample and sample["scene_flows"].shape[1] > 0:
+0213:         idx_scene = select_indices(sample["scene_flows"][0])
+0217:     # 2) Robot Particles
+0219:     if "robot_flows" in sample and sample["robot_flows"].shape[1] > 0:
+0220:         idx_robot = select_indices(sample["robot_flows"][0])
+0221:         apply_selection_to_times(sample, "robot", idx_robot)
+0229:     For scene_flows, if a point is out of bounds at ANY timestep,
+0232:     scene_flows = sample['scene_flows']
+0233:     T = scene_flows.shape[0]
+0234:     N = scene_flows.shape[1]
+0238:         bounds_min = np.array(bounds_min, dtype=scene_flows.dtype)
+0240:         bounds_max = np.array(bounds_max, dtype=scene_flows.dtype)
+0243:     keep_mask = _compute_bounds_mask_all_timesteps(scene_flows, bounds_min, bounds_max)
+0253:     N_og = scene_flows.shape[1]
+0262:     assert sample['scene_flows'].shape[1] > 0, "No scene points left after filtering"
+0270:     dtype = sample['scene_flows'].dtype
+0275:     xyz0 = sample['scene_flows'][0]
+0279:     sample['scene_flows'] -= center
+0280:     sample['scene_flows'] = np.require(sample['scene_flows'], requirements=['C'])
+0281:     _rotate_xy(sample['scene_flows'], cos_a, sin_a)
+0282:     sample['scene_flows'] += center
+0284:     # robot
+0285:     sample['robot_flows'] -= center
+0286:     sample['robot_flows'] = np.require(sample['robot_flows'], requirements=['C'])
+0287:     _rotate_xy(sample['robot_flows'], cos_a, sin_a)
+0288:     sample['robot_flows'] += center
+0326:     if 'robot_normals' in sample:
+0327:         sample['robot_normals'] = np.require(sample['robot_normals'], requirements=['C'])
+0328:         _rotate_xy(sample['robot_normals'], cos_a, sin_a)
+0334:     dtype = sample['scene_flows'].dtype
+0335:     first_scene = sample['scene_flows'][0]
+0336:     first_robot = sample['robot_flows'][0]
+0337:     # Mean centering across scene and robot points (first frame)
+0338:     combined = np.concatenate([first_scene, first_robot], axis=0)
+0340:     sample['scene_flows'] -= shift
+0341:     sample['robot_flows'] -= shift
+0369:     dtype = sample['scene_flows'].dtype
+0370:     sample['scene_colors'] = sample['scene_colors'].astype(dtype) / 255.0
+0371:     sample['robot_colors'] = sample['robot_colors'].astype(dtype) / 255.0
+0376:     # Make gt copy for scene flows (robot flows are only needed for visualization)
+0377:     sample['gt_scene_flows'] = sample['scene_flows'].copy()
+0392:     T, NS = sample['scene_flows'].shape[:2]
+0402:     assert 'gt_scene_flows' in sample, "Expected key 'gt_scene_flows' in sample, so we don't overwrite gt values"
+0404:     # only apply context mask to scene_flows since we made gt copy of it at this point
+0406:         sample['scene_flows'][t] = np.where(scene_context_mask[t], sample['gt_scene_flows'][t], sample['scene_flows'][t-1])
+0407:         sample['scene_colors'][t] = np.where(scene_context_mask[t], sample['scene_colors'][t], sample['scene_colors'][t-1])
+0412: def compute_flow_derivatives(flows):
+0417:         flows: (T, N, 3) array of point positions over time
+0422:     T, N, D = flows.shape
+0423:     velocity = np.zeros_like(flows)
+0424:     acceleration = np.zeros_like(flows)
+0428:         # Forward diff for first timestep
+0429:         velocity[0] = flows[1] - flows[0]
+0434:                 velocity[t] = (flows[t+1] - flows[t-1]) / 2.0
+0437:             velocity[T-1] = flows[T-1] - flows[T-2]
+
+----- evaluation/annotation.py -----
+0066:                 files[dom].attrs["dataset_dir"] = str(base)
+0092:         if sep and uuid.endswith("_flows"):
+0093:             candidates.append(f"{uuid[:-len('_flows')]}-{clip}")
+0123:         dataset_name = "low_confidence_voxels"
+0129:             if grp is not None and dataset_name in grp:
+0131:         if grp is None or dataset_name not in grp:
+0137:         node = grp[dataset_name]
+0176:     def inject_confidence_mask(self, batch, files):
+0177:         if "__shift_amount__" not in batch:
+0178:             raise RuntimeError("Batch missing __shift_amount__; cannot reconstruct world coordinates for mask.")
+0179:         if "scene_flows" not in batch:
+0180:             raise RuntimeError("Batch missing scene_flows; cannot build mask.")
+0182:         device = batch["scene_flows"].device
+0183:         B, T, Ns, _ = batch["scene_flows"].shape
+0191:             key = str(batch["__key__"][b])
+0192:             dom = batch["__domain__"][b]
+0203:             shift = batch["__shift_amount__"][b].detach().cpu().numpy()
+0204:             scene_np = batch["scene_flows"][b].detach().cpu().numpy()
+0206:                 raise RuntimeError(f"Unexpected scene_flows shape for key={key}: {scene_np.shape}")
+0219:         if "scene_exists" in batch and isinstance(batch["scene_exists"], torch.Tensor):
+0220:             exists = batch["scene_exists"].to(device=device).bool()
+0223:         batch["scene_filter_mask"] = mask
+0224:         batch["confidence_seed"] = torch.full((mask.shape[0],), int(self.args.seed), dtype=torch.int64, device=device)
+0234:         total = self.args.eval_num_batches if self.args.eval_num_batches > 0 else None
+0235:         dataset_name = "low_confidence_voxels"
+0237:         for i, batch in enumerate(prog):
+0240:             batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
+0241:             outputs = self.model(batch, training=False)
+0246:             keys = batch["__key__"]
+0247:             doms = batch["__domain__"]
+0248:             scene_exists = batch.get("scene_exists", None)
+0251:             if "__shift_amount__" not in batch:
+0252:                 raise RuntimeError("Dataset did not provide __shift_amount__; cannot project to world frame.")
+0272:                 shift = batch["__shift_amount__"][b].detach().cpu().numpy()
+0273:                 scene_np = batch["scene_flows"][b, :, :Ns, :].detach().cpu().numpy()
+0275:                     raise RuntimeError(f"Unexpected scene_flows shape for key {key}: {scene_np.shape}")
+0291:                 if dataset_name in grp:
+0292:                     del grp[dataset_name]
+0293:                 vox_group = grp.create_group(dataset_name)
+0301:                         vox_group.create_dataset(f"t{t:03d}", data=empty_vox, dtype="i4")
+0307:                         vox_group.create_dataset(f"t{t:03d}", data=empty_vox, dtype="i4")
+0309:                         vox_group.create_dataset(f"t{t:03d}", data=low_vox, compression="gzip", dtype="i4")
+0319:                 grp.attrs["num_scene_points"] = int(Ns)
+0332:     def decode_expert_confidence(self, batch, conf_files) -> list:
+0333:         if "__shift_amount__" not in batch:
+0334:             raise RuntimeError("Batch missing __shift_amount__; cannot reconstruct world coordinates for mask.")
+0335:         if "scene_flows" not in batch:
+0336:             raise RuntimeError("Batch missing scene_flows; cannot decode expert confidence.")
+0338:         B, T, Ns, _ = batch["scene_flows"].shape
+0342:         scene_np_all = batch["scene_flows"].detach().cpu().numpy()
+0343:         shift_all = batch["__shift_amount__"].detach().cpu().numpy()
+0347:             dom = str(batch["__domain__"][b])
+0348:             key = str(batch["__key__"][b])
+
+----- evaluation/meta.py -----
+0020:     """Accumulate minimal dataset-wide metadata during evaluation."""
+0023:         self.total_batches = 0
+0033:         robot_counts_per_frame: np.ndarray,
+0041:         assert len(domains) == num_sequences, "Domain list length must match batch size"
+0043:         self.total_batches += 1
+0058:         entries[f"{prefix}/total_batches"] = int(self.total_batches)
+0061:         entries[f"{prefix}/confidence/total_predictions"] = int(self.confidence_total)
+0062:         entries[f"{prefix}/confidence/kept_predictions"] = int(self.confidence_kept)
+
+----- evaluation/tester.py -----
+0035: from utils import resolve_default_robot_urdf
+0037: from dataset_components.dataloader import build_dataloader
+0038: from dataset_components.constants import RELEASE_EVAL_SPLITS
+0072:         assert args.model_path is not None or args.eval_exp_name is not None, "Provide --model_path or --eval_exp_name"
+0074:             assert args.model_path is None, "Cannot specify both --eval_exp_name and --model_path"
+0075:             local_model_path = os.path.join(args.log_dir, args.eval_exp_name, "model-last.pt")
+0076:             assert os.path.exists(local_model_path), f"Model not found at {local_model_path}"
+0077:             args.model_path = local_model_path
+0090:             raise KeyError(f"No dataset directory mapping for domain {dom}. Valid keys: {valid}")
+0095:         if args.model_path is not None:
+0097:                 checkpoint_meta = torch.load(args.model_path, map_location="cpu", weights_only=False)
+0099:                 raise RuntimeError(f"Failed to load checkpoint metadata from {args.model_path}: {exc}") from exc
+0101:             context = f"evaluation checkpoint '{args.model_path}'"
+0139:                         f"No default dataset directory mapping for checkpoint domain {dom}. Valid keys: {valid}"
+0172:     def try_to_get_checkpoint(self, save_dir, model_path=None):
+0177:         return super().try_to_get_checkpoint(save_dir, model_path)
+0183:         dl, info = build_dataloader(self.args, mode="test", rank=self.rank, world_size=self.world_size, override_splits=split)
+0185:         assert dl is not None, f"No dataloader for split {split}"
+0195:         total = self.args.eval_num_batches if self.args.eval_num_batches > 0 else None
+0199:         for i, batch in enumerate(iterator):
+0202:             batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
+0205:                 self._confidence_helper.inject_confidence_mask(batch, conf_files)
+0207:             outputs = self.model(batch, training=False)
+0208:             total_loss, loss_dict = self.model.loss_fn(outputs, batch, training=False)
+0210:             domains_list = [str(d) for d in batch["__domain__"]]
+0212:             batch_size = len(domains_list)
+0215:                 tensor = batch[tensor_name]
+0223:             robot_exists_mask = _prepare_mask("robot_exists")
+0226:             pred_exists_mask = (~context_mask) & scene_exists_mask & supervised_mask
+0229:             robot_counts_per_frame = robot_exists_mask.sum(dim=2)
+0230:             supervised_counts_per_frame = pred_exists_mask.sum(dim=2)
+0233:                 filter_mask = batch["scene_filter_mask"].to(torch.bool)
+0234:                 kept_counts_per_frame = (filter_mask & pred_exists_mask).sum(dim=2)
+0244:             robot_counts_np = robot_counts_per_frame.detach().cpu().numpy()
+0249:                 robot_counts_np,
+0268:                 weight = float(batch_size)
+0275:                         weight = float(domain_counts.get(part, batch_size))
+0343:         from visualization.prediction_viz import (
+0344:             PredictionVisualizer,
+0345:             PredictionVisualizerConfig,
+0351:         viz_config = PredictionVisualizerConfig.from_args(self.args)
+0352:         urdf_path = Path(resolve_default_robot_urdf(self.args.domains))
+0353:         visualizer = PredictionVisualizer(viz_config, urdf_path=urdf_path)
+0358:             for batch in dl:
+0361:                 batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
+0362:                 outputs = self.model(batch, training=False)
+0364:                 batch_np = {
+0366:                     for key, value in batch.items()
+0369:                 gt_scene_flows = batch_np["gt_scene_flows"]
+0370:                 data_keys = [str(k) for k in batch_np["__key__"]]
+0371:                 domains = [str(d) for d in batch_np["__domain__"]]
+0373:                 scene_flows_pred = outputs["scene_flows"].detach().cpu().numpy()
+0375:                 B = gt_scene_flows.shape[0]
+0380:                     for key, value in batch_np.items():
+0395:                     sample_dict["gt_scene_flows"] = gt_scene_flows[i]
+0401:                         predictions={"scene_flows": scene_flows_pred[i]},
+
+----- pointworld/base.py -----
+0033: PRED_HORIZON = 10
+0068:         raise ValueError(f"Domain list length ({len(domains)}) must match batch size ({B}).")
+0208: class DynamicsPredictor(nn.Module):
+0214:         self.predictor_model = build_ptv3(self.in_c, args)
+0216:         # Only predict T-1 timesteps since first timestep is input
+0236:         # Robot global summary FiLM parameters
+0237:         self.robot_film_gamma = nn.Parameter(torch.ones(1, 1, in_channels))
+0238:         self.robot_film_beta = nn.Parameter(torch.zeros(1, 1, in_channels))
+0242:     def forward(self, scene_coord0, scene_feat0, scene_exists0, robot_coord_seq, robot_feat, robot_exists, normalize_fn=None, unnormalize_fn=None, training=True):
+0244:         T, Nr = robot_coord_seq.shape[1:3]
+0247:         coord = torch.cat([scene_coord0, robot_coord_seq.reshape(B, T*Nr, 3)], dim=1)  # (B, Ns+T*Nr, 3)
+0248:         feat  = torch.cat([scene_feat0,  robot_feat.reshape(B, T*Nr, robot_feat.shape[-1])], dim=1)  # (B, Ns+T*Nr, D)
+0249:         exists = torch.cat([scene_exists0, robot_exists.reshape(B, T*Nr)], dim=1)  # (B, Ns+T*Nr)
+0250:         is_robot = torch.cat([
+0254:         batch = torch.arange(B, device=device).repeat_interleave(Ns + T*Nr)  # (B*(Ns+T*Nr),)
+0260:             "batch": batch[exists.flatten()],
+0261:             "is_robot": is_robot[exists.flatten()],
+0265:         point = self.predictor_model(data_dict)
+0267:         # Extract features with skip connection and robot global summary
+0269:             # Extract scene and robot features separately
+0270:             scene_mask = ~is_robot[exists.flatten()]
+0271:             robot_mask = is_robot[exists.flatten()]
+0279:             # Assert that we have robot features when not ignoring robot
+0280:             assert robot_mask.any(), "Expected robot features when not ignoring robot, but robot_mask is empty"
+0282:             # Create padded robot features tensor and fill with actual features
+0283:             padded_robot_features = torch.zeros(B, T*Nr, self.in_c, device=point.feat.device)  # (B, T*Nr, D)
+0284:             padded_robot_features[robot_exists.reshape(B, T*Nr)] = point.feat[robot_mask]  # Fill valid positions
+0287:             padded_robot_features = padded_robot_features.view(B, T, Nr, self.in_c)
+0289:             # Compute global robot summary for each batch
+0290:             robot_global_summaries = []
+0292:                 # Get valid robot features for this batch across all timesteps
+0293:                 batch_robot_exists = robot_exists[b]  # (T, Nr)
+0294:                 batch_robot_features = padded_robot_features[b]  # (T, Nr, D)
+0296:                 # Extract only valid robot features
+0297:                 valid_robot_features = batch_robot_features[batch_robot_exists]  # (N_valid_robot, D)
+0299:                 if valid_robot_features.shape[0] > 0:
+0300:             # Max pooling across all valid robot points for this batch
+0301:                     batch_summary = valid_robot_features.max(dim=0, keepdim=True)[0]  # (1, D)
+0303:                     # If no robot features in this batch, use zero
+0304:                     batch_summary = torch.zeros(1, self.in_c, device=point.feat.device)
+0306:                 robot_global_summaries.append(batch_summary)
+0308:             robot_global_summary = torch.stack(robot_global_summaries, dim=0)  # (B, 1, D)
+0309:             robot_global_summary = robot_global_summary.expand(-1, Ns, -1)  # (B, Ns, D)
+0310:             # Apply FiLM modulation for robot global summary
+0311:             robot_modulated = robot_global_summary * self.robot_film_gamma + self.robot_film_beta
+0312:             padded_scene_feat = scene_feat_output + skip_modulated + robot_modulated
+0331:             outputs = {"pred": dynamics, "log_var": log_var}
+0336: class BaseModel(nn.Module):
+0342:         self.T = CONTEXT_HORIZON + PRED_HORIZON
+0345:         self.channels = args.predictor_dim
+0356:         self.robot_proj = MLP(data_info_dict['robot_features_dim'], self.channels, self.channels)
+0358:         self.robot_type_emb = nn.Parameter(torch.zeros(1, self.channels))
+0361:             nn.init.kaiming_normal_(self.robot_type_emb)
+0363:         # ---------------------------- dynamics predictor ---------------------------- #
+0364:         self.dynamics_predictor = DynamicsPredictor(args, self.channels, self.T)
+0383:         self.register_buffer("robot_norm_mean", stats.robot_mean)              # (D, Fr)
+0384:         self.register_buffer("robot_norm_var", stats.robot_var)                # (D, Fr)
+0404:     def normalize_robot_features(self, robot_features):
+0405:         return norm_stats_utils.normalize_robot_features(
+0406:             robot_features,
+0408:             self.robot_norm_mean,
+0409:             self.robot_norm_var,
+0421:         B = data_dict["scene_flows"].shape[0]
+0423:             batch_domains = data_dict['__domain__']
+0424:             assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0425:             assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0427:                 [self._domain_to_index[dom] for dom in batch_domains],
+0434:     def forward(self, data_dict, training=True, encoded_scene_feat0=None):
+0440:         scene_coord0 = data_dict["scene_flows"][:, 0]  # (B,Ns,3)
+0443:         robot_coord_seq = data_dict["robot_flows"]  # (B,T,Nr,3)
+0444:         robot_feat_seq  = data_dict["robot_features"]  # (B,T,Nr,Fr)
+0445:         robot_exists = data_dict["robot_exists"]  # (B,T,Nr)
+0448:         _, T, Nr, _ = robot_coord_seq.shape
+0450:         # ---------------------------- set batch domain indices ---------------------------- #
+0451:         batch_domains = data_dict['__domain__']
+0452:         assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0453:         assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0454:         for dom in batch_domains:
+0455:             assert dom in self._domain_to_index, f"Unknown domain '{dom}' in batch."
+0457:             [self._domain_to_index[dom] for dom in batch_domains],
+
+----- pointworld/checkpoint_contract.py -----
+0029:     "predictor_dim",
+0030:     "max_scene_points",
+0031:     "max_robot_points",
+0063:     "predictor_dim": int,
+0064:     "max_scene_points": int,
+0065:     "max_robot_points": int,
+0076:     "max_scene_points": ("max_scene_particles",),
+0077:     "max_robot_points": ("max_robot_particles",),
+
+----- pointworld/embeddings.py -----
+0040:     def forward(self, t_scalar):
+
+----- pointworld/losses.py -----
+0028:     pred_exists_supervised,
+0034:     # Standard continuous prediction loss
+0068:     output_flows,
+0069:     gt_flows,
+0074:     pred_exists_supervised,
+0076:     pred_norm,
+0080:     l2 = torch.norm(output_flows - gt_flows, dim=-1)  # (B,T,NS)
+0088:         pred_exists_supervised,
+0091:         pred_norm,
+0113:     output_scene_flows = outputs["scene_flows"]  # (B,T,NS,3)
+0114:     gt_scene_flows = data_dict["gt_scene_flows"]  # (B,T,NS,3)
+0119:     gt_target = data_dict["gt_scene_flows_relative"]
+0130:     pred = ~context
+0131:     pred_exists_supervised = pred & exists & supervised
+0171:         pred_exists_supervised,
+0179:         output_scene_flows,
+0180:         gt_scene_flows,
+0185:         pred_exists_supervised,
+0187:         outputs["pred"],
+0198:         output_scene_flows,
+0199:         gt_scene_flows,
+0204:         pred_exists_supervised,
+0208:         outputs["pred"],
+0228:                     assert unique.numel() == 1, "Mixed confidence seeds detected in batch"
+0236:         l2_full = torch.norm(output_scene_flows - gt_scene_flows, dim=-1)  # (B,T,Ns)
+0239:         valid = filt & pred_exists_supervised
+
+----- pointworld/metrics.py -----
+0030:     pred_exists_supervised,
+0033:     pred_norm,
+0037:     assert pred_norm is not None
+0043:     num_valid_supervision = pred_exists_supervised.sum().float()
+0044:     num_moved = (moved_mask & pred_exists_supervised).sum().float()
+0045:     num_static = (static_mask & pred_exists_supervised).sum().float()
+0058:     #  L2 position errors and prediction magnitude statistics            #
+0072:     _safe_stat(l2, moved_mask & pred_exists_supervised, "l2_moved")
+0073:     _safe_stat(l2, static_mask & pred_exists_supervised, "l2_static")
+0074:     _safe_stat(l2, pred_exists_supervised, "l2")
+0075:     _safe_stat(pred_norm, pred_exists_supervised, "pred", max_min=True)
+0076:     _safe_stat(pred_norm, pred_exists_supervised & moved_mask, "pred_moved", max_min=True)
+0077:     _safe_stat(pred_norm, pred_exists_supervised & static_mask, "pred_static", max_min=True)
+0083:     mask_flat = pred_exists_supervised.view(-1)
+0107:     conf = conf_flat.view_as(pred_exists_supervised)
+0117:     _safe_stat(l2, moved_mask & pred_exists_supervised & conf_mask, "l2_moved_conf")
+0118:     _safe_stat(l2, static_mask & pred_exists_supervised & conf_mask, "l2_static_conf")
+0119:     _safe_stat(l2, pred_exists_supervised & conf_mask, "l2_conf")
+0140:     output_scene_flows,
+0141:     gt_scene_flows,
+0146:     pred_exists_supervised,
+0150:     pred_norm,
+0164:                 output_scene_flows[idx],
+0165:                 gt_scene_flows[idx],
+0170:                 pred_exists_supervised[idx],
+0172:                 pred_norm[idx],
+
+----- pointworld/norm_stats.py -----
+0085:     robot_mean: torch.Tensor
+0086:     robot_var: torch.Tensor
+0139:         "gt_scene_flows_relative",
+0171:     robot_domain_means = []
+0172:     robot_domain_vars = []
+0176:         robot_mean_np = _collect_stat(all_stats, d, "robot_features", "mean")
+0177:         robot_var_np = _collect_stat(all_stats, d, "robot_features", "variance")
+0180:         robot_mean = torch.tensor(robot_mean_np, device=device, dtype=torch.float32)
+0181:         robot_var = torch.tensor(robot_var_np, device=device, dtype=torch.float32).clamp(min=var_floor)
+0184:         robot_domain_means.append(robot_mean)
+0185:         robot_domain_vars.append(robot_var)
+0189:     robot_mean = torch.stack(robot_domain_means)  # (D, Fr)
+0190:     robot_var = torch.stack(robot_domain_vars)    # (D, Fr)
+0199:         robot_mean=robot_mean,
+0200:         robot_var=robot_var,
+0209:     assert dom_idx.dim() == 1 and dom_idx.shape[0] == B, "Domain indices shape mismatch with batch size."
+0220:     assert dom_idx.dim() == 1 and dom_idx.shape[0] == B, "Domain indices shape mismatch with batch size."
+0226: def normalize_robot_features(robot_features, dom_idx, robot_mean, robot_var):
+0227:     assert robot_features.ndim >= 2, "robot_features must be at least 2D"
+0228:     B = robot_features.shape[0]
+0229:     assert dom_idx.dim() == 1 and dom_idx.shape[0] == B, "Domain indices shape mismatch with batch size."
+0230:     means = robot_mean[dom_idx]  # (B, Fr)
+0231:     sigmas = robot_var[dom_idx].sqrt()  # (B, Fr)
+0232:     while means.dim() < robot_features.dim():
+0235:     return (robot_features - means) / sigmas
+0241:     assert dom_idx.dim() == 1 and dom_idx.shape[0] == B, "Domain indices shape mismatch with batch size."
+
+----- ptv3/module.py -----
+0059:     def forward(self, input):
+
+----- ptv3/ptv3.py -----
+0050:     def forward(self, x: torch.Tensor) -> torch.Tensor:
+0064:     def forward(self, coord):
+0176:     def forward(self, point):
+0186:         # padding and reshape feat and batch for serialized point patch
+0224:     def forward(self, x):
+0313:     def forward(self, point: Point):
+0368:     def forward(self, point: Point, skip_postprocess=False):
+0382:         grid_coord = grid_coord | point.batch.view(-1, 1) << 48
+0395:         # head_indices of each cluster, for reduce attr e.g. code, batch
+0405:             batch=point.batch[head_indices],
+0470:     def forward(self, point):
+0511:     def forward(self, point: Point):
+0716:     def forward(self, data_dict):
+0728:     def forward_encoder(self, data_dict):
+0738:     def forward_decoder(self, point):
+
+----- ptv3/serialization/default.py -----
+0009: def encode(grid_coord, batch=None, depth=16, order="z"):
+0021:     if batch is not None:
+0022:         batch = batch.long()
+0023:         code = batch << depth * 3 | code
+0030:     batch = code >> depth * 3
+0038:     return grid_coord, batch
+0043:     # we block the support to batch, maintain batched code in Point class
+
+----- ptv3/serialization/hilbert.py -----
+0155:     # Iterate forwards through the bits.
+0157:         # Iterate forwards through the dimensions.
+
+----- ptv3/serialization/z_order.py -----
+0081:       b (torch.Tensor or int): The batch index of the coordinates, and should be
+0106:     and the batch index based on pre-computed look up tables.
+
+----- ptv3/structure.py -----
+0013: from .utils import offset2batch, batch2offset
+0020:     a batched point cloud. The property with the following names have a specific definition
+0026:     - "offset": if not exist, initialized as batch size is 1;
+0027:     - "batch": if not exist, initialized as batch size is 1;
+0042:         # If one of "offset" or "batch" do not exist, generate by the existing one
+0043:         if "batch" not in self.keys() and "offset" in self.keys():
+0044:             self["batch"] = offset2batch(self.offset)
+0045:         elif "offset" not in self.keys() and "batch" in self.keys():
+0046:             self["offset"] = batch2offset(self.batch)
+0052:         relay on ["grid_coord" or "coord" + "grid_size", "batch", "feat"]
+0055:         assert "batch" in self.keys()
+0086:             encode(self.grid_coord, self.batch, depth, order=order_) for order_ in order
+0115:         relay on ["grid_coord" or "coord" + "grid_size", "batch", "feat"]
+0119:         assert {"feat", "batch"}.issubset(self.keys())
+0138:                 [self.batch.unsqueeze(-1).int(), self.grid_coord.int()], dim=1
+0141:             batch_size=self.batch[-1].tolist() + 1,
+
+----- ptv3/utils.py -----
+0029: def offset2batch(offset):
+0037: def batch2offset(batch):
+0038:     return torch.cumsum(batch.bincount(), dim=0).long()
+
+----- robot_sampler.py -----
+0027: # Global gripper keywords for different robot types
+0028: GRIPPER_KEYWORDS = ['finger', 'knuckle', 'robotiq', 'gripper']
+0032: ROBOTOIQ_MIMIC_JOINTS = (
+0041: def build_robotiq_joint_dict(
+0045:     """Expand a single Robotiq finger joint position into its mimic joints.
+0047:     Uses the same sign conventions as the deploy PK mapping (see deploy/robots.py).
+0048:     Expects finger_joint to be a tensor with batch dimension (B,) or (B,1).
+0050:     missing = [name for name, _ in ROBOTOIQ_MIMIC_JOINTS if name not in joint_names]
+0052:         raise KeyError(f"Missing Robotiq joints in URDF: {missing}")
+0054:     return {name: (fj * scale) for name, scale in ROBOTOIQ_MIMIC_JOINTS}
+0120:     Convert joint tensor to dictionary format for RobotSampler.fk().
+0138:         # Extract joint values and preserve batch dimensions
+0140:         # Flatten all batch dimensions for fk(), then we'll reshape after
+0141:         joint_dict[joint_name] = joint_values.reshape(-1)  # (batch_size,)
+0154: class RobotSampler:
+0156:     GPU-accelerated robot point sampler using pytorch_kinematics for batched forward kinematics.
+0158:     This class handles presampling of robot mesh points and efficient batched transformation
+0171:         Initialize the GPU-accelerated RobotSampler.
+0174:             urdf_path: Path to the robot URDF file
+0210:         self.robot_urdf = urdfpy.URDF.load(self.urdf_path)
+0251:         print(f"Initialized RobotSampler with {len(self.joint_names)} movable joints on {self.device}")
+0264:         fk_ref = self.robot_urdf.visual_trimesh_fk(cfg=reference_cfg)
+0273:         link_tf_ref = self.chain.forward_kinematics(zero_cfg)
+0316:         Pre-sample points and normals from robot visual meshes.
+0329:         fk_ref = self.robot_urdf.visual_trimesh_fk(cfg=reference_cfg)
+0413:         Perform batched forward kinematics and return transforms for the *specified* links only.
+0416:             joint_values: Dictionary mapping joint names to batched joint values. Each tensor can
+0417:                           have shape (batch_size,) or (batch_size, 1).
+0424:             Dictionary mapping each requested link name to its batched 4×4 homogeneous transform
+0425:             matrix with shape (batch_size, 4, 4).
+0433:         # Infer batch size from joint values
+0434:         batch_size = None
+0446:                 if batch_size is None:
+0447:                     batch_size = values.shape[0]
+0448:                 elif values.shape[0] != batch_size:
+0449:                     raise ValueError(f"Inconsistent batch sizes in joint_values")
+0453:         assert batch_size is not None, "No valid joint values provided"
+0458:                 default_value = torch.full((batch_size,), self.joint_defaults[joint_name], 
+0472:         # Perform batched FK *only* for the requested frames
+0473:         transform_dict = self.chain.forward_kinematics(
+0483:         # Apply R1Pro base link offset as a left-multiplied translation in the robot frame
+0499:         Compute robot points, normals, and colors for all timesteps using batched operations.
+0502:             joint_values: Dictionary mapping joint names to values with batch dimension
+0503:                          Each tensor should have shape (batch_size,) or (batch_size, 1)
+0507:                 - points: (batch_size, num_points, 3) torch.Tensor
+0508:                 - colors: (batch_size, num_points, 3) torch.Tensor (magenta)
+0509:                 - normals: (batch_size, num_points, 3) torch.Tensor  
+0514:         # Infer batch size from transforms
+0515:         batch_size = next(iter(link_transforms.values())).shape[0] if link_transforms else 1
+0520:         all_points = torch.zeros((batch_size, total_points, 3), dtype=self.dtype, device=self.device)
+0521:         all_normals = torch.zeros((batch_size, total_points, 3), dtype=self.dtype, device=self.device)
+0522:         all_colors = torch.zeros((batch_size, total_points, 3), dtype=torch.uint8, device=self.device)
+0543:                     T_link = link_transforms[link_name]  # (batch_size, 4, 4)
+0558:             # Batched matrix multiplication: (batch_size, 4, 4) @ (4, n_points) -> (batch_size, 4, n_points)
+0559:             world_points_homo = torch.bmm(T, local_points_homo.T.unsqueeze(0).repeat(batch_size, 1, 1))
+0560:             world_points = world_points_homo[:, :3, :].transpose(1, 2)  # (batch_size, n_points, 3)
+0563:             R = T[:, :3, :3]  # (batch_size, 3, 3)
+0564:             world_normals = torch.bmm(R, local_normals.T.unsqueeze(0).repeat(batch_size, 1, 1))
+0565:             world_normals = world_normals.transpose(1, 2)  # (batch_size, n_points, 3)
+
+----- scene_featurizer.py -----
+0061:             self._load_model_distributed(lambda: self._load_dinov3_model(config, model_name))
+0063:             self.dinov3 = self._load_dinov3_model(config, model_name)
+0114:     def _load_dinov3_model(self, config, model_name):
+0138:     # ------------------------------------------------------------------ forward
+0141:     def forward(self, scene_coord, scene_exists, camera_data):
+0143:         Optimized forward method that directly samples from patch features without interpolation.
+0209:         # world -> cam and cam -> pixels in FP32 to avoid FP16 overflow/inf
+0377:     def forward(self, data_dict):
+0378:         scene_coord0 = data_dict["scene_flows"][:, 0]  # (B, Ns, 3)
+
+----- third_party/dinov3/dinov3/checkpointer/checkpointer.py -----
+0184:     def load_state_dict_pre_hook(
+0199:     def load_state_dict_post_hook(module, incompatible_keys):
+0216:     module.register_load_state_dict_pre_hook(load_state_dict_pre_hook)
+0217:     module.register_load_state_dict_post_hook(load_state_dict_post_hook)
+0277:         chkpt = torch.load(checkpoint_path, map_location="cpu")["teacher"]
+0296:         model.load_state_dict(
+0311:     state_dict = torch.load(pretrained_weights, map_location="cpu")
+0319:     msg = model.load_state_dict(state_dict, strict=False)
+
+----- third_party/dinov3/dinov3/configs/config.py -----
+0048:         cfg.optim.lr *= cfg.train.batch_size_per_gpu * distributed.get_world_size() / 256.0
+0052:         cfg.optim.lr *= 4 * math.sqrt(cfg.train.batch_size_per_gpu * distributed.get_world_size() / 1024.0)
+0128:     global_batch_size = base_cfg.multidistillation.global_batch_size
+0151:     assert global_batch_size % n_gpus == 0
+0156:     args.opts += [f"train.batch_size_per_gpu={global_batch_size // total_n_gpus}"]
+
+----- third_party/dinov3/dinov3/data/__init__.py -----
+0006: from .adapters import DatasetWithEnumeratedTargets
+0009: from .loaders import SamplerType, make_data_loader, make_dataset
+0010: from .meta_loaders import CombinedDataLoader
+
+----- third_party/dinov3/dinov3/data/adapters.py -----
+0008: from torch.utils.data import Dataset
+0011: def extend_samples_with_index(dataset_class):
+0012:     class DatasetWithIndex(dataset_class):
+0014:             root = dataset_class.get_root()
+0021:     return DatasetWithIndex
+0024: class DatasetWithEnumeratedTargets(Dataset):
+0026:     If pad_dataset is set, pads based on torch's DistributedSampler implementation, which
+0027:     with drop_last=False pads the last batch to be a multiple of the world size.
+0031:     def __init__(self, dataset: Dataset, pad_dataset: bool = False, num_replicas: Optional[int] = None):
+0032:         self._dataset = dataset
+0033:         self._size = len(self._dataset)
+0035:         self._pad_dataset = pad_dataset
+0036:         if self._pad_dataset:
+0037:             assert num_replicas is not None, "num_replicas should be set if pad_dataset is True"
+0038:             self._padded_size = num_replicas * ((len(dataset) + num_replicas - 1) // num_replicas)
+0041:         assert self._pad_dataset or index < self._size
+0042:         return self._dataset.get_image_relpath(index % self._size)
+0045:         assert self._pad_dataset or index < self._size
+0046:         return self._dataset.get_image_data(index % self._size)
+0049:         target = self._dataset.get_target(index % self._size)
+0051:             assert self._pad_dataset
+0056:         assert self._pad_dataset or index < self._size
+0057:         return self._dataset.get_sample_decoder(index % self._size)
+0060:         image, target = self._dataset[index % self._size]
+0062:             assert self._pad_dataset
+
+----- third_party/dinov3/dinov3/data/collate.py -----
+0019:     local_batch_size=None,
+0035:     if local_batch_size is not None:
+0038:         B = n_global_crops * local_batch_size
+0081: # def get_batch_subset(collated_data_batch, target_bs):
+0082: def get_batch_subset(collated_data_batch, divide_by):
+0083:     old_bs = collated_data_batch["collated_global_crops"].shape[0] // 2
+0086:         collated_data_batch["collated_global_crops"].unflatten(0, (2, old_bs)).narrow(1, 0, target_bs).flatten(0, 1)
+0089:         collated_data_batch["collated_local_crops"].unflatten(0, (-1, old_bs)).narrow(1, 0, target_bs).flatten(0, 1)
+0092:     masks_old_bs = collated_data_batch["collated_masks"].shape[0] // 2
+0095:         collated_data_batch["collated_masks"]
+0103:         _unbind = list(collated_data_batch["collated_masks"].unbind(0))
+0110:     upperbound = collated_data_batch["upperbound"]
+0112:     new_batch = {
+0122:     if "global_batch_size" in collated_data_batch.keys():
+0123:         new_batch["global_batch_size"] = collated_data_batch["global_batch_size"] // divide_by
+0125:     return new_batch
+
+----- third_party/dinov3/dinov3/data/datasets/ade20k.py -----
+0013: from .extended import ExtendedVisionDataset
+0048: class ADE20K(ExtendedVisionDataset):
+
+----- third_party/dinov3/dinov3/data/datasets/coco_captions.py -----
+0013: from .extended import ExtendedVisionDataset
+0015: # Dataset: https://www.kaggle.com/datasets/nikhil7280/coco-image-caption
+0051: class CocoCaptions(ExtendedVisionDataset):
+
+----- third_party/dinov3/dinov3/data/datasets/extended.py -----
+0008: from torchvision.datasets import VisionDataset
+0013: class ExtendedVisionDataset(VisionDataset):
+
+----- third_party/dinov3/dinov3/data/datasets/image_net.py -----
+0015: from .extended import ExtendedVisionDataset
+0055: class ImageNet(ExtendedVisionDataset):
+0196:             dataset = None
+0205:             from torchvision.datasets import ImageFolder
+0207:             dataset_root = os.path.join(self.root, split.get_dirname())
+0208:             dataset = ImageFolder(dataset_root)
+0209:             sample_count = len(dataset)
+0211:             for sample in dataset.samples:
+0242:             assert dataset
+0250:                 image_full_path, class_index = dataset.samples[index]
+
+----- third_party/dinov3/dinov3/data/datasets/image_net_22k.py -----
+0018: from .extended import ExtendedVisionDataset
+0069: class ImageNet22k(ExtendedVisionDataset):
+
+----- third_party/dinov3/dinov3/data/datasets/nyu.py -----
+0013: from .extended import ExtendedVisionDataset
+0031: class NYU(ExtendedVisionDataset):
+
+----- third_party/dinov3/dinov3/data/loaders.py -----
+0013: from .datasets import ADE20K, CocoCaptions, ImageNet, ImageNet22k, NYU
+0046: def _parse_dataset_str(dataset_str: str):
+0047:     tokens = dataset_str.split(":")
+0076:         raise ValueError(f'Unsupported dataset "{name}"')
+0081: def make_dataset(
+0083:     dataset_str: str,
+0089:     Creates a dataset with the specified parameters.
+0092:         dataset_str: A dataset string description (e.g. ImageNet:split=TRAIN).
+0098:         The created dataset.
+0100:     logger.info(f'using dataset: "{dataset_str}"')
+0102:     class_, kwargs = _parse_dataset_str(dataset_str)
+0103:     dataset = class_(transform=transform, target_transform=target_transform, transforms=transforms, **kwargs)
+0105:     logger.info(f"# of dataset samples: {len(dataset):,d}")
+0107:     # Aggregated datasets do not expose (yet) these attributes, so add them.
+0108:     if not hasattr(dataset, "transform"):
+0109:         dataset.transform = transform
+0110:     if not hasattr(dataset, "target_transform"):
+0111:         dataset.target_transform = target_transform
+0112:     if not hasattr(dataset, "transforms"):
+0113:         dataset.transforms = transforms
+0115:     return dataset
+0120:     dataset,
+0127:     sample_count = len(dataset)
+0170:             dataset=dataset,
+0185:     dataset,
+0186:     batch_size: int,
+0202:         dataset: A dataset (third party, LaViDa or WebDataset).
+0203:         batch_size: The size of batches to generate.
+0208:         sampler_size: The number of images per epoch (when applicable) or -1 for the entire dataset.
+0210:         drop_last: Whether the last non-full batch of data should be dropped.
+0211:         persistent_workers: maintain the workers Dataset instances alive after a dataset has been consumed once.
+0212:         collate_fn: Function that performs batch collation
+0213:         worker_init_fn: Optional init function for each dataloader worker.
+0217:         dataset=dataset,
+0226:     data_loader = torch.utils.data.DataLoader(
+0227:         dataset,
+0229:         batch_size=batch_size,
+0239:         logger.info(f"# of batches: {len(data_loader):,d}")
+
+----- third_party/dinov3/dinov3/data/meta_loaders.py -----
+0016: class CombinedDataLoader:
+0027:         batch_size: int,
+0036:         assert np.all([loader.batch_size == batch_size for loader in loaders]), (
+0037:             f"All individual loaders must have the same batch size to the combined data loader for combining_mode={combining_mode}"
+0041:         self.batch_size = batch_size
+
+----- third_party/dinov3/dinov3/data/transforms.py -----
+0160: def get_target_transform(dataset_str):
+0161:     if "VOC2007" in dataset_str:
+0163:     elif "IMaterialist" in dataset_str:
+
+----- third_party/dinov3/dinov3/distributed/torch_distributed_wrapper.py -----
+0136:             # Slurm job created with sbatch, submitit, etc...
+
+----- third_party/dinov3/dinov3/eval/accumulators.py -----
+0027:     def update(self, preds: Tensor, target: Tensor, index: Tensor) -> None:
+0038:     def update(self, preds: Tensor, target: Tensor, index: Tensor) -> None:
+0047:     Accumulate predictions and targets across processes
+0055:     def update(self, preds: Tensor, target: Tensor, index: Tensor) -> None:
+0056:         assert len(preds) == len(target) == len(index)
+0058:         self._local_values["preds"].append(preds)
+0071:         preds, target, index = [self._gathered_values[k] for k in ["preds", "target", "index"]]
+0072:         assert len(preds) == len(target) == len(index) and index.min() == 0
+0073:         preds_ordered = torch.zeros((index.max() + 1, *preds.shape[1:]), dtype=preds.dtype, device=preds.device)
+0074:         preds_ordered[index] = preds
+0077:         return {"preds": preds_ordered, "target": target_ordered}
+
+----- third_party/dinov3/dinov3/eval/data.py -----
+0013: from torchvision.datasets.vision import StandardTransform
+0026:         return self.dataset.get_target(actual_index)
+0030:         return self.dataset.transforms
+0033: def get_target_transform(dataset) -> Optional[Callable]:
+0034:     if hasattr(dataset, "transforms"):
+0035:         if isinstance(dataset.transforms, StandardTransform):
+0036:             return dataset.transforms.target_transform
+0037:         raise ValueError("Dataset has a non-standard .transforms property")
+0038:     if hasattr(dataset, "target_transform"):
+0039:         return dataset.target_transform
+0044: def get_labels(dataset) -> torch.Tensor:
+0046:     Get the labels of a classification dataset, as a Tensor, using the `get_targets` method
+0048:     If the dataset has a target transform, iterate over the whole dataset to get the
+0051:     logger.info("Getting dataset labels ...")
+0052:     if hasattr(dataset, "get_targets") or hasattr(dataset, "get_target"):
+0053:         if hasattr(dataset, "get_targets"):  # Returns a np.array
+0054:             labels = dataset.get_targets()
+0055:         elif hasattr(dataset, "get_target"):
+0056:             labels = [dataset.get_target(i) for i in range(len(dataset))]
+0057:         target_transform = get_target_transform(dataset)
+0062:         labels = [dataset[i][1] for i in range(len(dataset))]
+0066: def get_num_classes(dataset) -> int:
+0068:     Get the labels of a dataset and compute the number of classes
+0070:     labels = get_labels(dataset)
+0079:     the indices of all the dataset elements that share this label.
+0093: def _shuffle_dataset(dataset: torch.Tensor, seed: int = 0):
+0095:     Shuffling a dataset by subsetting it with a random permutation of its indices
+0099:     random_indices = torch.randperm(len(dataset), generator=random_generator)
+0100:     return SubsetEx(dataset, random_indices)
+0103: def _subset_dataset_per_class(
+0106:     dataset_size: int,
+0111:     Helper function to select a percentage of a dataset, equally distributed across classes,
+0112:     or to take the same number of elements from each class of the dataset.
+0119:     final_indices_bool = torch.zeros(dataset_size, dtype=bool)
+0134:     dataset_size: int,
+0138:     Helper function to refine a subset of a multi-label dataset (indices_bool)
+0151:     final_indices_bool = _subset_dataset_per_class(
+0152:         class_indices_mapping, n_or_percent_per_class, dataset_size, seed, True
+0162: def split_train_val_datasets(train_dataset, split_percentage: float = 0.1, shuffle_train: bool = True):
+0164:     Splitting a percent of the train dataset to choose hyperparameters, taking the same percentage for each class.
+0168:     logger.info(f"Selecting {int(split_percentage * 100)}% of the train dataset as the validation set")
+0170:         logger.info("Shuffling train dataset before splitting in train and validation sets")
+0171:         train_dataset = _shuffle_dataset(train_dataset)
+0172:     train_labels = get_labels(train_dataset)
+0180:     val_dataset = SubsetEx(train_dataset, val_mask.nonzero().flatten())
+0181:     train_dataset = SubsetEx(train_dataset, (~val_mask).nonzero().flatten())
+0182:     return train_dataset, val_dataset
+0185: def create_train_dataset_dict(
+0186:     train_dataset,
+0192:     Randomly split a dataset for few-shot evaluation, with `few_shot_k_or_percent` being
+0194:     and values are the dataset subset for this "try".
+0196:     Format is {"nth-try": dataset}
+0201:         return {0: train_dataset}
+0204:     train_labels = get_labels(train_dataset)
+0206:     train_dataset_dict: dict[int, Any] = {}
+0212:         t_subset_bool = _subset_dataset_per_class(
+0215:             dataset_size=len(train_labels),
+0223:                 dataset_size=len(train_labels),
+0228:         train_dataset_dict[t] = SubsetEx(train_dataset, t_subset_bool.nonzero().flatten())
+0229:     return train_dataset_dict
+0232: def extract_features_for_dataset_dict(
+0233:     model, dataset_dict: dict[int, dict[int, Any]], batch_size: int, num_workers: int, gather_on_cpu=False
+0236:     Extract features for each subset of dataset in the context of few-shot evaluations
+0239:     for try_n, dataset in dataset_dict.items():
+0240:         features, labels = extract_features(model, dataset, batch_size, num_workers, gather_on_cpu=gather_on_cpu)
+0245: def pad_multilabel_and_collate(batch, pad_value=-1):
+0247:     This method pads and collates a batch of (image, (index, target)) tuples, coming from
+0248:     DatasetWithEnumeratedTargets, with targets that are list of potentially varying sizes.
+0249:     The targets are padded to the length of the longest target list in the batch.
+0251:     maxlen = max(len(targets) for _, (_, targets) in batch)
+0252:     padded_batch = [
+0254:         for image, (index, targets) in batch
+0256:     return torch.utils.data.default_collate(padded_batch)
+
+----- third_party/dinov3/dinov3/eval/depth/checkpoint_utils.py -----
+0023:     checkpoint = torch.load(checkpoint_path, map_location="cpu")
+
+----- third_party/dinov3/dinov3/eval/depth/config.py -----
+0049:     save_separate_files: bool = False  # set to true to save individual files (image, prediction, gt)
+0053: class DatasetsConfig:
+0104:     ignored_value: float = 0.0  # If depth pixels have this value in the dataset, they will be ignored
+0105:     align_least_squares: bool = False  # Choose whether to align predictions to ground truth during testing
+0121:     datasets: DatasetsConfig = field(default_factory=DatasetsConfig)
+0134:     assert config.datasets.train is not None
+
+----- third_party/dinov3/dinov3/eval/depth/data.py -----
+0014: from dinov3.data import make_dataset, make_data_loader, DatasetWithEnumeratedTargets, SamplerType
+0022:     """Worker init func for dataloader.
+0036: def build_dataloader(
+0038:     dataset_str: str,
+0041:     batch_size: int = 1,
+0048:     Build a dataloader from lavida descriptor strings.
+0050:     When a list is used, the resulting dataset is
+0051:     a concatenation of all the listed datasets.
+0053:     transforms: transforms for the dataset
+0054:     dataset_str (str): a dataset descriptor, e.g. 'NYU:split=TRAIN'
+0056:     split (str): dataset split (choice: ['train', 'val', 'test'])
+0057:     batch_size (int): batch size
+0059:     num_workers (int): number of workers for the dataloader
+0065:     ds = make_dataset(dataset_str=dataset_str, transforms=transforms)
+0066:     logger.info(f"Dataset {split}:\n{ds}")
+0069:         assert batch_size == 1, "Evaluation should only be done at batch size 1!"
+0070:         ds = DatasetWithEnumeratedTargets(ds, pad_dataset=True, num_replicas=n_gpus)
+0076:     dataloader = make_data_loader(
+0077:         dataset=ds,
+0078:         batch_size=batch_size,
+0089:         return InfiniteDataloader(dataloader)
+0091:     return dataloader
+0094: class InfiniteDataloader:
+0095:     def __init__(self, dataloader: torch.utils.data.DataLoader):
+0096:         self.dataloader = dataloader
+0097:         self.data_iterator = iter(dataloader)
+0098:         self.sampler = dataloader.sampler
+0106:         return len(self.dataloader)
+0113:             self.data_iterator = iter(self.dataloader)
+
+----- third_party/dinov3/dinov3/eval/depth/eval.py -----
+0022: from dinov3.eval.depth.data import build_dataloader
+0023: from dinov3.eval.depth.datasets.datasets_utils import _EvalCropType, make_valid_mask
+0027: from dinov3.eval.depth.visualization_utils import depth_tensor_to_colorized_pil, save_predictions
+0043:     # 1- define dataset
+0045:     dataloader = build_dataloader(
+0046:         dataset_str=config.datasets.test + f":root={config.datasets.root}",
+0050:         batch_size=1,
+0055:     return evaluate_depther_with_dataloader(
+0056:         dataloader,
+0072: def evaluate_depther_with_dataloader(
+0073:     dataloader: torch.utils.data.DataLoader,
+0087:     Evaluate a dense estimation model with a dataloader
+0090:     - dataloader: a torch.utils.data.DataLoader
+0096:     - save_dir (str): saving directory for results (metrics and predictions)
+0100:     - align_least_squares (bool): if True, aligns prediction in scale and shift with GT using least squares error minimization
+0116:         hook = depther.register_forward_hook(inverse_tta_hook(LeftRightFlipAug(flip=True)))
+0120:     for batch_img, target in metric_logger.log_every(dataloader, 10, header=header):
+0122:         # batchify augmentations together
+0123:         assert batch_img[0].shape[0] == 1
+0124:         batch_img = torch.cat(batch_img, dim=0).to(device)
+0127:         preds = depther(batch_img)
+0128:         # Skip padded indices AFTER prediction, so that each rank can process the
+0129:         # Same number of forwards, necessary for a sharded backbone
+0133:         # in case tta inflated the batch
+0134:         B, C, _, _ = preds.shape
+0137:         # run post processing on ground truth and prediction
+0150:         # resize -if necessary- prediction to match size of gt
+0151:         if gt_map.shape[-2:] != preds.shape[-2:]:
+0152:             preds = torch.nn.functional.interpolate(
+0153:                 input=preds,
+0159:             preds = torch.stack([align_depth_least_square(gt_map, p, valid_mask)[0] for p in preds])
+0160:             preds = preds.to(device)
+0163:             assert preds.shape[0] == 1, "Cannot save results for more than one decoder"
+0164:             save_predictions(
+0165:                 img=batch_img[: preds.shape[0]],
+0166:                 pred=preds[0],
+0171:                 pred_tensor_to_pil_fn=depth_tensor_to_colorized_pil,
+0174:         preds = preds.clamp(min=eval_range[0], max=eval_range[1])
+0176:         batch_metric_values = calculate_depth_metrics(
+0178:             preds,
+0183:             value = getattr(batch_metric_values, metric, None)
+
+----- third_party/dinov3/dinov3/eval/depth/loss.py -----
+0032:     def forward(self, input, target, valid_mask=None):
+0062:     def forward(self, input, target, valid_mask=None):
+0095:     def forward(self, input, target, valid_mask=None):
+0133:     def forward(self, depth_pred, depth_gt, valid_mask=None):
+0134:         """Forward function."""
+0136:         return self.sigloss(depth_pred, depth_gt, valid_mask)
+0156:     def forward(self, depth_pred, depth_gt, valid_mask=None):
+0157:         """Forward function."""
+0162:             loss = self.dict_losses[loss_name](depth_pred, depth_gt, valid_mask)
+
+----- third_party/dinov3/dinov3/eval/depth/metrics.py -----
+0047:     pred: torch.Tensor,
+0058:     pred = pred[valid_mask]
+0064:     thresh = torch.maximum((gt / pred), (pred / gt))
+0069:     error = gt - pred
+0077:     error_log = torch.log(gt) - torch.log(pred)
+0088:         (torch.abs(torch.log10(gt) - torch.log10(pred))).mean() if "log_10" in metric_names else math.inf
+
+----- third_party/dinov3/dinov3/eval/depth/models/__init__.py -----
+0034:     use_batchnorm: bool = False
+0059:         x = depth_model(input_image)  # N C H W
+0062:             Depth is obtained as a weighted sum of depth bins, where weights are predicted logits. (see AdaBins [1] for more details)
+0075:     def forward(self, x):
+0111:     use_batchnorm: bool = False,
+0123:             use_batchnorm=use_batchnorm,
+0131:             use_batchnorm=use_batchnorm,
+0149:     def forward(self, x):
+0183:     def forward(self, x):
+0196:     use_batchnorm: bool = False,
+0218:         use_batchnorm=use_batchnorm,
+0248:         use_batchnorm=config.use_batchnorm,
+0264:         depther.decoder.load_state_dict(state_dicts["model"], strict=True)
+
+----- third_party/dinov3/dinov3/eval/depth/models/dpt_head.py -----
+0038:     used with a norm layer (e.g., BatchNorm) and activation layer (e.g., ReLU).
+0167:             self.add_module("bn", torch.nn.SyncBatchNorm(norm_channels))
+0169:             #     if isinstance(norm, (_BatchNorm, _InstanceNorm)):
+0171:             #             'Unnecessary conv bias before batch/instance norm')
+0215:     def forward(self, x: torch.Tensor, activate: bool = True, norm: bool = True, debug: bool = False) -> torch.Tensor:
+0238:     def forward(self, x):
+0273:     def forward(self, x):
+0295:         use_batchnorm=False,
+0333:         self.batchnorm_layers = nn.ModuleList(
+0334:             [nn.SyncBatchNorm(channel) if use_batchnorm else nn.Identity(channel) for channel in in_channels]
+0337:     def forward(self, inputs):
+0354:             x = self.batchnorm_layers[i](x)
+0397:     def forward(self, inputs):
+0429:     def forward(self, *inputs):
+0453:     """Vision Transformers for Dense Prediction.
+0475:         use_batchnorm=False,  # TODO
+0488:             use_batchnorm=use_batchnorm,
+0510:     def forward_features(self, inputs):
+0526:     def forward(self, inputs):
+0527:         out = self.forward_features(inputs)
+0530:     def predict(self, inputs, rescale_to=(512, 512)):
+0531:         out = self.forward_features(inputs)
+0532:         return self.conv_depth.predict(out, rescale_to=rescale_to)
+
+----- third_party/dinov3/dinov3/eval/depth/models/embed.py -----
+0025:     def forward(self, x):
+0040:     def forward(self, x):
+
+----- third_party/dinov3/dinov3/eval/depth/models/encoder.py -----
+0105:     def forward(
+
+----- third_party/dinov3/dinov3/eval/depth/models/linear_head.py -----
+0020:         use_batchnorm=False,
+0033:         # batchnorm
+0034:         self.batchnorm_layer = nn.SyncBatchNorm(self.channels) if use_batchnorm else nn.Identity(self.channels)
+0061:     def _forward_feature(self, inputs):
+0062:         """Forward function for feature maps before classifying each pixel with
+0067:             feats (Tensor): A tensor of shape (batch_size, self.channels,
+0088:     def forward(self, inputs):
+0089:         """Forward function."""
+0090:         output = self._forward_feature(inputs)
+0091:         output = self.batchnorm_layer(output)
+0095:     def predict(self, x, rescale_to=(512, 512)):
+0096:         x = self.forward(x)
+
+----- third_party/dinov3/dinov3/eval/depth/run.py -----
+0034: def _add_dataset_prefix_to_results(results_dict: Dict[str, float], dataset_name: str):
+0035:     final_dict = {dataset_name + "_" + k: v for k, v in results_dict.items()}
+0039: def eval_depther_with_model(*, depther: torch.nn.Module, config: DepthConfig):
+0050:     test_config_name = config.datasets.test.split(":", 1)[0]
+0066:     results_dict = _add_dataset_prefix_to_results(results_dict, test_config_name)
+0127:     results_dict = eval_depther_with_model(depther=depther, config=depth_config)
+0132: def main(argv=None):
+
+----- third_party/dinov3/dinov3/eval/depth/train.py -----
+0018: from dinov3.eval.depth.data import build_dataloader
+0027: from dinov3.eval.depth.datasets.datasets_utils import _EvalCropType, make_valid_mask
+0032: from dinov3.eval.depth.eval import evaluate_depther_with_dataloader
+0046:         train_dataloader: Any,
+0047:         val_dataloader: Any,
+0053:         self._train_dataset_epoch = 0  # a counter for how many times all images in the dataset were seen
+0057:         self.train_dataloader = train_dataloader
+0058:         self.val_dataloader = val_dataloader
+0059:         self.train_dataloader.sampler.set_epoch(self._train_dataset_epoch)
+0073:     def train_on_batch(self, batch):
+0077:         batch_img, depth_gt = batch
+0078:         batch_img = batch_img.to(device)
+0091:         # c) forward pass
+0092:         pred = self.depther(batch_img)
+0093:         # d) resize -if necessary- prediction to match size of gt
+0095:         if depth_gt.shape != pred.shape:
+0096:             pred = torch.nn.functional.interpolate(
+0097:                 input=pred,
+0102:         loss = self.criterion(pred, depth_gt, valid_mask)
+0117:         # update epoch for dataset
+0118:         if self.global_step % len(self.train_dataloader):
+0119:             self._train_dataset_epoch += 1
+0120:             self.train_dataloader.sampler.set_epoch(self._train_dataset_epoch)
+0136:         new_metric_values_dict, _, _ = evaluate_depther_with_dataloader(
+0137:             dataloader=self.val_dataloader,
+0187:     # 3- define transforms and dataloaders
+0190:     train_dataloader = build_dataloader(
+0192:         dataset_str=getattr(config.datasets, "train") + f":root={config.datasets.root}",
+0195:         batch_size=config.bs,
+0201:     val_dataloader = build_dataloader(
+0203:         dataset_str=getattr(config.datasets, "val") + f":root={config.datasets.root}",
+0206:         batch_size=1,
+0218:         train_dataloader=train_dataloader,
+0219:         val_dataloader=val_dataloader,
+0232:         depther.decoder.load_state_dict(chkpt["model"])
+0233:         optimizer.load_state_dict(chkpt["optimizer"])
+0240:     for batch in metric_logger.log_every(
+0241:         trainer.train_dataloader,
+0250:         loss = trainer.train_on_batch(batch)
+
+----- third_party/dinov3/dinov3/eval/depth/transforms.py -----
+0157:         pre_aug_batch_size = stacked_left_right_pair.shape[0] // 2
+0158:         assert pre_aug_batch_size * 2 == stacked_left_right_pair.shape[0]
+0160:             stacked_left_right_pair[:pre_aug_batch_size] + TF.hflip(stacked_left_right_pair[pre_aug_batch_size:])
+0170:     def forward(self, img, label):
+0182:         """NYU standard krop when training monocular depth estimation on NYU dataset.
+0249:     def forward(self, img, label):
+0266:     def forward(self, img, label):
+0283:     def forward(self, img, label):
+
+----- third_party/dinov3/dinov3/eval/depth/utils.py -----
+0017:     pred_arr: np.ndarray | torch.Tensor,
+0025:     ori_shape = pred_arr.shape  # input shape
+0026:     dtype = pred_arr.dtype
+0027:     if isinstance(pred_arr, torch.Tensor):
+0029:         pred_arr = pred_arr.to(torch.float32)  # unsupported other types
+0032:         pred_arr = pred_arr.detach().cpu().numpy()
+0036:     pred = pred_arr.squeeze()
+0045:             pred = downscaler(torch.as_tensor(pred).unsqueeze(0)).numpy()
+0048:     assert gt.shape == pred.shape == valid_mask.shape, f"{gt.shape}, {pred.shape}, {valid_mask.shape}"
+0051:     pred_masked = pred[valid_mask].reshape((-1, 1))
+0054:     _ones = np.ones_like(pred_masked)
+0055:     A = np.concatenate([pred_masked, _ones], axis=-1)
+0062:         logger.info(f"Found wrong depth: \n Pred m:{pred_arr.min()} M:{pred_arr.max()} mean: {pred_arr.mean()}")
+0065:     aligned_pred = pred_arr * scale + shift
+0068:     aligned_pred = aligned_pred.reshape(ori_shape)
+0069:     if isinstance(aligned_pred, np.ndarray):
+0070:         aligned_pred = torch.as_tensor(aligned_pred, dtype=dtype, device=device)
+0071:     return aligned_pred, scale, shift
+
+----- third_party/dinov3/dinov3/eval/depth/visualization_utils.py -----
+0061: def save_raw_predictions(
+0063:     pred: torch.Tensor,  # [1, C, H, W]
+0071:             "pred": pred.detach().cpu(),
+0078: def get_prediction_images(
+0080:     pred: torch.Tensor,  # [1, C, H, W]
+0082:     pred_tensor_to_pil: Callable[[torch.Tensor], Image.Image],
+0086:     assert pred.shape[0] == gt.shape[0] == 1
+0087:     pred_pil = pred_tensor_to_pil(pred[0].cpu())
+0088:     gt_pil = pred_tensor_to_pil(gt[0].cpu())
+0093:         pred_pil = alpha_blend(img_pil, np.array(pred_pil), alpha)
+0095:     return img_pil, pred_pil, gt_pil
+0100:     pred_pil: Image.Image,
+0109:     pred_pil, gt_pil = [
+0115:         for x in [pred_pil, gt_pil]
+0117:     return img_pil, pred_pil, gt_pil
+0120: def save_predictions(
+0122:     pred: torch.Tensor,  # [1, C, H, W]
+0127:     pred_tensor_to_pil_fn: Callable,
+0132:         save_raw_predictions(
+0134:             pred=pred,
+0141:     img_pil, pred_pil, gt_pil = get_prediction_images(
+0143:         pred=pred,
+0145:         pred_tensor_to_pil=pred_tensor_to_pil_fn,
+0150:         img_pil, pred_pil, gt_pil = resize_results(img_pil, pred_pil, gt_pil, result_config.save_resolution)
+0155:         pred_pil.save(os.path.join(vis_save_dir, f"pred_{int(save_index)}.{ext}"))
+0158:     band = np.concatenate([np.array(segm) for segm in [pred_pil, gt_pil]], axis=1)  # horizontal band
+
+----- third_party/dinov3/dinov3/eval/detection/config.py -----
+0019:     look_forward_twice: bool = True  # was default False
+0039:     dim_feedforward: int = 2048  # intermediate size of the feedforward layers in the transformer blocks
+
+----- third_party/dinov3/dinov3/eval/detection/models/backbone.py -----
+0075:     def forward(self, tensor_list: NestedTensor):
+0097:     def forward(self, tensor_list: NestedTensor):
+
+----- third_party/dinov3/dinov3/eval/detection/models/detr.py -----
+0098:         num_pred = (transformer.decoder.num_layers + 1) if two_stage else transformer.decoder.num_layers
+0100:             self.class_embed = _get_clones(self.class_embed, num_pred)
+0101:             self.bbox_embed = _get_clones(self.bbox_embed, num_pred)
+0107:             self.class_embed = nn.ModuleList([self.class_embed for _ in range(num_pred)])
+0108:             self.bbox_embed = nn.ModuleList([self.bbox_embed for _ in range(num_pred)])
+0119:     def forward(self, samples: NestedTensor):
+0120:         """The forward expects a NestedTensor, which consists of:
+0121:            - samples.tensor: batched images, of shape [batch_size x 3 x H x W]
+0122:            - samples.mask: a binary mask of shape [batch_size x H x W], containing 1 on padded pixels
+0125:            - "pred_logits": the classification logits (including no-object) for all queries.
+0126:                             Shape= [batch_size x num_queries x (num_classes + 1)]
+0127:            - "pred_boxes": The normalized boxes coordinates for all queries, represented as
+0213:             "pred_logits": outputs_classes_one2one[-1],
+0214:             "pred_boxes": outputs_coords_one2one[-1],
+0215:             "pred_logits_one2many": outputs_classes_one2many[-1],
+0216:             "pred_boxes_one2many": outputs_coords_one2many[-1],
+0225:                 "pred_logits": enc_outputs_class,
+0226:                 "pred_boxes": enc_outputs_coord,
+0235:         return [{"pred_logits": a, "pred_boxes": b} for a, b in zip(outputs_class[:-1], outputs_coord[:-1])]
+0239:     def forward(self, samples: NestedTensor):
+0240:         """The forward expects a NestedTensor, which consists of:
+0241:            - samples.tensor: batched images, of shape [batch_size x 3 x H x W]
+0242:            - samples.mask: a binary mask of shape [batch_size x H x W], containing 1 on padded pixels
+0245:            - "pred_logits": the classification logits (including no-object) for all queries.
+0246:                             Shape= [batch_size x num_queries x (num_classes + 1)]
+0247:            - "pred_boxes": The normalized boxes coordinates for all queries, represented as
+0341:             "pred_logits": outputs_classes_one2one[-1],
+0342:             "pred_boxes": outputs_coords_one2one[-1],
+0343:             "pred_logits_one2many": outputs_classes_one2many[-1],
+0344:             "pred_boxes_one2many": outputs_coords_one2many[-1],
+0345:             "pred_boxes_old": outputs_coords_old_one2one[-1],
+0346:             "pred_deltas": outputs_deltas_one2one[-1],
+0347:             "pred_boxes_old_one2many": outputs_coords_old_one2many[-1],
+0348:             "pred_deltas_one2many": outputs_deltas_one2many[-1],
+0361:                 "pred_logits": enc_outputs_class,
+0362:                 "pred_boxes": enc_outputs_coord_unact,
+0363:                 "pred_boxes_old": output_proposals,
+0364:                 "pred_deltas": enc_outputs_delta,
+0375:                 "pred_logits": a,
+0376:                 "pred_boxes": b,
+0377:                 "pred_boxes_old": c,
+0378:                 "pred_deltas": d,
+0393:     def forward(self, outputs, target_sizes, original_target_sizes=None):
+0397:             target_sizes: tensor of dimension [batch_size x 2] containing the size of each images of the batch
+0401:         out_logits, out_bbox = outputs["pred_logits"], outputs["pred_boxes"]
+0441:     def forward(self, x):
+0447: def build_model(backbone_model, args):
+
+----- third_party/dinov3/dinov3/eval/detection/models/global_ape_decoder.py -----
+0043:     def forward(
+0111:     def forward_pre(
+0145:     def forward_post(
+0179:     def forward(
+0189:             return self.forward_pre(tgt, query_pos, src, src_pos_embed, src_padding_mask, self_attn_mask)
+0191:             return self.forward_post(tgt, query_pos, src, src_pos_embed, src_padding_mask, self_attn_mask)
+0200:         look_forward_twice=False,
+0209:         self.look_forward_twice = look_forward_twice
+0234:     def forward(
+0294:                     new_reference_points if self.look_forward_twice else reference_points
+0306:         d_ffn=args.dim_feedforward,
+0316:         look_forward_twice=args.look_forward_twice,
+
+----- third_party/dinov3/dinov3/eval/detection/models/global_rpe_decomp_decoder.py -----
+0061:     def forward(
+0179:     def forward_pre(
+0217:     def forward_post(
+0255:     def forward(
+0267:             return self.forward_pre(
+0278:             return self.forward_post(
+0296:         look_forward_twice=False,
+0306:         self.look_forward_twice = look_forward_twice
+0332:     def forward(
+0411:                     new_reference_points if self.look_forward_twice else reference_points
+0423:         d_ffn=args.dim_feedforward,
+0437:         look_forward_twice=args.look_forward_twice,
+
+----- third_party/dinov3/dinov3/eval/detection/models/position_encoding.py -----
+0054:     def forward(self, tensor_list: NestedTensor):
+0095:     def forward(self, tensor_list: NestedTensor):
+
+----- third_party/dinov3/dinov3/eval/detection/models/transformer.py -----
+0047:         dim_feedforward=2048,
+0119:                 dim_feedforward,
+0251:     def forward(self, srcs, masks, pos_embeds, query_embed=None, self_attn_mask=None):
+
+----- third_party/dinov3/dinov3/eval/detection/models/transformer_encoder.py -----
+0030:     def forward(
+0049:     def __init__(self, d_model, nhead, dim_feedforward=2048, dropout=0.1, activation="relu", normalize_before=False):
+0052:         self.self_attn = nn.MultiheadAttention(d_model, nhead, dropout=0, batch_first=True)
+0053:         # Implementation of Feedforward model
+0054:         self.linear1 = nn.Linear(d_model, dim_feedforward)
+0056:         self.linear2 = nn.Linear(dim_feedforward, d_model)
+0069:     def forward_post(
+0087:     def forward_pre(
+0105:     def forward(
+0113:             return self.forward_pre(src, src_mask, src_key_padding_mask, pos)
+0114:         return self.forward_post(src, src_mask, src_key_padding_mask, pos)
+
+----- third_party/dinov3/dinov3/eval/detection/models/utils.py -----
+0014:     def forward(self, x):
+
+----- third_party/dinov3/dinov3/eval/detection/models/windows.py -----
+0042:     def forward(self, tensor_list: NestedTensor):
+
+----- third_party/dinov3/dinov3/eval/detection/util/misc.py -----
+0065: def collate_fn(batch):
+0066:     batch = list(zip(*batch))
+0067:     batch[0] = nested_tensor_from_tensor_list(batch[0])
+0068:     return tuple(batch)
+0086:         batch_shape = [len(tensor_list)] + max_size
+0087:         b, c, h, w = batch_shape
+0090:         tensor = torch.zeros(batch_shape, dtype=dtype, device=device)
+0136:     batch_size = target.size(0)
+0138:     _, pred = output.topk(maxk, 1, True, True)
+0139:     pred = pred.t()
+0140:     correct = pred.eq(target.view(1, -1).expand_as(pred))
+0145:         res.append(correct_k.mul_(100.0 / batch_size))
+0152:     Equivalent to nn.functional.interpolate, but with support for empty batch sizes.
+
+----- third_party/dinov3/dinov3/eval/knn.py -----
+0021: from dinov3.data import SamplerType, make_data_loader, make_dataset
+0022: from dinov3.data.adapters import DatasetWithEnumeratedTargets
+0031:     create_train_dataset_dict,
+0032:     extract_features_for_dataset_dict,
+0052:     dataset: str = MISSING  # train dataset path
+0053:     batch_size: int = 256  # batch size for train set feature extraction
+0059:     Useful when training and testing on the same dataset split.
+0066:     test_dataset: str = MISSING  # test dataset path
+0068:     batch_size: int | None = None  # batch size for evaluation, None to use train batch size
+0092:     save_results: bool = False  # save predictions and targets in the output directory
+0124:             logger.info("Skipping the first nearest neighbor of each element in the test dataset")
+0168:     def forward(self, features_rank):
+0177:         batch_size = neighbors_labels.shape[0]
+0179:         voting_coefficient = topk_sims_transform.view(batch_size, -1, 1)
+0192:     def forward(self, features_dict, targets):
+0195:         return {"preds": features_dict, "target": targets}
+0208:     # Create test data loader. Do not extract features in advance due to difficulties with multilabel datasets.
+0210:     test_dataset = make_dataset(
+0211:         dataset_str=config.test_dataset,
+0213:         target_transform=get_target_transform(config.test_dataset),
+0215:     assert isinstance(config.batch_size, int)  # eval batch size has been replaced by train batch size if None
+0218:         dataset=DatasetWithEnumeratedTargets(test_dataset, pad_dataset=True, num_replicas=distributed.get_world_size()),
+0219:         batch_size=config.batch_size,
+0305: def eval_knn_with_model(*, model: torch.nn.Module, autocast_dtype, config: KnnEvalConfig):
+0309:     # Setting up datasets
+0311:     train_dataset = make_dataset(
+0312:         dataset_str=config.train.dataset,
+0314:         target_transform=get_target_transform(config.train.dataset),
+0316:     train_dataset_dict = create_train_dataset_dict(
+0317:         train_dataset,
+0324:     num_classes = get_num_classes(train_dataset)
+0326:     config.eval.batch_size = config.eval.batch_size or config.train.batch_size
+0337:         train_data_dict = extract_features_for_dataset_dict(
+0338:             model, train_dataset_dict, config.train.batch_size, config.train.num_workers, gather_on_cpu=True
+0367:     results_dict = eval_knn_with_model(
+0374: def main(argv=None):
+
+----- third_party/dinov3/dinov3/eval/linear.py -----
+0030: from dinov3.data import SamplerType, make_data_loader, make_dataset
+0031: from dinov3.data.adapters import DatasetWithEnumeratedTargets
+0038: from dinov3.eval.data import create_train_dataset_dict, get_num_classes, pad_multilabel_and_collate
+0086:     dataset: str = MISSING  # train dataset path
+0087:     val_dataset: str = MISSING  # val dataset path
+0089:     batch_size: int = 128  # batch size (per GPU)
+0110:     test_datasets: Tuple[str, ...] = ()  # additional test dataset paths
+0112:     batch_size: int = 256  # batch size (per GPU)
+0136:     save_results: bool = False  # save predictions and targets in the output directory
+0176:     def forward(self, x_tokens_list):
+0187:     def forward(self, inputs):
+0188:         return {k: v.forward(inputs) for k, v in self.classifiers_dict.items()}
+0200:     def forward(self, samples, targets):
+0201:         preds = self.linear_classifier(samples)
+0203:             "preds": preds[:, self.class_mapping] if self.class_mapping is not None else preds,
+0208: def scale_lr(learning_rates, batch_size):
+0209:     return learning_rates * (batch_size * distributed.get_world_size()) / 256.0
+0212: def setup_linear_classifiers(sample_output, n_last_blocks_list, learning_rates, batch_size, num_classes=1000):
+0218:                 lr = scale_lr(_lr, batch_size)
+0247:     test_dataset_str,
+0249:     batch_size,
+0254:     test_dataset = make_dataset(dataset_str=test_dataset_str, transform=transform)
+0257:     if hasattr(test_dataset, "get_imagenet_class_mapping"):
+0258:         class_mapping = test_dataset.get_imagenet_class_mapping()
+0261:         dataset=DatasetWithEnumeratedTargets(test_dataset, pad_dataset=True, num_replicas=distributed.get_world_size()),
+0262:         batch_size=batch_size,
+0275:     batch_size: int
+0278:     dataset_str: str
+0286:             test_dataset_str=self.dataset_str,
+0287:             batch_size=self.batch_size,
+0292:         self.main_metric_name = f"{self.dataset_str}_accuracy"
+0361:         logger.info(f"Testing on {self.dataset_str}")
+0373:                 filename_suffix=f"{self.dataset_str}{save_filename_suffix}", **accumulated_best_results
+0386:     val_dataset: str,
+0394:         test_metric_types = (val_metric_type,) * len(eval_config.test_datasets)
+0396:         assert len(test_metric_types) == len(eval_config.test_datasets)
+0399:             dataset_str=dataset_str,
+0400:             batch_size=eval_config.batch_size,
+0408:         for dataset_str, metric_type in zip(
+0409:             (val_dataset,) + tuple(eval_config.test_datasets),
+0427:         config.batch_size,
+0445:         checkpoint = torch.load(last_checkpoint_dir / "checkpoint.pth")
+0448:         linear_classifiers.load_state_dict(checkpoint["linear_classifiers"])
+0449:         optimizer.load_state_dict(checkpoint["optimizer"])
+0470:     train_dataset,
+0478:         sample_output=feature_model(train_dataset[0][0].unsqueeze(0).cuda()),
+0487:         dataset=train_dataset,
+0488:         batch_size=train_config.batch_size,
+0513:         features = feature_model(data)
+0582: def make_train_dataset(train_dataset: str, transform_config: TransformConfig):
+0584:     return make_dataset(dataset_str=train_dataset, transform=train_transform)
+0587: def eval_linear_with_model(*, model: torch.nn.Module, autocast_dtype, config: LinearEvalConfig):
+0591:     train_dataset = make_train_dataset(config.train.dataset, config.transform)
+0592:     training_num_classes = get_num_classes(train_dataset)
+0593:     train_dataset_dict = create_train_dataset_dict(
+0594:         train_dataset,
+0611:         val_dataset=config.train.val_dataset,
+0619:     for _try in train_dataset_dict.keys():
+0620:         if len(train_dataset_dict) > 1:
+0630:             train_dataset=train_dataset_dict[_try],
+0653:     if len(train_dataset_dict) > 1:
+0671:     results_dict = eval_linear_with_model(
+0678: def main(argv=None):
+
+----- third_party/dinov3/dinov3/eval/log_regression.py -----
+0018: from torch.utils.data import TensorDataset
+0021: from dinov3.data import SamplerType, make_data_loader, make_dataset
+0022: from dinov3.data.adapters import DatasetWithEnumeratedTargets
+0026:     create_train_dataset_dict,
+0027:     extract_features_for_dataset_dict,
+0029:     split_train_val_datasets,
+0067:     dataset: str = MISSING  # train dataset path
+0068:     val_dataset: Optional[str] = None  # val dataset path. If None, choose hyperparameters on 10% of the train set.
+0070:     batch_size: int = 256  # batch size for train and val set feature extraction
+0080:     test_dataset: str = MISSING  # test dataset path
+0081:     batch_size: int | None = None  # use train.batch_size if None
+0106:     save_results: bool = False  # save predictions and targets in the output directory
+0127:     def forward(self, samples, targets):
+0132:         probas = self.estimator.predict_proba(samples)
+0133:         return {"preds": torch.from_numpy(probas).to(samples_device), "target": targets}
+0145: def evaluate_logreg_model(*, logreg_model, test_metric, test_data_loader, save_results_func=None):
+0208:         evals = evaluate_logreg_model(
+0223: def make_logreg_data_loader(batch_size: int, num_workers: int, features: torch.Tensor, labels: torch.Tensor):
+0225:         dataset=DatasetWithEnumeratedTargets(
+0226:             TensorDataset(features, labels), pad_dataset=True, num_replicas=get_world_size()
+0228:         batch_size=batch_size,
+0247:         train_config.batch_size, train_config.num_workers, val_features, val_labels
+0279: def make_train_val_datasets(train_config: TrainConfig, few_shot_config: FewShotConfig, transform):
+0280:     train_dataset = make_dataset(
+0281:         dataset_str=train_config.dataset,
+0283:         target_transform=get_target_transform(train_config.dataset),
+0285:     if train_config.val_dataset is not None:
+0286:         val_dataset = make_dataset(
+0287:             dataset_str=train_config.val_dataset,
+0289:             target_transform=get_target_transform(train_config.val_dataset),
+0293:         train_dataset, val_dataset = split_train_val_datasets(train_dataset, split_percentage=split_percentage)
+0295:     train_dataset_dict = create_train_dataset_dict(
+0296:         train_dataset,
+0301:     num_classes = get_num_classes(train_dataset)
+0302:     return train_dataset_dict, val_dataset, num_classes
+0305: def make_test_dataset_and_data_loader(model, config: EvalConfig, transform, gather_on_cpu: bool):
+0306:     test_dataset = make_dataset(
+0307:         dataset_str=config.test_dataset,
+0309:         target_transform=get_target_transform(config.test_dataset),
+0312:         model, test_dataset, config.batch_size, config.num_workers, gather_on_cpu=gather_on_cpu
+0314:     assert isinstance(config.batch_size, int)  # eval batch size has been replaced by train batch size if None
+0315:     test_data_loader = make_logreg_data_loader(config.batch_size, config.num_workers, test_features, test_labels)
+0316:     return test_dataset, test_data_loader
+0319: def eval_log_regression_with_model(*, model: torch.nn.Module, autocast_dtype, config: LogregEvalConfig):
+0322:     The value of C is chosen by training on train_dataset and evaluating on
+0323:     val_dataset. Then, the final model is trained on a concatenation of
+0324:     train_dataset and val_dataset, and is evaluated on test_dataset.
+0325:     If there is no val_dataset, the value of C is the one that yields
+0326:     the best results on a random 10% subset of the train dataset
+0332:     config.eval.batch_size = config.eval.batch_size or config.train.batch_size  # use train batch size for eval if None
+0334:     # Setting up train and val datasets
+0335:     train_dataset_dict, val_dataset, num_classes = make_train_val_datasets(config.train, config.few_shot, transform)
+0340:         train_data_dict = extract_features_for_dataset_dict(
+0341:             model, train_dataset_dict, config.train.batch_size, config.train.num_workers, gather_on_cpu=gather_on_cpu
+0343:         logger.info("Choosing hyperparameters on the val dataset")
+0345:             model, val_dataset, config.train.batch_size, config.train.num_workers, gather_on_cpu=gather_on_cpu
+0347:         test_dataset, test_data_loader = make_test_dataset_and_data_loader(model, config.eval, transform, gather_on_cpu)
+0354:     val_metric = build_classification_metric(config.train.val_metric_type, num_classes=num_classes, dataset=val_dataset)
+0356:     test_metric = build_classification_metric(test_metric_type, num_classes=num_classes, dataset=test_dataset)
+0379:         eval_metrics = evaluate_logreg_model(
+0405:     results_dict = eval_log_regression_with_model(
+0412: def main(argv=None):
+
+----- third_party/dinov3/dinov3/eval/metrics/classification.py -----
+0096:     metric_type: ClassificationMetricType, *, num_classes: int, ks: Optional[tuple] = None, dataset=None
+0112:         return GroupByAnyMatchAccuracy(top_k=1, num_classes=int(num_classes), dataset=dataset)
+0114:         return GroupByAnyMatchAccuracy(top_k=5, num_classes=int(num_classes), dataset=dataset)
+0181:     predicted if one of the predictions is in a list of targets
+0199:     def update(self, preds: Tensor, target: Tensor) -> None:  # type: ignore
+0200:         # preds [B, D]
+0202:         # preds_oh [B, D] with 0 and 1
+0204:         preds_oh = select_topk(preds, self.top_k)
+0206:         target_oh = torch.zeros((preds_oh.shape[0], preds_oh.shape[1] + 1), device=target.device, dtype=torch.int32)
+0215:         tp = (preds_oh * target_oh == 1).sum(dim=1)
+0216:         # at least one match between prediction and target
+0231:         dataset,
+0235:         assert hasattr(dataset, "get_groupby_labels"), "The dataset should have a `get_groupby_labels` method"
+0236:         self._groupby_labels: Dict[str, np.ndarray] = dataset.get_groupby_labels()
+0237:         assert hasattr(dataset, "get_mapped_targets"), "The dataset should have a `get_mapped_targets` method"
+0238:         self._mapped_targets: torch.Tensor = torch.from_numpy(dataset.get_mapped_targets())
+0241:     def update(self, preds: Tensor, target: Tensor) -> None:
+0243:         super().update(preds, self._mapped_targets[target.tolist()].to(preds.device))
+0269:     we sort the prediction scores from most probable label to least probable
+0294:     def update(self, preds: Tensor, target: torch.LongTensor) -> None:  # type: ignore
+0295:         # preds: FloatTensor [B, num_classes]
+0298:         rank_scores = 1 / (preds >= preds.gather(1, target[:, None].expand_as(preds))).sum(dim=1)
+0319:     """Computes the accuracy over the k top predictions for the specified values of k"""
+0321:     batch_size = target.size(0)
+0322:     _, pred = output.topk(maxk, 1, True, True)
+0323:     pred = pred.t()
+0324:     correct = pred.eq(target.reshape(1, -1).expand_as(pred))
+0325:     return [correct[:k].reshape(-1).float().sum(0) * 100.0 / batch_size for k in topk]
+
+----- third_party/dinov3/dinov3/eval/metrics/imagenet_c.py -----
+0200:     def update(self, preds: Tensor, target: Tensor) -> None:
+0201:         from large_vision_dataset.datasets.image_net_c import CORRUPTION_TYPES
+0204:         tps = torch.argmax(preds, dim=1) == target_labels.to(preds.device)
+0210:             device=preds.device,
+
+----- third_party/dinov3/dinov3/eval/results.py -----
+0222:             yaml.safe_dump(results.to_dict(orient="index"), fp, default_flow_style=False)  # type: ignore
+
+----- third_party/dinov3/dinov3/eval/segmentation/config.py -----
+0051: class DatasetConfig:
+0052:     root: str = MISSING  # Path to the dataset folder
+0053:     train: str = ""  # Dataset descriptor, e.g. "ADE20K:split=TRAIN"
+0061:     use_batchnorm: bool = True
+0116:     datasets: DatasetConfig = field(default_factory=DatasetConfig)
+
+----- third_party/dinov3/dinov3/eval/segmentation/eval.py -----
+0012: from dinov3.data import DatasetWithEnumeratedTargets, SamplerType, make_data_loader, make_dataset
+0029: def evaluate_segmentation_model(
+0031:     test_dataloader,
+0044:     for batch_img, (_, gt) in metric_logger.log_every(test_dataloader, 10, header="Validation: "):
+0045:         batch_img = [img.to(device).to(dtype=autocast_dtype) for img in batch_img]
+0047:         aggregated_preds = torch.zeros(1, num_classes, gt.shape[-2], gt.shape[-1])
+0048:         for img_idx, img in enumerate(batch_img):
+0049:             aggregated_preds += make_inference(
+0058:                 apply_horizontal_flip=(img_idx and img_idx >= len(batch_img) / 2),
+0061:         aggregated_preds = (aggregated_preds / len(batch_img)).argmax(dim=1, keepdim=True).to(device)
+0063:             aggregated_preds[0],
+0069:         del img, gt, aggregated_preds, intersect_and_union
+0099:         state_dict = torch.load(config.load_from, map_location="cpu")["model"]
+0100:         _, _ = segmentation_model.load_state_dict(state_dict, strict=False)
+0104:     # 2- dataloader for testing
+0116:     test_dataset = DatasetWithEnumeratedTargets(
+0117:         make_dataset(
+0118:             dataset_str=f"{config.datasets.val}:root={config.datasets.root}",
+0127:     test_dataloader = make_data_loader(
+0128:         dataset=test_dataset,
+0129:         batch_size=1,
+0138:     return evaluate_segmentation_model(
+0140:         test_dataloader=test_dataloader,
+
+----- third_party/dinov3/dinov3/eval/segmentation/inference.py -----
+0024:     num_max_forward: int = 1,
+0028:     If `inference_mode` = whole, one single prediction is made for the image.
+0030:     used to make prediction following a sliding window method.
+0034:         dense_predictor (nn.Module): model to use for evaluating on dense tasks.
+0035:             requires a `predict` method.
+0039:         rescale_to (tuple, optional): Resizing the output of the model prediction to the
+0045:             the prediction. Defaults to False.
+0046:         output_activation (callable): Output activation to use on top of the predictions.
+0057:         pred = F.interpolate(
+0065:                 num_max_forward=num_max_forward,
+0072:         pred = segmentation_model.predict(
+0082:             mask_pred, mask_cls = pred["pred_masks"], pred["pred_logits"]
+0084:             mask_pred = mask_pred.sigmoid()
+0085:             pred = torch.einsum("bqc,bqhw->bchw", mask_cls.to(torch.float), mask_pred.to(torch.float))
+0087:         pred = Fv.hflip(pred)
+0089:         pred = output_activation(pred)
+0090:     return pred
+0100:     num_max_forward: int = 1,
+0107:             which contains all images in the batch.
+0117:     batch_size, C, h_img, w_img = inputs.shape
+0120:     assert batch_size == 1  # As of now, the code assumes that a single image is passed at a time at inference time
+0123:     preds = inputs.new_zeros((1, n_output_channels, h_img, w_img)).cpu()
+0134:             crop_pred = segmentation_model.predict(crop_img, rescale_to=crop_img.shape[2:])
+0136:                 mask_pred, mask_cls = crop_pred["pred_masks"], crop_pred["pred_logits"]
+0138:                 mask_pred = mask_pred.sigmoid()
+0139:                 crop_pred = torch.einsum("bqc,bqhw->bchw", mask_cls.to(torch.bfloat16), mask_pred.to(torch.bfloat16))
+0140:                 del mask_cls, mask_pred
+0141:             preds += F.pad(crop_pred, (int(x1), int(preds.shape[-1] - x2), int(y1), int(preds.shape[-2] - y2))).cpu()
+0143:             del crop_img, crop_pred
+0145:     for _ in range(h_grids * w_grids, num_max_forward):
+0147:         _ = segmentation_model.predict(dummy_input, rescale_to=dummy_input.shape[2:])
+0149:     return preds / count_mat
+
+----- third_party/dinov3/dinov3/eval/segmentation/loss.py -----
+0073:     `loss_func(pred, target, **kwargs)`. The function only needs to compute
+0076:     the signature like `loss_func(pred, target, weight=None, reduction='mean',
+0081:     def wrapper(pred, target, weight=None, reduction="mean", avg_factor=None, **kwargs):
+0083:         loss = loss_func(pred, target, **kwargs)
+0104: def dice_loss(pred, target, valid_mask, smooth=1, exponent=2, class_weight=None, ignore_index=255):
+0105:     assert pred.shape[0] == target.shape[0]
+0107:     num_classes = pred.shape[1]
+0111:                 pred[:, i], target[..., i], valid_mask=valid_mask, smooth=smooth, exponent=exponent
+0120: def binary_dice_loss(pred, target, valid_mask, smooth=1, exponent=2, **kwargs):
+0121:     assert pred.shape[0] == target.shape[0]
+0122:     pred = pred.reshape(pred.shape[0], -1)
+0126:     num = torch.sum(torch.mul(pred, target) * valid_mask, dim=1) * 2 + smooth
+0127:     den = torch.sum(pred.pow(exponent) + target.pow(exponent), dim=1) + smooth
+0175:     def forward(self, pred, target, avg_factor=None, reduction_override=None, **kwargs):
+0179:             class_weight = pred.new_tensor(self.class_weight)
+0183:         pred = F.softmax(pred, dim=1)
+0184:         num_classes = pred.shape[1]
+0189:             pred,
+0203: def multilabel_dice_loss(pred, target, valid_mask, smooth=1, exponent=2, class_weight=None, ignore_index=255):
+0204:     assert pred.shape[0] == target.shape[0]
+0206:     num_classes = pred.shape[1]
+0210:                 pred[:, i], target[:, i], valid_mask=valid_mask, smooth=smooth, exponent=exponent
+0219:     def forward(self, pred, target, avg_factor=None, reduction_override=None, **kwargs):
+0223:             class_weight = pred.new_tensor(self.class_weight)
+0227:         pred = F.sigmoid(pred)
+0234:             pred,
+0267:     def forward(self, pred, label):
+0268:         loss = F.cross_entropy(pred, label, weight=self.class_weight, reduction="none", ignore_index=self.ignore_index)
+0294:     def forward(self, pred, gt):
+0295:         """Forward function."""
+0296:         return self.loss(pred, gt)
+
+----- third_party/dinov3/dinov3/eval/segmentation/metrics.py -----
+0028:         pre_eval_results (list): Lists of (area_intersect, area_union, area_pred_label, and area_label).
+0040:     total_area_pred_label = sum(pre_eval_results[2])
+0045:         total_area_pred_label,
+0076: def calculate_intersect_and_union(pred_label, label, num_classes, ignore_index=255, reduce_zero_label=False):
+0079:         pred_label (torch.Tensor): Prediction segmentation map
+0085:     pred_label = pred_label.float()  # Enables float tensor operations
+0090:     pred_label = pred_label[mask]
+0092:     intersect = pred_label[pred_label == label]
+0094:     area_pred_label = torch.histc(pred_label.float(), bins=(num_classes), min=0, max=num_classes - 1)
+0096:     area_union = area_pred_label + area_label - area_intersect
+0098:     return torch.stack([area_intersect, area_union, area_pred_label, area_label])
+0104:     total_area_pred_label,
+0111:         total_area_intersect (torch.Tensor): The intersection of prediction and
+0113:         total_area_union (torch.Tensor): The union of prediction and ground truth
+0115:         total_area_pred_label (torch.Tensor): The prediction histogram on all
+0144:             ret_metrics["dice"] = 2 * total_area_intersect / (total_area_pred_label + total_area_label)
+0147:             precision = total_area_intersect / total_area_pred_label
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/__init__.py -----
+0062:     def forward(self, inputs):
+0065:                 inputs = module.forward(inputs)
+0068:     def predict(self, inputs, rescale_to=(512, 512)):
+0071:                 out = self.segmentation_model[0](inputs)  # backbone forward
+0072:                 out = self.segmentation_model[1].predict(out, rescale_to=rescale_to)  # decoder head prediction
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/backbone/dinov3_adapter.py -----
+0036:     def forward(self, x):
+0084:     def forward(self, x, H, W):
+0099:     def forward(self, x, H, W):
+0140:     def forward(self, query, reference_points, feat, spatial_shapes, level_start_index, H, W):
+0141:         def _inner_forward(query, feat):
+0152:             query = cp.checkpoint(_inner_forward, query, feat)
+0154:             query = _inner_forward(query, feat)
+0210:     def forward(self, x, c, cls, deform_inputs1, deform_inputs2, H_c, W_c, H_toks, W_toks):
+0242:                 nn.SyncBatchNorm(inplanes),
+0245:                 nn.SyncBatchNorm(inplanes),
+0248:                 nn.SyncBatchNorm(inplanes),
+0256:                 nn.SyncBatchNorm(2 * inplanes),
+0263:                 nn.SyncBatchNorm(4 * inplanes),
+0270:                 nn.SyncBatchNorm(4 * inplanes),
+0279:     def forward(self, x):
+0280:         def _inner_forward(x):
+0299:             outs = cp.checkpoint(_inner_forward, x)
+0301:             outs = _inner_forward(x)
+0361:         self.norm1 = nn.SyncBatchNorm(embed_dim)
+0362:         self.norm2 = nn.SyncBatchNorm(embed_dim)
+0363:         self.norm3 = nn.SyncBatchNorm(embed_dim)
+0364:         self.norm4 = nn.SyncBatchNorm(embed_dim)
+0377:         elif isinstance(m, nn.LayerNorm) or isinstance(m, nn.BatchNorm2d):
+0408:     def forward(self, x):
+0411:         # SPM forward
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/heads/linear_head.py -----
+0018:         use_batchnorm=True,
+0029:         self.batchnorm_layer = nn.SyncBatchNorm(self.channels) if use_batchnorm else nn.Identity(self.channels)
+0054:     def _forward_feature(self, inputs):
+0055:         """Forward function for feature maps before classifying each pixel with
+0060:             feats (Tensor): A tensor of shape (batch_size, self.channels,
+0080:     def forward(self, inputs):
+0081:         """Forward function."""
+0082:         output = self._forward_feature(inputs)
+0084:         output = self.batchnorm_layer(output)
+0088:     def predict(self, x, rescale_to=(512, 512)):
+0090:         Predict function used in evaluation.
+0094:         x = self._forward_feature(x)
+0095:         x = self.batchnorm_layer(x)
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/heads/mask2former_head.py -----
+0031:             num_classes: number of classes to predict
+0035:             transformer_predictor: the transformer decoder that makes prediction
+0036:             transformer_in_feature: input feature name to the transformer_predictor
+0051:             transformer_dim_feedforward=4096,
+0059:         self.predictor = MultiScaleMaskedTransformerDecoder(
+0066:             dim_feedforward=4096,
+0076:     def forward_features(self, features, mask=None):
+0079:     def forward(self, features, mask=None):
+0080:         output = self.forward_features(features, mask)
+0083:     def predict(self, features, mask=None, rescale_to=(512, 512)):
+0084:         output = self.forward_features(features, mask)
+0085:         output["pred_masks"] = F.interpolate(
+0086:             output["pred_masks"],
+0094:         mask_features, _, multi_scale_features = self.pixel_decoder.forward_features(features)
+0095:         predictions = self.predictor(multi_scale_features, mask_features, mask)
+0096:         return predictions
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/heads/mask2former_transformer_decoder.py -----
+0057:     def forward(self, x):
+0087:     def forward_post(
+0101:     def forward_pre(
+0115:     def forward(
+0123:             return self.forward_pre(tgt, tgt_mask, tgt_key_padding_mask, query_pos)
+0124:         return self.forward_post(tgt, tgt_mask, tgt_key_padding_mask, query_pos)
+0148:     def forward_post(
+0169:     def forward_pre(
+0190:     def forward(
+0200:             return self.forward_pre(tgt, memory, memory_mask, memory_key_padding_mask, pos, query_pos)
+0201:         return self.forward_post(tgt, memory, memory_mask, memory_key_padding_mask, pos, query_pos)
+0205:     def __init__(self, d_model, dim_feedforward=2048, dropout=0.0, activation="relu", normalize_before=False):
+0207:         # Implementation of Feedforward model
+0208:         self.linear1 = nn.Linear(d_model, dim_feedforward)
+0210:         self.linear2 = nn.Linear(dim_feedforward, d_model)
+0227:     def forward_post(self, tgt):
+0233:     def forward_pre(self, tgt):
+0239:     def forward(self, tgt):
+0241:             return self.forward_pre(tgt)
+0242:         return self.forward_post(tgt)
+0265:     def forward(self, x):
+0281:         dim_feedforward: int,
+0296:             dim_feedforward: feature dimension in feedforward network
+0342:                     dim_feedforward=dim_feedforward,
+0372:     def forward(self, x, mask_features, mask=None):
+0397:         predictions_class = []
+0398:         predictions_mask = []
+0400:         # prediction heads on learnable query features
+0401:         outputs_class, outputs_mask, attn_mask = self.forward_prediction_heads(
+0404:         predictions_class.append(outputs_class)
+0405:         predictions_mask.append(outputs_mask)
+0427:             outputs_class, outputs_mask, attn_mask = self.forward_prediction_heads(
+0430:             predictions_class.append(outputs_class)
+0431:             predictions_mask.append(outputs_mask)
+0433:         assert len(predictions_class) == self.num_layers + 1
+0436:             "pred_logits": predictions_class[-1],
+0437:             "pred_masks": predictions_mask[-1],
+0439:                 predictions_class if self.mask_classification else None, predictions_mask
+0444:     def forward_prediction_heads(self, output, mask_features, attn_mask_target_size):
+0451:         # NOTE: prediction is of higher-resolution
+0469:             return [{"pred_logits": a, "pred_masks": b} for a, b in zip(outputs_class[:-1], outputs_seg_masks[:-1])]
+0471:             return [{"pred_masks": b} for b in outputs_seg_masks[:-1]]
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/heads/pixel_decoder.py -----
+0016: from dinov3.eval.segmentation.models.utils.batch_norm import get_norm
+0062:     def forward(self, x):
+0063:         # torchscript does not support SyncBatchNorm yet
+0077:         #                     self.norm, torch.nn.SyncBatchNorm
+0078:         #                 ), "SyncBatchNorm does not support empty inputs!"
+0095:         dim_feedforward=1024,
+0107:             d_model, dim_feedforward, dropout, activation, num_feature_levels, nhead, enc_n_points
+0133:     def forward(self, srcs, pos_embeds):
+0187:     def forward_ffn(self, src):
+0193:     def forward(self, src, pos, reference_points, spatial_shapes, level_start_index, padding_mask=None):
+0202:         src = self.forward_ffn(src)
+0229:     def forward(self, src, spatial_shapes, level_start_index, valid_ratios, pos=None, padding_mask=None):
+0247:         transformer_dim_feedforward: int,
+0262:             transformer_dim_feedforward: dimension of feedforward network
+0313:             dim_feedforward=transformer_dim_feedforward,
+0365:         # to make the top-down computation in forward clearer.
+0370:     def forward_features(self, features):
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/batch_norm.py -----
+0011: from torch.nn import BatchNorm2d
+0016: class FrozenBatchNorm2d(nn.Module):
+0018:     BatchNorm2d where the batch statistics and the affine parameters are fixed.
+0033:     The forward is implemented by `F.batch_norm(..., training=False)`.
+0046:         self.register_buffer("num_batches_tracked", None)
+0048:     def forward(self, x):
+0050:             # When gradients are needed, F.batch_norm will use extra memory
+0059:             # When gradients are not needed, F.batch_norm is a single fused op
+0061:             return F.batch_norm(
+0102:         return "FrozenBatchNorm2d(num_features={}, eps={})".format(self.num_features, self.eps)
+0105:     def convert_frozen_batchnorm(cls, module):
+0107:         Convert all BatchNorm/SyncBatchNorm in module into FrozenBatchNorm.
+0113:             If module is BatchNorm/SyncBatchNorm, returns a new module.
+0116:         Similar to convert_sync_batchnorm in
+0117:         https://github.com/pytorch/pytorch/blob/master/torch/nn/modules/batchnorm.py
+0119:         bn_module = nn.modules.batchnorm
+0120:         bn_module = (bn_module.BatchNorm2d, bn_module.SyncBatchNorm)
+0130:             res.num_batches_tracked = module.num_batches_tracked
+0133:                 new_child = cls.convert_frozen_batchnorm(child)
+0139:     def convert_frozenbatchnorm2d_to_batchnorm2d(cls, module: nn.Module) -> nn.Module:
+0141:         Convert all FrozenBatchNorm2d to BatchNorm2d
+0147:             If module is FrozenBatchNorm2d, returns a new module.
+0154:         if isinstance(module, FrozenBatchNorm2d):
+0155:             res = torch.nn.BatchNorm2d(module.num_features, module.eps)
+0162:             res.num_batches_tracked = module.num_batches_tracked
+0165:                 new_child = cls.convert_frozenbatchnorm2d_to_batchnorm2d(child)
+0187:             "BN": BatchNorm2d,
+0189:             "SyncBN": nn.SyncBatchNorm,
+0190:             "FrozenBN": FrozenBatchNorm2d,
+0193:             "nnSyncBN": nn.SyncBatchNorm,
+0194:             "naiveSyncBN": NaiveSyncBatchNorm,
+0196:             "naiveSyncBN_N": lambda channels: NaiveSyncBatchNorm(channels, stats_mode="N"),
+0202: class NaiveSyncBatchNorm(BatchNorm2d):
+0204:     In PyTorch<=1.5, ``nn.SyncBatchNorm`` has incorrect gradient
+0205:     when the batch size on each worker is different.
+0208:     This is a slower but correct alternative to `nn.SyncBatchNorm`.
+0211:         There isn't a single definition of Sync BatchNorm.
+0216:         have the same (N, H, W). This mode does not support inputs with zero batch size.
+0235:     def forward(self, input):
+0237:             return super().forward(input)
+0249:             assert B > 0, 'SyncBatchNorm(stats_mode="") does not support zero batch size.'
+0269:             total_batch = vec[-1].detach()
+0270:             momentum = total_batch.clamp(max=1) * self.momentum  # no update if total_batch is 0
+0271:             mean, meansqr, _ = torch.split(vec / total_batch.clamp(min=1), C)  # avoid div-by-zero
+0288: class CycleBatchNormList(nn.ModuleList):
+0290:     Implement domain-specific BatchNorm by cycling.
+0292:     When a BatchNorm layer is used for multiple input domains or input
+0294:     for each domain. See Sec 5.2 in :paper:`rethinking-batchnorm`.
+0297:     and it cycles through them every time a forward() is called.
+0304:     def __init__(self, length: int, bn_class=nn.BatchNorm2d, **kwargs):
+0307:             length: number of BatchNorm layers to cycle.
+0308:             bn_class: the BatchNorm class to use
+0309:             kwargs: arguments of the BatchNorm class, such as num_features.
+0320:     def forward(self, x):
+0339:     (batch_size, channels, height, width).
+0350:     def forward(self, x):
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/ms_deform_attn.py -----
+0029:     def forward(
+0156:     def forward(
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/functions/ms_deform_attn_func.py -----
+0028:     def forward(
+0032:         output = MSDA.ms_deform_attn_forward(
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/modules/ms_deform_attn.py -----
+0089:     def forward(
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/ops/test.py -----
+0035: def check_forward_equal_with_pytorch_double():
+0063:         f"* {fwdok} check_forward_equal_with_pytorch_double: max_abs_err {max_abs_err:.2e} max_rel_err {max_rel_err:.2e}"
+0068: def check_forward_equal_with_pytorch_float():
+0085:         f"* {fwdok} check_forward_equal_with_pytorch_float: max_abs_err {max_abs_err:.2e} max_rel_err {max_rel_err:.2e}"
+0117:     check_forward_equal_with_pytorch_double()
+0118:     check_forward_equal_with_pytorch_float()
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/position_encoding.py -----
+0035:     def forward(self, x, mask=None):
+
+----- third_party/dinov3/dinov3/eval/segmentation/models/utils/transformer.py -----
+0032:         dim_feedforward=2048,
+0040:         encoder_layer = TransformerEncoderLayer(d_model, nhead, dim_feedforward, dropout, activation, normalize_before)
+0044:         decoder_layer = TransformerDecoderLayer(d_model, nhead, dim_feedforward, dropout, activation, normalize_before)
+0063:     def forward(self, src, mask, query_embed, pos_embed):
+0085:     def forward(
+0111:     def forward(
+0157:         dim_feedforward=2048,
+0164:         # Implementation of Feedforward model
+0165:         self.linear1 = nn.Linear(d_model, dim_feedforward)
+0167:         self.linear2 = nn.Linear(dim_feedforward, d_model)
+0180:     def forward_post(
+0196:     def forward_pre(
+0212:     def forward(
+0220:             return self.forward_pre(src, src_mask, src_key_padding_mask, pos)
+0221:         return self.forward_post(src, src_mask, src_key_padding_mask, pos)
+0229:         dim_feedforward=2048,
+0237:         # Implementation of Feedforward model
+0238:         self.linear1 = nn.Linear(d_model, dim_feedforward)
+0240:         self.linear2 = nn.Linear(dim_feedforward, d_model)
+0255:     def forward_post(
+0284:     def forward_pre(
+0313:     def forward(
+0325:             return self.forward_pre(
+0335:         return self.forward_post(
+
+----- third_party/dinov3/dinov3/eval/segmentation/run.py -----
+0066: def main(argv=None):
+
+----- third_party/dinov3/dinov3/eval/segmentation/train.py -----
+0015: from dinov3.data import DatasetWithEnumeratedTargets, SamplerType, make_data_loader, make_dataset
+0028: class InfiniteDataloader:
+0029:     def __init__(self, dataloader: torch.utils.data.DataLoader):
+0030:         self.dataloader = dataloader
+0031:         self.data_iterator = iter(dataloader)
+0032:         self.sampler = dataloader.sampler
+0040:         return len(self.dataloader)
+0047:             self.data_iterator = iter(self.dataloader)
+0053:     """Worker init func for dataloader.
+0069:     val_dataloader,
+0080:     new_metric_values_dict = evaluate_segmentation_model(
+0082:         val_dataloader,
+0102:     batch,
+0112:     # a) load batch
+0113:     batch_img, (_, gt) = batch
+0114:     batch_img = batch_img.to(device)  # B x C x h x w
+0118:     # b) forward pass
+0120:         pred = segmentation_model(batch_img)  # B x num_classes x h x w
+0124:     if gt.shape[-2:] != pred.shape[-2:]:
+0125:         pred = torch.nn.functional.interpolate(input=pred, size=gt.shape[-2:], mode="bilinear", align_corners=False)
+0126:     loss = criterion(pred, gt)
+0169:     # 2- create data transforms + dataloaders
+0186:     train_dataset = DatasetWithEnumeratedTargets(
+0187:         make_dataset(
+0188:             dataset_str=f"{config.datasets.train}:root={config.datasets.root}",
+0198:     train_dataloader = InfiniteDataloader(
+0200:             dataset=train_dataset,
+0201:             batch_size=config.bs,
+0210:     val_dataset = DatasetWithEnumeratedTargets(
+0211:         make_dataset(
+0212:             dataset_str=f"{config.datasets.val}:root={config.datasets.root}",
+0219:     val_dataloader = make_data_loader(
+0220:         dataset=val_dataset,
+0221:         batch_size=1,
+0261:     for batch in metric_logger.log_every(
+0262:         train_dataloader,
+0272:             batch,
+0288:                 val_dataloader,
+0307:                 val_dataloader,
+
+----- third_party/dinov3/dinov3/eval/segmentation/transforms.py -----
+0083:     def forward(self, img, label) -> Tuple[torch.Tensor, Any]:
+0111:     def forward(self, img, label):
+0146:         inference_mode (str): Dataset inference mode.
+0147:             If value is "whole", resize both image and label for a single prediction on the resized image.
+0149:             original image size for final prediction - the label doesn't need to be resized.
+0253:     def forward(self, img, label):
+0293:     def forward(self, img, label):
+0313:     def forward(self, img_list, label):
+0329:         pre_aug_batch_size = len(stacked_left_right_pair) // 2
+0330:         assert pre_aug_batch_size * 2 == len(stacked_left_right_pair)
+0331:         orig_img_list = stacked_left_right_pair[:pre_aug_batch_size]
+0332:         orig_img_list.extend([Fv.hflip(img) for img in stacked_left_right_pair[pre_aug_batch_size:]])
+0345:     def forward(self, img, label):
+0358:     def forward(self, img, label):
+0373:     def forward(self, img, label):
+0385:     def forward(self, img, label):
+0471:     # Always return a list of tensors for prediction at evaluation time
+
+----- third_party/dinov3/dinov3/eval/setup.py -----
+0046:         model, base_model_context = setup_and_build_model(
+0065: def setup_and_build_model(
+
+----- third_party/dinov3/dinov3/eval/text/ac_comp_parallelize.py -----
+0014: from torch.distributed.fsdp import register_fsdp_forward_method
+0131:         fully_shard(block, **fsdp_config, reshard_after_forward=True)
+0136:             reshard_after_forward=True,
+0141:         reshard_after_forward=True,
+0144:         clip_model.visual_model.backbone, **fsdp_config, reshard_after_forward=True
+0146:     fully_shard(clip_model.visual_model.head, **fsdp_config, reshard_after_forward=True)
+0147:     register_fsdp_forward_method(
+0151:         fully_shard(block, **fsdp_config, reshard_after_forward=True)
+0156:             reshard_after_forward=True,
+0161:         reshard_after_forward=True,
+0164:         clip_model.text_model.backbone, **fsdp_config, reshard_after_forward=True
+0166:     fully_shard(clip_model.text_model.head, **fsdp_config, reshard_after_forward=True)
+0175:         mi = fsdp_state._fsdp_param_group.post_forward_mesh_info
+0177:         fsdp_state._fsdp_param_group.post_forward_mesh_info = mi
+
+----- third_party/dinov3/dinov3/eval/text/build_dinotxt.py -----
+0049:         state_dict = torch.load(checkpoint_path, map_location="cpu")
+0067:         model.load_state_dict(
+
+----- third_party/dinov3/dinov3/eval/text/clip_loss.py -----
+0037:             reqs = torch.distributed.batch_isend_irecv([send_op, recv_op])
+0052:             (extra_req,) = torch.distributed.batch_isend_irecv([send_op, recv_op])
+0065:     def forward(
+
+----- third_party/dinov3/dinov3/eval/text/dinotxt_model.py -----
+0057:         self.visual_model = build_vision_model(
+0070:         self.text_model = build_text_model(
+0095:         features, patch_tokens, backbone_patch_tokens = self.visual_model(image)
+0107:         features, _, _ = self.visual_model(image)
+0111:         features = self.text_model(text)
+0123:     def forward(
+
+----- third_party/dinov3/dinov3/eval/text/text_tower.py -----
+0064:     def forward(self, text_tokens: torch.Tensor) -> torch.Tensor:
+0104:     def forward(self, token_indices: torch.Tensor) -> torch.Tensor:
+0140: def build_text_model(
+
+----- third_party/dinov3/dinov3/eval/text/text_transformer.py -----
+0063:     def forward(self, token_indices: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+
+----- third_party/dinov3/dinov3/eval/text/train_dinotxt.py -----
+0024: from dinov3.data import SamplerType, make_data_loader, make_dataset
+0037: def unwrap_model(model):
+0068:     train_dataset,
+0080:     batch_size: int = 256,
+0109:         f"Learning rate: {lr}, batch_size_per_gpu: {batch_size}, weight_decay: {weight_decay}"
+0139:     def collate_fn(batch):
+0140:         images, captions = list(zip(*batch))[:2]
+0144:         dataset=train_dataset,
+0145:         batch_size=batch_size,
+0168:     for batch in metric_logger.log_every(
+0175:         images, text_tokens = batch
+0184:         ) = model(images, text_tokens)
+0208:             unwrap_model(model).logit_scale.clamp_(0, math.log(100))
+0232:                 batch_size=batch_size,
+0254: def main(argv=None):
+0301:     train_dataset = make_dataset(
+0302:         dataset_str=config.train_dataset_str,
+0307:         if config.dataset_use_cache
+0311:         train_dataset=train_dataset,
+0322:         batch_size=config.batch_size,
+
+----- third_party/dinov3/dinov3/eval/text/vision_tower.py -----
+0074:     def forward(self, image_tokens: torch.Tensor) -> torch.Tensor:
+0152:     def forward(self, images: torch.Tensor) -> torch.Tensor:
+0171: def build_vision_model(
+
+----- third_party/dinov3/dinov3/eval/utils.py -----
+0018: from dinov3.data import DatasetWithEnumeratedTargets, SamplerType, make_data_loader
+0035:     def forward(self, samples):
+0036:         return nn.functional.normalize(self._model(samples), dim=1, p=2)
+0045:     def forward(self, samples):
+0054:             scale_output = self._model(resized_samples).clone()
+0062: def wrap_model(
+0088:     def forward(self, images):
+0110:     gc.collect()  # Avoids garbage collection errors in DataLoader workers
+0124:     # Dataset needs to be wrapped in fairvit.data.adapters.DatasetWithEnumeratedTargets
+0130:         outputs = model(samples.to(device))
+0141:             accumulators[k].update(preds=metric_inputs["preds"], target=metric_inputs["target"], index=index)
+0166: def extract_features(model, dataset, batch_size, num_workers, gather_on_cpu=False):
+0167:     dataset_with_enumerated_targets = DatasetWithEnumeratedTargets(dataset)
+0168:     sample_count = len(dataset_with_enumerated_targets)
+0170:         dataset=dataset_with_enumerated_targets,
+0171:         batch_size=batch_size,
+0177:     return extract_features_with_dataloader(model, data_loader, sample_count, gather_on_cpu)
+0181: def extract_features_with_dataloader(model, data_loader, sample_count, gather_on_cpu=False):
+0189:         features_rank = model(samples).float()
+0239:         features_dict = torch.load(path)
+0270:     preds: torch.Tensor,
+0276:     Helper to save predictions from a model and their associated targets, aligned by their index
+0279:     preds_filename = f"preds{filename_suffix}.npy"
+0281:     preds_path = os.path.join(output_dir, preds_filename)
+0283:     logger.info(f"Saving to {preds_path}")
+0284:     np.save(preds_path, preds.cpu().numpy())
+
+----- third_party/dinov3/dinov3/fsdp/ac_compile_parallelize.py -----
+0015: from torch.distributed.fsdp import register_fsdp_forward_method
+0095:         stages[stage_id] = fully_shard(stage, **fsdp_config, reshard_after_forward=stage_reshard)
+0100:         downsample_layers[dsl_id] = fully_shard(dsl, **fsdp_config, reshard_after_forward=dsl_reshard)
+0104:         dsl.set_modules_to_forward_prefetch([stage])
+0106:     fully_shard(model, **fsdp_config, reshard_after_forward=True)
+0107:     register_fsdp_forward_method(model, "get_intermediate_layers")
+0116:         blocks[block_id] = fully_shard(block, **fsdp_config, reshard_after_forward=block_reshard)
+0120:         prev_block.set_modules_to_forward_prefetch([next_block])
+0122:     fully_shard(model, **fsdp_config, reshard_after_forward=True)
+0123:     register_fsdp_forward_method(model, "get_intermediate_layers")
+0143:     if utils.has_batchnorms(trained_model):
+0206:                 model[k] = fully_shard(model[k], **fsdp_config, reshard_after_forward=True)
+0212:     # 5/ FSDP2: Reshard immediately after forward for inference-only models
+0218:             mi = fsdp_state._fsdp_param_group.post_forward_mesh_info
+0220:             fsdp_state._fsdp_param_group.post_forward_mesh_info = mi
+
+----- third_party/dinov3/dinov3/hub/backbones.py -----
+0140:         state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)
+0141:         model.load_state_dict(state_dict, strict=True)
+0196:         state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu")
+0197:         model.load_state_dict(state_dict, strict=True)
+
+----- third_party/dinov3/dinov3/hub/classifiers.py -----
+0047:         state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)
+0048:         linear_head.load_state_dict(state_dict, strict=True)
+0058:     def forward(self, x):
+0059:         x = self.backbone.forward_features(x)
+0105:     Linear classifier  on top of a DINOv3 ViT-7B/16 backbone pretrained on the LVD-1689M dataset and trained on ImageNet-1k.
+
+----- third_party/dinov3/dinov3/hub/depthers.py -----
+0025: def _get_depth_range(dataset: DepthWeights):
+0029:     return depth_ranges[dataset]
+0034:     use_batchnorm=True,
+0080:         use_batchnorm=bool(_DPT_HEAD_CONFIG_DICT["use_batchnorm"]),
+0123:         checkpoint = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)
+0124:         depther.decoder.load_state_dict(checkpoint, strict=True)
+
+----- third_party/dinov3/dinov3/hub/detectors.py -----
+0034:     def forward(self, samples: list[torch.Tensor]):
+0053:         look_forward_twice=True,
+0062:         dim_feedforward=2048,
+0096:     detector = build_model(backbone, config)
+0106:         state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)["model"]
+0107:         detector.load_state_dict(state_dict, strict=False)
+
+----- third_party/dinov3/dinov3/hub/dinotxt.py -----
+0078:         vision_head_and_text_encoder_state_dict = torch.hub.load_state_dict_from_url(url, check_hash=check_hash)
+0079:         model.load_state_dict(vision_head_and_text_encoder_state_dict, strict=False)
+
+----- third_party/dinov3/dinov3/hub/segmentors.py -----
+0058:         state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)
+0059:         missing_keys, unexpected_keys = segmentor.load_state_dict(state_dict, strict=False)
+
+----- third_party/dinov3/dinov3/layers/attention.py -----
+0038:     def forward(self, input: Tensor) -> Tensor:
+0087:     def forward(self, x: Tensor, attn_bias=None, rope: Tensor = None) -> Tensor:
+0094:     def forward_list(self, x_list, attn_bias=None, rope_list=None) -> List[Tensor]:
+0154:     def forward(self, x: Tensor, is_causal: bool = True) -> Tensor:
+
+----- third_party/dinov3/dinov3/layers/block.py -----
+0078:             # If the rope embedding has a batch dimension (is different for each batch element), index into it
+0079:             return sin[indices], cos[indices]  # [batch, heads, patches, embed_dim]
+0081:             # No batch dimension, do not index
+0084:     def _forward(self, x: Tensor, rope=None) -> Tensor:
+0126:     def _forward_list(self, x_list: List[Tensor], rope_list=None) -> List[Tensor]:
+0152:             residual_1_list = self.attn.forward_list(norm1, rope_list=rope_subset_list)
+0176:             residual_2_list = self.mlp.forward_list(norm2_list)
+0200:     def forward(self, x_or_x_list, rope_or_rope_list=None) -> List[Tensor]:
+0203:             # return self._forward(x_or_x_list, rope=rope_or_rope_list)
+0205:             return self._forward_list([x_or_x_list], rope_list=[rope_or_rope_list])[0]
+0209:             # return [self._forward(x, rope=rope) for x, rope in zip(x_or_x_list, rope_or_rope_list)]
+0210:             return self._forward_list(x_or_x_list, rope_list=rope_or_rope_list)
+0237:         self.feed_forward = Mlp(
+0258:         nn.init.normal_(self.feed_forward.fc1.weight, std=init_fc_std)
+0259:         nn.init.normal_(self.feed_forward.fc2.weight, std=init_proj_std)
+0262:     def forward(
+0268:         x_ffn = x_attn + self.ls2(self.feed_forward(self.ffn_norm(x_attn)))
+
+----- third_party/dinov3/dinov3/layers/dino_head.py -----
+0043:     def forward(self, x, no_last_layer=False, only_last_layer=False):
+0059:             layers.append(nn.BatchNorm1d(hidden_dim))
+0064:                 layers.append(nn.BatchNorm1d(hidden_dim))
+
+----- third_party/dinov3/dinov3/layers/ffn_layers.py -----
+0014: class ListForwardMixin(object):
+0015:     def forward(self, x: Tensor):
+0018:     def forward_list(self, x_list: List[Tensor]) -> List[Tensor]:
+0020:         x_flat = self.forward(x_flat)
+0024: class Mlp(nn.Module, ListForwardMixin):
+0043:     def forward(self, x: Tensor) -> Tensor:
+0052: class SwiGLUFFN(nn.Module, ListForwardMixin):
+0073:     def forward(self, x: Tensor) -> Tensor:
+
+----- third_party/dinov3/dinov3/layers/fp8_linear.py -----
+0048:     def forward(ctx, a, b_t, bias):
+0085:     def forward(self, input: torch.Tensor) -> torch.Tensor:
+0092:     def forward(self, input: torch.Tensor) -> torch.Tensor:
+
+----- third_party/dinov3/dinov3/layers/layer_scale.py -----
+0028:     def forward(self, x: Tensor) -> Tensor:
+
+----- third_party/dinov3/dinov3/layers/patch_embed.py -----
+0064:     def forward(self, x: Tensor) -> Tensor:
+
+----- third_party/dinov3/dinov3/layers/rms_norm.py -----
+0022:     def forward(self, x: Tensor) -> Tensor:
+
+----- third_party/dinov3/dinov3/layers/rope_position_encoding.py -----
+0048:         # Needs persistent=True because we do teacher.load_state_dict(student.state_dict()) to initialize the teacher
+0057:     def forward(self, *, H: int, W: int) -> tuple[Tensor, Tensor]:
+
+----- third_party/dinov3/dinov3/layers/sparse_linear.py -----
+0026:     def forward(self, input: torch.Tensor) -> torch.Tensor:
+0028:             return super().forward(input)
+
+----- third_party/dinov3/dinov3/loss/dino_clstoken_loss.py -----
+0030:         self.async_batch_center = None
+0044:         # teacher_output: [batch, prototypes]
+0072:     def forward(self, student_logits, teacher_probs, ignore_diagonal=False):
+0075:         student_logits: [student crops, batch, prototypes]
+0076:         teacher_probs:  [teacher crops, batch, prototypes] must sum to 1 over the last dim
+0080:         for each sample `b` in the batch:
+0109:         self.async_batch_center = torch.sum(teacher_output, dim=0, keepdim=True)
+0111:             self.reduce_handle = dist.all_reduce(self.async_batch_center, async_op=True, group=get_process_subgroup())
+0120:             _t = self.async_batch_center / (self.len_teacher_output * world_size)
+
+----- third_party/dinov3/dinov3/loss/gram_loss.py -----
+0034:     def forward(self, output_feats, target_feats, img_level=True):
+0040:             img_level: bool, if true gram computed at the image level only else over the entire batch
+
+----- third_party/dinov3/dinov3/loss/ibot_patch_loss.py -----
+0030:     def forward(self, teacher_output, teacher_temp, n_masked_patches_tensor, n_iterations=3):
+0070:         self.async_batch_center = None
+0083:     def forward(self, student_patch_tokens, teacher_patch_tokens, student_masks_flat):
+0096:     def forward_masked(
+0127:         self.async_batch_center = torch.sum(teacher_patch_tokens.mean(1), dim=0, keepdim=True)
+0129:             self.reduce_handle = dist.all_reduce(self.async_batch_center, async_op=True, group=get_process_subgroup())
+0138:             _t = self.async_batch_center / (self.len_teacher_patch_tokens * world_size)
+
+----- third_party/dinov3/dinov3/loss/koleo_loss.py -----
+0033:     def forward(self, student_output, eps=1e-8):
+0053:         self.loss_group_size = loss_group_size  # Size of the nearest neighbor set. If None, uses global batch size.
+0067:     def forward(self, student_output, eps=1e-8):
+0084:             # Group the global batch into groups of size `loss_group_size` and use the features of the group
+0091:                     f"Loss group size size {loss_group_size} must be a multiple of local batch size {local_B}."
+0095:                     f"Global batch size {global_B} must be divisible by loss group size {loss_group_size}."
+
+----- third_party/dinov3/dinov3/models/__init__.py -----
+0035: def build_model(args, only_teacher=False, img_size=224, device=None):
+0083:     outputs = build_model(
+
+----- third_party/dinov3/dinov3/models/convnext.py -----
+0038:     def forward(self, x: Tensor) -> Tensor:
+0071:     def forward(self, x):
+0090:     shape (batch_size, height, width, channels) while channels_first corresponds to inputs
+0091:     with shape (batch_size, channels, height, width).
+0110:     def forward(self, x):
+0217:     def forward_features(self, x: Tensor | List[Tensor], masks: Optional[Tensor] = None) -> List[Dict[str, Tensor]]:
+0219:             return self.forward_features_list([x], [masks])[0]
+0221:             return self.forward_features_list(x, masks)
+0223:     def forward_features_list(self, x_list: List[Tensor], masks_list: List[Tensor]) -> List[Dict[str, Tensor]]:
+0247:     def forward(self, *args, is_training=False, **kwargs):
+0248:         ret = self.forward_features(*args, **kwargs)
+
+----- third_party/dinov3/dinov3/models/vision_transformer.py -----
+0222:     def forward_features_list(self, x_list: List[Tensor], masks_list: List[Tensor]) -> List[Dict[str, Tensor]]:
+0263:     def forward_features(self, x: Tensor | List[Tensor], masks: Optional[Tensor] = None) -> List[Dict[str, Tensor]]:
+0265:             return self.forward_features_list([x], [masks])[0]
+0267:             return self.forward_features_list(x, masks)
+0324:     def forward(self, *args, is_training: bool = False, **kwargs) -> List[Dict[str, Tensor]] | Tensor:
+0325:         ret = self.forward_features(*args, **kwargs)
+
+----- third_party/dinov3/dinov3/run/submit.py -----
+0006: import argparse
+0028:     parser = argparse.ArgumentParser("Submitit arguments", add_help=False)
+0100:     parser = argparse.ArgumentParser("Launcher arguments", parents=[get_submitit_parser()])
+0192: def main():
+
+----- third_party/dinov3/dinov3/thirdparty/CLIP/clip/simple_tokenizer.py -----
+0029:     When you're at something like a 10B token dataset you end up needing around 5K for decent coverage.
+
+----- third_party/dinov3/dinov3/train/multidist_meta_arch.py -----
+0027:     def forward_backward(
+0038:         metrics_dict["batch_size"] = B
+0046:         global_batch_size = data["global_batch_size"]
+0062:             global_batch_size=global_batch_size,
+0067:             global_batch_size=global_batch_size,
+0078:             global_batch_size=global_batch_size,
+0117:         global_batch_size,
+0136:             global_batch_size=global_batch_size * n_tokens,
+0144:         cls_after_head = self.broadcast_to_subgroups(cls_after_head, over_dim=1, global_batch_size=global_batch_size)
+
+----- third_party/dinov3/dinov3/train/ssl_meta_arch.py -----
+0206:             self.gram_img_level = self.cfg.gram.img_level  # Apply the loss on the image, if false on the batch
+0307:         self.model_ema.load_state_dict(self.student.state_dict())
+0337:             self.model_ema.load_state_dict(self.student.state_dict())
+0355:     def forward_backward(
+0366:         metrics_dict["local_batch_size"] = B
+0367:         metrics_dict["global_batch_size"] = data["global_batch_size"]
+0536:         # Forward global and local crops through the student backbone jointly
+0641:         ibot_patch_loss = self.ibot_patch_loss.forward_masked(
+0690:             self.gram_teacher.load_state_dict(
+0707:     def forward(self, inputs):
+0763:     def get_maybe_fused_params_for_submodel(self, m: nn.Module):
+0785:             all_params_groups += self.get_maybe_fused_params_for_submodel(m)
+0807:     def broadcast_to_subgroups(self, tensor, over_dim, global_batch_size=None):
+0817:         if global_batch_size is not None:
+0818:             catted = catted.narrow(dim=over_dim, start=0, length=global_batch_size)
+
+----- third_party/dinov3/dinov3/train/train.py -----
+0006: import argparse
+0035:     make_dataset,
+0036:     CombinedDataLoader,
+0051:     parser = argparse.ArgumentParser("DINOv3 training", add_help=add_help)
+0074:         nargs=argparse.REMAINDER,
+0164:         lr_peak *= cfg.train.batch_size_per_gpu * distributed.get_world_size() / 256.0
+0165:         lr_end *= cfg.train.batch_size_per_gpu * distributed.get_world_size() / 256.0
+0170:         lr_peak *= 4 * math.sqrt(cfg.train.batch_size_per_gpu * distributed.get_world_size() / 1024.0)
+0171:         lr_end *= 4 * math.sqrt(cfg.train.batch_size_per_gpu * distributed.get_world_size() / 1024.0)
+0283:         assert cfg.multidistillation.global_batch_size % distributed.get_subgroup_size() == 0
+0284:         local_batch_size = cfg.multidistillation.global_batch_size // distributed.get_subgroup_size()
+0285:         dataloader_batch_size_per_gpu = (
+0286:             cfg.multidistillation.global_batch_size + (distributed.get_world_size() - 1)
+0289:         local_batch_size = None  # will default to the standard local batch size matching the data batch size
+0290:         dataloader_batch_size_per_gpu = cfg.train.batch_size_per_gpu
+0304:         local_batch_size=local_batch_size,
+0306:     batch_size = dataloader_batch_size_per_gpu
+0308:     dataset_path = cfg.train.dataset_path
+0309:     dataset = make_dataset(
+0310:         dataset_str=dataset_path,
+0315:     if isinstance(dataset, torch.utils.data.IterableDataset):
+0318:         sampler_type = SamplerType.SHARDED_INFINITE if cfg.train.cache_dataset else SamplerType.INFINITE
+0321:         dataset=dataset,
+0322:         batch_size=batch_size,
+0327:         sampler_advance=start_iter * dataloader_batch_size_per_gpu,
+0372:         data_loader = CombinedDataLoader(
+0374:             batch_size=cfg.train.batch_size_per_gpu,
+0419:         global_batch_size = cfg.multidistillation.global_batch_size
+0421:         global_batch_size = cfg.train.batch_size_per_gpu * distributed.get_world_size()
+0462:         data["global_batch_size"] = global_batch_size
+0483:         # Forward backward
+0485:         total_loss, metrics_dict = model.forward_backward(data, teacher_temp=teacher_temp, iteration=it)
+0583: def main(argv=None):
+
+----- third_party/dinov3/dinov3/utils/cluster.py -----
+0090:         "mem_gb": 0,  # Requests all memory on a node, see https://slurm.schedmd.com/sbatch.html
+
+----- third_party/dinov3/dinov3/utils/utils.py -----
+0125: def has_batchnorms(model: nn.Module) -> bool:
+0126:     bn_types = (nn.BatchNorm1d, nn.BatchNorm2d, nn.BatchNorm3d, nn.SyncBatchNorm)
+
+----- training/checkpointing.py -----
+0023: def _unwrap_model(model):
+0027: def save_checkpoint_now(trainer, adjusted_batch_count, log_dict=None):
+0042:         "model": _unwrap_model(trainer.model).state_dict(),
+0047:         "batch_count": trainer.batch_count,
+0059: def load_checkpoint_from_path(trainer, model_path=None):
+0060:     if model_path is None:
+0064:     assert os.path.exists(model_path), f"Checkpoint not found: {model_path}"
+0066:         _print(f"Loading checkpoint from {model_path}")
+0067:     checkpoint = torch.load(model_path, map_location="cpu", weights_only=False)
+0077:     expected_keys = set(_unwrap_model(trainer.model).state_dict().keys())
+0090:     _unwrap_model(trainer.model).load_state_dict(model_state_dict)
+0103:                 trainer.optimizer.load_state_dict(checkpoint["optimizer"])
+0115:     assert "batch_count" in checkpoint, "Checkpoint missing batch_count."
+0118:     trainer.batch_count = checkpoint["batch_count"]
+
+----- training/trainer.py -----
+0025: from dataset_components.dataloader import build_dataloader
+0055:         checkpoint = self.load_checkpoint_from_path(self.args.model_path)
+0057:             context = f"training checkpoint '{self.args.model_path}'"
+0078:         # Build dataloaders (with rank/world_size passed in) or infer dims from checkpoint
+0081:             data_info_dict = self.setup_dataloader()
+0093:                 robot_key = "robot_proj.fc1.weight"
+0096:                 if robot_key not in state:
+0097:                     raise KeyError(f"Checkpoint missing required key '{robot_key}'")
+0099:                 robot_w = state[robot_key]
+0102:                     'robot_features_dim': int(robot_w.shape[1]),
+0113:         self.model = BaseModel(args, data_info_dict, rank=self.rank, cpu_pg=self.cpu_pg)
+0136:         self.batch_count = 0
+0137:         self.curr_run_batch_count = 0
+0231:     def setup_dataloader(self):
+0232:         # Create train / test datasets with DDP slicing
+0234:             _print('Setting up dataloaders...')
+0240:         self.train_dataloader, train_info = build_dataloader(
+0247:         if self.rank == 0: _print(f'Train dataset setup took {time.time() - start:.2f}s')
+0250:         self.test_dataloader, _ = build_dataloader(args=self.args, mode='test', rank=self.rank, world_size=self.world_size, force_resampled_eval=True)
+0251:         if self.test_dataloader is None:
+0253:                 raise RuntimeError("Test dataloader missing but eval_freq > 0; cannot run evaluation.")
+0256:                 _print("Test dataset missing; test-time eval disabled.")
+0258:             self.test_iter = iter(self.test_dataloader)
+0259:             if self.rank == 0: _print(f'Test dataset setup took {time.time() - start:.2f}s')
+0262:         # Sample a batch to inspect dimension info
+0263:         sample_iter = self.test_iter if self.test_iter is not None else iter(self.train_dataloader)
+0264:         batch = next(sample_iter)
+0265:         robot_features = batch['robot_features']  # (B, T, NR, DR)
+0266:         scene_features = batch['scene_features']  # (B, T, NS, DS)
+0268:             'robot_features_dim': robot_features.shape[-1],
+0270:             'data_keys': list(batch.keys())
+0277:         self.train_iter = iter(self.train_dataloader)
+0280:     def _save_checkpoint_now(self, adjusted_batch_count, log_dict=None):
+0281:         return checkpointing_utils.save_checkpoint_now(self, adjusted_batch_count, log_dict)
+0286:     def load_checkpoint_from_path(self, model_path=None):
+0287:         return checkpointing_utils.load_checkpoint_from_path(self, model_path)
+0293:     def eval_step(self, dataloader, data_iter, prefix, log_dict=None):
+0295:         • dataloader : the DataLoader you want to sample from  
+0306:         last_batch = None
+0308:         with tqdm(range(self.args.num_eval_batches),
+0314:                     batch = next(data_iter)
+0317:                     data_iter = iter(dataloader)
+0318:                     batch = next(data_iter)
+0320:                 batch = {k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
+0321:                          for k, v in batch.items()}
+0324:                     outputs = self.model(batch, training=False)
+0326:                         self.model.module.loss_fn(outputs, batch, training=False)
+0328:                         self.model.loss_fn(outputs, batch, training=False)
+0330:                 last_batch = batch
+0336:                             metrics[k] += v * self.args.batch_size
+0337:                             counts[k]  += self.args.batch_size
+0339:                         metrics[k] += v * self.args.batch_size
+0340:                         counts[k]  += self.args.batch_size
+0362:     def should_do(self, action_freq, last_batch, curr_batch):
+0364:         return action_freq > 0 and (curr_batch - last_batch >= action_freq)
+0371:         last_save_batch = 0 if self.args.save_freq > 0 else -1
+0373:         last_eval_batch = -self.args.eval_freq if self.args.eval_freq > 0 else -1
+0378:                 tepoch = tqdm(total=len(self.train_dataloader),
+0383:             for train_batch_idx in range(len(self.train_dataloader)):
+0384:                 # Get next batch from shared iterator
+0385:                 train_batch = next(self.train_iter)
+0388:                 # Calculate adjusted batch count for frequency checks (equivalent to elapsed time)
+0389:                 # Divide by world_size since each process contributes to the global batch count
+0391:                 adjusted_batch_count = self.curr_run_batch_count // self.world_size
+0393:                 # eval when batch count since last eval >= eval_freq
+0394:                 if self.should_do(self.args.eval_freq, last_eval_batch, adjusted_batch_count):
+0399:                         self.train_dataloader,
+0405:                     if self.test_dataloader is not None:
+0407:                             self.test_dataloader,   self.test_iter,
+0414:                     last_eval_batch = adjusted_batch_count
+0416:                 # save checkpoint when batch count since last save >= save_freq
+0417:                 if self.should_do(self.args.save_freq, last_save_batch, adjusted_batch_count):
+0418:                     self._save_checkpoint_now(adjusted_batch_count, log_dict=log_dict)
+0419:                     last_save_batch = adjusted_batch_count
+0423:                     global_batch_count = self.batch_count
+0428:                         f'B={global_batch_count}, S={global_sample_count}, '
+0434:                 train_batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in train_batch.items()}
+0440:                         outputs = self.model(train_batch, training=True)
+0444:                             # Skip this batch and continue to next iteration
+0448:                             self.model.module.loss_fn(outputs, train_batch, training=True)
+
+----- transform_utils.py -----
+0147: #  Batched JIT kernels
+0364: def quat_distance_batched(quaternions1, quaternions0):
+0566:     # See https://stackoverflow.com/questions/15873996/converting-a-direction-vector-to-a-quaternion-rotation
+0751:     Conducts forward transform from pose (pos0, quat0) to pose (pos1, quat1):
+0795:     Computes relative forward transform from pose (pos0, quat0) to pose (pos1, quat1), i.e.: solves:
+1207:     # Half-way Quaternion Solution -- see https://stackoverflow.com/a/11741520
+1325:     batched = poses_euler.ndim == 2
+1326:     if not batched:
+1333:     if not batched:
+1345: #     batched = poses_mat.ndim == 3
+1346: #     if not batched:
+1352: #     if not batched:
+1364: #     batched = poses_quat.ndim == 2
+1365: #     if not batched:
+1372: #     if not batched:
+1384:     batched = poses_euler.ndim == 2
+1385:     if not batched:
+1391:     if not batched:
+1403:     batched = poses_quat.ndim == 2
+1404:     if not batched:
+1410:     if not batched:
+
+----- utils.py -----
+0020: ROBOT_URDF_BY_DOMAIN = {
+0022:     "droid": "assets/franka_description/franka_panda_robotiq_2f85.urdf",
+0026:     "resolve_robot_urdf",
+0027:     "resolve_default_robot_urdf",
+0077: def resolve_robot_urdf(domain: str) -> str:
+0079:         raise ValueError("Domain is required to resolve robot URDF.")
+0081:     for key, path in ROBOT_URDF_BY_DOMAIN.items():
+0084:     raise ValueError(f"Unsupported domain for robot URDF: {domain}")
+0087: def resolve_default_robot_urdf(domains) -> str:
+0089:         raise ValueError("At least one domain is required to resolve robot URDF.")
+0092:         return ROBOT_URDF_BY_DOMAIN["droid"]
+0094:         return ROBOT_URDF_BY_DOMAIN["behavior"]
+0095:     raise ValueError(f"Unsupported domains for robot URDF: {domains}")
+0129:         delta_norm: Tensor or numpy array. Can be batched (B,T,NS) or unbatched (T,NS)
+0151:         threshold: Threshold for converting logits to binary predictions
+0159:         pred_mask = (probs > threshold).float()
+0161:         accuracy = 1 - ((pred_mask - soft_targets) ** 2).mean()
+0163:         tp = (pred_mask * soft_targets).sum()
+0164:         fp = (pred_mask * (1 - soft_targets)).sum()
+0165:         fn = ((1 - pred_mask) * soft_targets).sum()
+0323:         tuple: (should_skip_batch: bool, new_consecutive_count: int)
+0331:             f"⚠️  NaN/inf grad norm detected (consecutive: {consecutive_nan_count}/{max_consecutive_nans}) - skipping batch"
+0363:         tuple: (should_skip_batch: bool, new_consecutive_count: int)
+0390:             f"⚠️  NaN in model outputs detected at '{nan_key}' (consecutive: {consecutive_nan_count}/{max_consecutive_nans}) - skipping batch"
+
+----- visualization/prediction_viz/__init__.py -----
+0016: from .config import PredictionVisualizerConfig
+0017: from .sample import PredictionVisualizerSample, PredictionVisualizerLiveSession, build_sample_from_dictionary
+0018: from .visualizer import PredictionVisualizer
+0021:     "PredictionVisualizer",
+0022:     "PredictionVisualizerConfig",
+0023:     "PredictionVisualizerSample",
+0024:     "PredictionVisualizerLiveSession",
+
+----- visualization/prediction_viz/config.py -----
+0025: class PredictionVisualizerConfig:
+0028:     min_flow_brightness: float = 0.7
+0029:     flow_colormap: str = "turbo"
+0032:     behavior_robot_point_size: float = 0.004
+0034:     droid_robot_point_size: float = 0.004
+0036:     robot_line_width: float = 2.0
+0045:     robot_samples: int = 50
+0046:     robot_min_samples: int = 60
+0047:     min_robot_transparency: float = 0.35
+0048:     robot_color_rgb: Tuple[int, int, int] = (255, 0, 255)
+0049:     # Domain-specific robot clearance (m) for removing robot points from background
+0050:     droid_robot_point_clearance: float = 0.006
+0051:     behavior_robot_point_clearance: float = 0.001
+0052:     robot_magenta_blend: float = 0.3
+0055:     # Optional solid background color for the Viser viewer (RGB 0..255).
+0058:     # If True, do not construct any Viser GUI panels for this session (useful for clean renders).
+0067:     # Default flow density values (0..1)
+0068:     scene_flow_density_default: float = 0.3
+0069:     robot_flow_density_default: float = 0.10
+0072:     # Maximum allowed per-frame step for flow visualization (meters)
+0073:     flow_max_step_m: float = 0.1
+0096:     def from_args(cls, args: object) -> "PredictionVisualizerConfig":
+0105: __all__ = ["PredictionVisualizerConfig"]
+
+----- visualization/prediction_viz/sample.py -----
+0024: from ..viser_tools.robot_state_adapter import RobotKinematics, parse_robot_kinematics
+0025: from ..viser_tools.visualization_utils import CameraObservation
+0031: class PredictionVisualizerSample:
+0035:     scene_prediction: Optional[np.ndarray]
+0037:     scene_colors: Optional[np.ndarray]
+0040:     # Robot state (generic)
+0041:     robot_flows: Optional[np.ndarray]
+0042:     robot_exists: np.ndarray
+0056: class PredictionVisualizerLiveSession:
+0101:     predictions: Optional[Dict[str, np.ndarray]] = None,
+0102: ) -> PredictionVisualizerSample:
+0155:     # Normalize robot kinematics across domains (Panda/droid vs R1Pro/behavior)
+0156:     kin: RobotKinematics = parse_robot_kinematics(sample_dict)
+0158:     gt_scene = _ensure_float_array(sample_dict["gt_scene_flows"]) if "gt_scene_flows" in sample_dict else _ensure_float_array(sample_dict["scene_flows"])
+0159:     pred_scene = None
+0160:     if predictions is not None and "scene_flows" in predictions:
+0161:         pred_scene = _ensure_float_array(predictions["scene_flows"])
+0163:     scene_colors: Optional[np.ndarray]
+0164:     if "scene_colors" in sample_dict:
+0165:         scene_colors_raw = np.asarray(sample_dict["scene_colors"])  # preserve dtype for u8
+0166:         if scene_colors_raw.ndim == 2:
+0167:             if scene_colors_raw.shape[1] != 3:
+0168:                 raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0169:             scene_colors = scene_colors_raw.astype(np.uint8, copy=False)
+0170:         elif scene_colors_raw.ndim == 3:
+0171:             if scene_colors_raw.shape[2] != 3:
+0172:                 raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0173:             scene_colors = scene_colors_raw.astype(np.uint8, copy=False)
+0175:             raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0179:             raise KeyError("Sample must include either 'scene_colors' or 'scene_features' (with RGB in channels 3:6)")
+0200:         scene_colors = rgb_u8
+0202:     robot_flows = None
+0203:     if "robot_flows" in sample_dict:
+0204:         robot_flows = _ensure_float_array(sample_dict["robot_flows"])
+0206:     # Required masks from dataset pipeline for faithful filtering
+0209:     if "robot_exists" not in sample_dict:
+0210:         raise KeyError("Sample must include 'robot_exists' mask from custom_collate_fn")
+0230:     robot_N = robot_flows.shape[1] if robot_flows is not None else 0
+0231:     robot_exists = _normalize_mask_time(sample_dict["robot_exists"], T, robot_N, "robot_exists") if robot_N > 0 else np.zeros((T, 0), dtype=bool)
+0266:     return PredictionVisualizerSample(
+0270:         scene_prediction=pred_scene,
+0272:         scene_colors=scene_colors,
+0275:         robot_flows=robot_flows,
+0276:         robot_exists=robot_exists,
+0290:     "PredictionVisualizerSample",
+0291:     "PredictionVisualizerLiveSession",
+
+----- visualization/prediction_viz/visualizer.py -----
+0025: from ..viser_tools.visualization_utils import (
+0031:     robot_clearance_mask,
+0033: from ..viser_flow.robot_sampler_lite import get_mesh_stable_id
+0034: from ..viser_flow.robot_flow import RobotFlow
+0035: from ..viser_flow.scene_builder import SceneBuilder
+0036: from ..viser_flow.timeline import (
+0037:     FlowTimeline,
+0040:     build_rainbow_flow_timeline,
+0041:     build_constant_flow_timeline,
+0044: from ..viser_flow.upsampling import (
+0050: from .config import PredictionVisualizerConfig
+0051: from .sample import PredictionVisualizerSample, PredictionVisualizerLiveSession
+0060: class PredictionVisualizer:
+0063:         config: PredictionVisualizerConfig,
+0071:         # Built-in per-domain URDF mapping to support mixed-domain batches.
+0082:     def _resolve_urdf_path(self, sample: "PredictionVisualizerSample") -> Path:
+0126:         live_session: PredictionVisualizerLiveSession,
+0178:     def _build_robot_flows(
+0180:         sample: PredictionVisualizerSample,
+0182:     ) -> Tuple[RobotFlow, RobotFlow, list[list[trimesh.Trimesh]]]:
+0183:         # Unified entry: build flows/overlays using whatever state is available.
+0185:         # that uses (joint_names, joint_positions_full, base_pose) and sample.robot_flows.
+0186:         from ..viser_tools.robot_overlays import build_robot_flows as _build
+0192:             total_samples=int(self._config.robot_samples),
+0193:             min_samples_per_mesh=int(self._config.robot_min_samples),
+0194:             magenta_blend=float(self._config.robot_magenta_blend),
+0203:             robot_flows=sample.robot_flows,
+0208:         sample: PredictionVisualizerSample,
+0211:         live_session: Optional[PredictionVisualizerLiveSession] = None,
+0221:             print("[prediction_visualizer] KeyboardInterrupt — skipping current sample.")
+0227:         sample: PredictionVisualizerSample,
+0230:         live_session: Optional[PredictionVisualizerLiveSession],
+0271:             robot_point_size = float(self._config.behavior_robot_point_size)
+0276:             robot_point_size = float(self._config.droid_robot_point_size)
+0282:         # Dynamic workspace bounds from scene flows over all timesteps (world frame)
+0312:         robot_flow, full_flow, clearance_meshes = self._build_robot_flows(sample, overlay_indices)
+0332:             apply_to_trajectories = sample.robot_flows is None or not np.asarray(sample.robot_flows).size
+0333:             if apply_to_trajectories and robot_flow.trajectories.size:
+0334:                 robot_flow.trajectories = (
+0335:                     np.einsum("ij,tkj->tki", R, robot_flow.trajectories).astype(np.float32)
+0338:             if robot_flow.overlay_meshes:
+0339:                 for parts in robot_flow.overlay_meshes:
+0342:             if full_flow.overlay_meshes:
+0343:                 for parts in full_flow.overlay_meshes:
+0351:         if robot_flow.overlay_meshes:
+0352:             robot_flow.overlay_opacities = [1.0 for _ in robot_flow.overlay_meshes]
+0353:         if full_flow.overlay_meshes:
+0354:             full_flow.overlay_opacities = [0.5 for _ in full_flow.overlay_meshes]
+0356:         if self._config.robot_magenta_blend > 0.0:
+0358:             apply_magenta_blend(robot_flow, float(self._config.robot_magenta_blend))
+0360:         robot_tracks = None
+0361:         if sample.robot_flows is not None and np.asarray(sample.robot_flows).size:
+0362:             robot_tracks = _ensure_float_array(sample.robot_flows)
+0363:             if robot_tracks.ndim != 3 or robot_tracks.shape[-1] != 3:
+0364:                 raise ValueError("robot_flows must have shape (T, N, 3)")
+0365:             robot_flow.trajectories = robot_tracks.astype(np.float32, copy=False)
+0367:             robot_tracks = robot_flow.trajectories
+0369:         # Robot mask: require existence across all timesteps for flow
+0370:         if robot_tracks.size:
+0371:             if sample.robot_exists.ndim != 2 or sample.robot_exists.shape[0] != robot_tracks.shape[0] or sample.robot_exists.shape[1] != robot_tracks.shape[1]:
+0372:                 raise ValueError("robot_exists (T,N) mismatch with robot_flows")
+0373:             robot_all_mask = sample.robot_exists.all(axis=0)
+0374:             if np.any(~robot_all_mask):
+0375:                 robot_tracks = robot_tracks[:, robot_all_mask, :]
+0376:                 robot_flow.trajectories = robot_tracks
+0377:                 robot_exists_current = sample.robot_exists[:, robot_all_mask]
+0379:                 robot_exists_current = sample.robot_exists
+0381:             robot_exists_current = sample.robot_exists
+0403:         filter_to_gripper_meshes(robot_flow)
+0405:         # Remove robot points from background using clearance meshes (first overlay frame)
+0409:                 # Domain-specific robot clearance (configurable)
+0410:                 eff_clearance = (float(self._config.behavior_robot_point_clearance) if ("behavior" in dom) else float(self._config.droid_robot_point_clearance))
+0411:                 keep_mask = robot_clearance_mask(
+0426:         if sample.scene_colors is not None:
+0427:             cols = np.asarray(sample.scene_colors)
+0430:                     raise ValueError("scene_colors last dim must be 3")
+0441:                     raise ValueError("scene_colors expected last dim 3 (RGB)")
+0449:                     raise ValueError(f"scene_colors time dimension mismatch; expected T={Tn}, got {Tcols}")
+0458:                 raise ValueError("scene_colors must be (N,3) or (T,N,3)")
+0465:         pred_positions = sample.scene_prediction.astype(np.float32) if sample.scene_prediction is not None else None
+
+----- visualization/viser_flow/robot_flow.py -----
+0028: from .robot_sampler_lite import URDFRealSampler
+0032: class RobotFlow:
+0042: class RobotFlowBuilder:
+0096:     ) -> RobotFlow:
+0107:         robot_flows = self._sampler.compute_world_trajectories(joint_positions, gripper_positions)
+0161:         return RobotFlow(
+0162:             trajectories=robot_flows.astype(np.float32),
+
+----- visualization/viser_flow/robot_sampler_lite.py -----
+0032:     Mirrors point-world/robot_sampler.get_mesh_stable_id logic:
+0128:                 if not any(k in ml for k in ("finger", "knuckle", "robotiq", "gripper")):
+
+----- visualization/viser_flow/scene_builder.py -----
+0023: import viser
+0028: from ..viser_tools import add_camera_frustums
+0036:         robot_line_width: float = 2.2,
+0047:         self._robot_line_width = float(robot_line_width)
+0060:         server: viser.ViserServer,
+0092:     def _add_scene_flow(
+0093:         server: viser.ViserServer,
+0101:             "scene/flow",
+0109:         server: viser.ViserServer,
+0153:     def _add_robot_flow(server: viser.ViserServer, points: np.ndarray, colors: np.ndarray, line_width: float) -> None:
+0157:             "robot/flow",
+0165:         server: viser.ViserServer,
+0185:     def _configure_lighting(server: viser.ViserServer) -> None:
+0191:         server: viser.ViserServer,
+0192:         scene_points: np.ndarray,
+0193:         scene_colors: np.ndarray,
+0194:         scene_flow_points: np.ndarray,
+0195:         scene_flow_colors: np.ndarray,
+0196:         robot_flow_points: np.ndarray,
+0197:         robot_flow_colors: np.ndarray,
+0215:                 # Viser expects (H,W,3) RGB. PNG is lossless (important for flat backgrounds).
+0238:         background_handle = self._add_scene_background(server, scene_points, scene_colors, self._point_size)
+0244:         self._add_scene_flow(server, scene_flow_points, scene_flow_colors, self._scene_line_width)
+0245:         self._add_robot_flow(server, robot_flow_points, robot_flow_colors, self._robot_line_width)
+0251:                 f"- **Scene points**: {metadata.get('scene_points', '?')}",
+0252:                 f"- **Robot samples**: {metadata.get('robot_samples', '?')}",
+0281:     def _add_camera_media(self, server: viser.ViserServer, cameras: Iterable[CameraSpec]) -> List[object]:
+0321:         scene_points: np.ndarray,
+0322:         scene_colors: np.ndarray,
+0323:         scene_flow_points: np.ndarray,
+0324:         scene_flow_colors: np.ndarray,
+0325:         robot_flow_points: np.ndarray,
+0326:         robot_flow_colors: np.ndarray,
+0336:     ) -> Tuple[viser.ViserServer, Callable[[], None], List[object]]:
+0337:         server = viser.ViserServer(host=host, port=port, verbose=verbose)
+0342:             scene_points,
+0343:             scene_colors,
+0344:             scene_flow_points,
+0345:             scene_flow_colors,
+0346:             robot_flow_points,
+0347:             robot_flow_colors,
+0367:         server: viser.ViserServer,
+0368:         scene_points: np.ndarray,
+0369:         scene_colors: np.ndarray,
+0370:         scene_flow_points: np.ndarray,
+0371:         scene_flow_colors: np.ndarray,
+0372:         robot_flow_points: np.ndarray,
+0373:         robot_flow_colors: np.ndarray,
+0384:             scene_points,
+0385:             scene_colors,
+0386:             scene_flow_points,
+0387:             scene_flow_colors,
+0388:             robot_flow_points,
+0389:             robot_flow_colors,
+
+----- visualization/viser_flow/timeline.py -----
+0039: class FlowTimeline:
+0047:     def empty(cls, num_frames: int) -> "FlowTimeline":
+0062:     ) -> "FlowTimeline":
+0157: def build_rainbow_flow_timeline(
+0163: ) -> FlowTimeline:
+0173:         return FlowTimeline.empty(T)
+0198:         return FlowTimeline.empty(T)
+0203:     return FlowTimeline.from_segments(segment_array, color_array, end_array, T)
+0206: def build_constant_flow_timeline(
+0213: ) -> FlowTimeline:
+0223:         return FlowTimeline.empty(T)
+0256:         return FlowTimeline.empty(T)
+0261:     return FlowTimeline.from_segments(segment_array, color_array, end_array, T)
+
+----- visualization/viser_flow/upsampling.py -----
+0034:     flow_to_points: List[np.ndarray]
+0039:         flow_positions: np.ndarray,
+0040:         flow_exists: np.ndarray,
+0045:         positions = np.asarray(flow_positions, dtype=np.float32)
+0046:         exists = np.asarray(flow_exists, dtype=bool)
+0048:             raise ValueError("flow_positions must have shape (T, N, 3)")
+0050:             raise ValueError("flow_exists must have shape (T, N)")
+0055:                 raise ValueError("supervised mask must match flow_exists shape")
+0072:                 point_indices = self.flow_to_points[n]
+0098:     flow_positions: np.ndarray,
+0099:     flow_exists: np.ndarray,
+0108:     flows = np.asarray(flow_positions, dtype=np.float32)
+0109:     exists = np.asarray(flow_exists, dtype=bool)
+0111:     if flows.ndim != 3 or flows.shape[-1] != 3:
+0112:         raise ValueError("flow_positions must have shape (T, N, 3)")
+0113:     if exists.shape != flows.shape[:2]:
+0114:         raise ValueError("flow_exists must match flow_positions shape")
+0116:     initial_positions = flows[0]
+0127:     flow_to_points: List[List[int]] = [[] for _ in range(initial_positions.shape[0])]
+0141:         flow_to_points[chosen].append(i)
+0143:     flow_point_arrays: List[np.ndarray] = []
+0144:     for lst in flow_to_points:
+0146:             flow_point_arrays.append(np.asarray(lst, dtype=np.int64))
+0148:             flow_point_arrays.append(np.empty((0,), dtype=np.int64))
+0156:         flow_to_points=flow_point_arrays,
+
+----- visualization/viser_tools/__init__.py -----
+0016: """Utilities for building Viser scenes across plot scripts."""
+0019: from .robot_overlays import build_robot_flows
+0023:     "build_robot_flows",
+
+----- visualization/viser_tools/camera_layers.py -----
+0021: import viser
+0024: from ..viser_flow.camera import CameraSpec
+0051:     server: viser.ViserServer,
+0058: ) -> Dict[str, viser.CameraFrustumHandle]:
+0062:         server: Active viser server instance.
+0080:     handles: Dict[str, viser.CameraFrustumHandle] = {}
+
+----- visualization/viser_tools/robot_overlays.py -----
+0030: from ..viser_flow.robot_flow import RobotFlow, RobotFlowBuilder
+0033: def _build_panda_flows(
+0043: ) -> Tuple[RobotFlow, RobotFlow]:
+0048:     gripper_builder = RobotFlowBuilder(
+0054:     gripper_flow = gripper_builder.build(
+0061:     if getattr(gripper_flow, "overlay_meshes", None):
+0062:         gripper_flow.overlay_opacities = [float(gripper_overlay_opacity) for _ in gripper_flow.overlay_meshes]
+0064:     full_builder = RobotFlowBuilder(
+0070:     full_flow = full_builder.build(
+0077:     if getattr(full_flow, "overlay_meshes", None):
+0078:         full_flow.overlay_opacities = [float(full_overlay_opacity) for _ in full_flow.overlay_meshes]
+0080:     return gripper_flow, full_flow
+0092: ) -> Tuple[RobotFlow, RobotFlow]:
+0141:     full_flow = RobotFlow(
+0146:     gripper_flow = RobotFlow(
+0152:     filter_to_gripper_meshes(gripper_flow)
+0153:     return gripper_flow, full_flow
+0156: def build_robot_flows(
+0171:     robot_flows: Optional[np.ndarray] = None,
+0172: ) -> Tuple[RobotFlow, RobotFlow, list[list[trimesh.Trimesh]]]:
+0173:     """Unified robot overlay builder for Panda (droid) and R1Pro (behavior).
+0178:     The returned RobotFlow objects will use provided robot_flows (if any) for trajectories; otherwise
+0189:         g_flow, f_flow = _build_panda_flows(
+0201:             # Cannot build overlays; return empty flows
+0203:             if robot_flows is not None and np.asarray(robot_flows).ndim == 3:
+0204:                 T_guess = int(np.asarray(robot_flows).shape[0])
+0205:             empty = RobotFlow(
+0206:                 trajectories=(np.asarray(robot_flows, dtype=np.float32) if robot_flows is not None else np.zeros((T_guess, 0, 3), dtype=np.float32)),
+0212:         g_flow, f_flow = _build_generic_urdf_overlays(
+0223:     if robot_flows is not None and np.asarray(robot_flows).size:
+0224:         traj = np.asarray(robot_flows, dtype=np.float32)
+0225:         g_flow.trajectories = traj
+0226:         f_flow.trajectories = traj
+0229:         apply_magenta_blend(g_flow, float(magenta_blend))
+0232:     if getattr(f_flow, "overlay_meshes", None):
+0233:         for parts in f_flow.overlay_meshes:
+0236:     return g_flow, f_flow, overlay_meshes
+
+----- visualization/viser_tools/robot_state_adapter.py -----
+0029: class RobotKinematics:
+0030:     """Normalized robot kinematic description for visualization/overlays.
+0064: def parse_robot_kinematics(sample: Dict[str, object]) -> RobotKinematics:
+0065:     """Extract a normalized robot kinematic description from a sample dict.
+0072:     Returns a RobotKinematics with the appropriate fields set. All arrays are
+0075:     kin = RobotKinematics()
+
+----- visualization/viser_tools/visualization_utils.py -----
+0025: from ..viser_flow.camera import CameraSpec, camera_spec
+0026: from ..viser_flow.robot_flow import RobotFlow
+0027: from ..viser_flow.robot_sampler_lite import get_mesh_stable_id
+0187: def filter_to_gripper_meshes(flow: RobotFlow) -> None:
+0188:     overlays = getattr(flow, "overlay_meshes", None)
+0191:     tokens = ("finger", "knuckle", "gripper", "robotiq")
+0194:     opacities = list(getattr(flow, "overlay_opacities", []))
+0206:         flow.overlay_meshes = filtered
+0208:             flow.overlay_opacities = alphas
+0211: def robot_clearance_mask(
+0216:     """Return boolean mask for points to keep (True means keep, i.e., not near robot).
+0266:             "robot_clearance_mask requires torch for GPU/CPU distance computation"
+0274:     batch_pts = 2048
+0275:     batch_samp = 2048
+0277:     for start in range(0, pts_t.shape[0], batch_pts):
+0278:         chunk = pts_t[start : start + batch_pts]
+0281:         for s0 in range(0, samp_t.shape[0], batch_samp):
+0282:             sub = samp_t[s0 : s0 + batch_samp]
+0290:         keep[start : start + batch_pts] = min_d2 > (clr * clr)
+0342:     flow: RobotFlow,
+0349:     overlays = getattr(flow, "overlay_meshes", None)

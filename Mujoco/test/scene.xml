@@ -1,0 +1,150 @@
+<mujoco model="dual_camera_table_franka_scene">
+  <!-- 正确方式：在最外层 include 修改过根部位置的 Franka -->
+  <include file="assets/mujoco_menagerie/franka_emika_panda/panda_task.xml"/>
+
+  <visual>
+    <quality shadowsize="2048"/>
+    <map znear="0.01" zfar="10"/>
+  </visual>
+
+  <asset>
+    <texture name="table_texture" type="2d" builtin="checker"
+             rgb1="0.82 0.76 0.66" rgb2="0.88 0.82 0.72"
+             width="512" height="512"/>
+    <material name="table_mat" texture="table_texture" texrepeat="4 2"/>
+
+    <material name="floor_mat" rgba="0.35 0.35 0.35 1"/>
+    <material name="joint_mat" rgba="0.18 0.18 0.20 1"/>
+
+    <material name="red_mat" rgba="0.9 0.1 0.1 1"/>
+    <material name="yellow_mat" rgba="0.95 0.8 0.05 1"/>
+    <material name="orange_mat" rgba="1.0 0.45 0.05 1"/>
+
+    <material name="plate_red" rgba="0.95 0.05 0.05 1"/>
+    <material name="plate_blue" rgba="0.05 0.55 0.95 1"/>
+
+    <material name="camera_mat" rgba="0.78 0.78 0.74 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="main_light" pos="0 -3 4" dir="0 1 -1" directional="true"/>
+
+    <!-- 相机共同观察目标 -->
+    <body name="view_target" pos="0.45 0.00 0.95"/>
+
+    <!-- 地面 -->
+    <geom name="floor" type="plane"
+          pos="0 0 0"
+          size="4 4 0.1"
+          material="floor_mat"/>
+
+    <!-- 桌面 -->
+    <geom name="table_top" type="box"
+          pos="0.45 0 0.75"
+          size="1.05 0.55 0.04"
+          material="table_mat"/>
+
+    <!-- 桌腿 -->
+    <geom name="table_leg_1" type="box"
+          pos="1.35 0.45 0.36"
+          size="0.04 0.04 0.36"
+          material="joint_mat"/>
+    <geom name="table_leg_2" type="box"
+          pos="-0.45 0.45 0.36"
+          size="0.04 0.04 0.36"
+          material="joint_mat"/>
+    <geom name="table_leg_3" type="box"
+          pos="1.35 -0.45 0.36"
+          size="0.04 0.04 0.36"
+          material="joint_mat"/>
+    <geom name="table_leg_4" type="box"
+          pos="-0.45 -0.45 0.36"
+          size="0.04 0.04 0.36"
+          material="joint_mat"/>
+
+    <!-- 左盘子 -->
+    <body name="left_plate" pos="0.05 0.00 0.815">
+      <geom name="left_plate_base" type="cylinder"
+            size="0.14 0.015"
+            material="plate_red"
+            friction="1.0 0.005 0.0001"/>
+      <geom name="left_plate_rim_visual" type="cylinder"
+            pos="0 0 0.012"
+            size="0.145 0.006"
+            material="plate_red"
+            contype="0"
+            conaffinity="0"/>
+    </body>
+
+    <!-- 右盘子 -->
+    <body name="right_plate" pos="0.85 0.00 0.815">
+      <geom name="right_plate_base" type="cylinder"
+            size="0.14 0.015"
+            material="plate_blue"
+            friction="1.0 0.005 0.0001"/>
+      <geom name="right_plate_rim_visual" type="cylinder"
+            pos="0 0 0.012"
+            size="0.145 0.006"
+            material="plate_blue"
+            contype="0"
+            conaffinity="0"/>
+    </body>
+
+    <!-- 三个方块叠放 -->
+    <body name="cube_bottom" pos="0.45 0.00 0.86">
+      <freejoint/>
+      <geom name="cube_bottom_geom" type="box"
+            size="0.055 0.055 0.055"
+            mass="0.06"
+            material="yellow_mat"
+            friction="1.0 0.005 0.0001"/>
+    </body>
+
+    <body name="cube_middle" pos="0.45 0.00 0.97">
+      <freejoint/>
+      <geom name="cube_middle_geom" type="box"
+            size="0.055 0.055 0.055"
+            mass="0.06"
+            material="red_mat"
+            friction="1.0 0.005 0.0001"/>
+    </body>
+
+    <body name="cube_top" pos="0.45 0.00 1.08">
+      <freejoint/>
+      <geom name="cube_top_geom" type="box"
+            size="0.055 0.055 0.055"
+            mass="0.06"
+            material="orange_mat"
+            friction="1.0 0.005 0.0001"/>
+    </body>
+
+    <!-- 左相机可视化盒子 -->
+    <body name="left_camera_body_visual" pos="-0.65 1.25 1.55">
+      <geom name="left_camera_box" type="box"
+            size="0.08 0.025 0.025"
+            material="camera_mat"
+            contype="0"
+            conaffinity="0"/>
+    </body>
+
+    <!-- 右相机可视化盒子 -->
+    <body name="right_camera_body_visual" pos="1.55 1.25 1.55">
+      <geom name="right_camera_box" type="box"
+            size="0.08 0.025 0.025"
+            material="camera_mat"
+            contype="0"
+            conaffinity="0"/>
+    </body>
+
+    <!-- 实际渲染相机 -->
+    <camera name="cam_left"
+            mode="targetbody"
+            target="view_target"
+            pos="-0.65 1.25 1.55"/>
+
+    <camera name="cam_right"
+            mode="targetbody"
+            target="view_target"
+            pos="1.55 1.25 1.55"/>
+  </worldbody>
+</mujoco>

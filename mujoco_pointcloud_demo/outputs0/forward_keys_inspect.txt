@@ -1,0 +1,1785 @@
+========== Extract PointWorld forward/batch keys ==========
+
+
+
+==================== pointworld/base.py ====================
+
+----- context around line 242: def forward(self, scene_coord0, scene_feat0, scene_exists0, robot_coord_seq, robot_feat, robot_exists, normalize_fn=None, unnormalize_fn=None, training=True): -----
+0207: 
+0208: class DynamicsPredictor(nn.Module):
+0209:     def __init__(self, args, in_channels, T):
+0210:         super().__init__()
+0211:         self.args, self.T, self.in_c = args, T, in_channels
+0212: 
+0213:         # Build the dynamics decoder based on size configuration
+0214:         self.predictor_model = build_ptv3(self.in_c, args)
+0215: 
+0216:         # Only predict T-1 timesteps since first timestep is input
+0217:         self.dynamics_head = nn.Sequential(MLP(in_channels, 128, 128), nn.Linear(128, 3 * (T-1)))
+0218:         with torch.no_grad():
+0219:             nn.init.kaiming_normal_(self.dynamics_head[-1].weight)
+0220:             self.dynamics_head[-1].weight.mul_(args.dynamics_head_init_scale)
+0221:             self.dynamics_head[-1].bias.zero_()
+0222: 
+0223:         # Add heteroscedastic uncertainty head - only for T-1 steps
+0224:         self.u_dim = 1
+0225:         self.log_var_head = nn.Sequential(
+0226:             MLP(in_channels, 128, 128),
+0227:             nn.Linear(128, self.u_dim * (T-1))
+0228:         )
+0229:         with torch.no_grad():
+0230:             self.log_var_head[-1].bias.fill_(math.log(0.005 ** 2))
+0231: 
+0232:         # Skip connection FiLM parameters for scene features
+0233:         self.skip_film_gamma = nn.Parameter(torch.ones(1, 1, in_channels))
+0234:         self.skip_film_beta = nn.Parameter(torch.zeros(1, 1, in_channels))
+0235: 
+0236:         # Robot global summary FiLM parameters
+0237:         self.robot_film_gamma = nn.Parameter(torch.ones(1, 1, in_channels))
+0238:         self.robot_film_beta = nn.Parameter(torch.zeros(1, 1, in_channels))
+0239: 
+0240:         self.register_buffer("_grid_size", torch.tensor([args.grid_size]), persistent=False)
+0241: 
+0242:     def forward(self, scene_coord0, scene_feat0, scene_exists0, robot_coord_seq, robot_feat, robot_exists, normalize_fn=None, unnormalize_fn=None, training=True):
+0243:         B, Ns, _ = scene_coord0.shape
+0244:         T, Nr = robot_coord_seq.shape[1:3]
+0245:         device = scene_coord0.device
+0246: 
+0247:         coord = torch.cat([scene_coord0, robot_coord_seq.reshape(B, T*Nr, 3)], dim=1)  # (B, Ns+T*Nr, 3)
+0248:         feat  = torch.cat([scene_feat0,  robot_feat.reshape(B, T*Nr, robot_feat.shape[-1])], dim=1)  # (B, Ns+T*Nr, D)
+0249:         exists = torch.cat([scene_exists0, robot_exists.reshape(B, T*Nr)], dim=1)  # (B, Ns+T*Nr)
+0250:         is_robot = torch.cat([
+0251:             torch.zeros(B, Ns, 1, dtype=torch.bool, device=device),
+0252:             torch.ones (B, T*Nr,1, dtype=torch.bool, device=device)
+0253:         ], dim=1).flatten()  # (B*(Ns+T*Nr),)
+0254:         batch = torch.arange(B, device=device).repeat_interleave(Ns + T*Nr)  # (B*(Ns+T*Nr),)
+0255: 
+0256:         # Create data dictionary for transformer
+0257:         data_dict = {
+0258:             "coord": coord[exists],
+0259:             "feat" : feat[exists],
+0260:             "batch": batch[exists.flatten()],
+0261:             "is_robot": is_robot[exists.flatten()],
+0262:             "grid_size": self._grid_size,
+0263:         }
+0264: 
+0265:         point = self.predictor_model(data_dict)
+0266: 
+0267:         # Extract features with skip connection and robot global summary
+0268:         with torch.autocast('cuda', enabled=False):
+0269:             # Extract scene and robot features separately
+0270:             scene_mask = ~is_robot[exists.flatten()]
+0271:             robot_mask = is_robot[exists.flatten()]
+0272: 
+0273:             scene_feat_output = point.feat.new_zeros(B, Ns, self.in_c)  # (B,Ns,D)
+0274:             scene_feat_output[scene_exists0] = point.feat[scene_mask]  # (B,Ns,D)
+0275: 
+0276:             # Apply skip connection with FiLM modulation for input scene features
+0277:             skip_modulated = scene_feat0 * self.skip_film_gamma + self.skip_film_beta
+
+----- context around line 434: def forward(self, data_dict, training=True, encoded_scene_feat0=None): -----
+0399:             self._current_domain_indices,
+0400:             self.norm_stats_per_step_mean,
+0401:             self.norm_stats_per_step_var,
+0402:         )
+0403: 
+0404:     def normalize_robot_features(self, robot_features):
+0405:         return norm_stats_utils.normalize_robot_features(
+0406:             robot_features,
+0407:             self._current_domain_indices,
+0408:             self.robot_norm_mean,
+0409:             self.robot_norm_var,
+0410:         )
+0411:         
+0412:     def normalize_scene_features(self, scene_features):
+0413:         return norm_stats_utils.normalize_scene_features(
+0414:             scene_features,
+0415:             self._current_domain_indices,
+0416:             self.scene_norm_mean,
+0417:             self.scene_norm_var,
+0418:         )
+0419:     
+0420:     def encode_scene_features(self, data_dict):
+0421:         B = data_dict["scene_flows"].shape[0]
+0422:         if not hasattr(self, '_current_domain_indices'):
+0423:             batch_domains = data_dict['__domain__']
+0424:             assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0425:             assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0426:             self._current_domain_indices = torch.tensor(
+0427:                 [self._domain_to_index[dom] for dom in batch_domains],
+0428:                 device=self.device, dtype=torch.long
+0429:             )
+0430: 
+0431:         return self.scene_feature_encoder(data_dict)
+0432: 
+0433:     # ------------------------------------------------------------------ #
+0434:     def forward(self, data_dict, training=True, encoded_scene_feat0=None):
+0435:         for name, tensor in data_dict.items():
+0436:             if isinstance(tensor, torch.Tensor):
+0437:                 assert torch.isfinite(tensor).all(), f"{name} has NaNs"
+0438:         # ------------------------- unpack data ---------------------------- #
+0439:         # unpack data
+0440:         scene_coord0 = data_dict["scene_flows"][:, 0]  # (B,Ns,3)
+0441:         scene_feat0  = data_dict["scene_features"][:, 0]  # (B,Ns,Ds)
+0442:         scene_exists0 = data_dict["scene_exists"][:, 0]  # (B,Ns)
+0443:         robot_coord_seq = data_dict["robot_flows"]  # (B,T,Nr,3)
+0444:         robot_feat_seq  = data_dict["robot_features"]  # (B,T,Nr,Fr)
+0445:         robot_exists = data_dict["robot_exists"]  # (B,T,Nr)
+0446:         # shapes
+0447:         B, Ns, _ = scene_coord0.shape
+0448:         _, T, Nr, _ = robot_coord_seq.shape
+0449: 
+0450:         # ---------------------------- set batch domain indices ---------------------------- #
+0451:         batch_domains = data_dict['__domain__']
+0452:         assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0453:         assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0454:         for dom in batch_domains:
+0455:             assert dom in self._domain_to_index, f"Unknown domain '{dom}' in batch."
+0456:         self._current_domain_indices = torch.tensor(
+0457:             [self._domain_to_index[dom] for dom in batch_domains],
+0458:             device=self.device, dtype=torch.long
+0459:         )
+0460:         
+0461:         # ---------------------------- scene encoder ---------------------------- #
+0462:         if encoded_scene_feat0 is not None:
+0463:             scene_feat0 = encoded_scene_feat0
+0464:         else:
+0465:             scene_feat0 = self.encode_scene_features(data_dict)
+0466:         
+0467:         # ---------------------------- robot features ---------------------------- #
+0468:         robot_feat_seq = self.normalize_robot_features(robot_feat_seq)
+0469:         with torch.autocast('cuda', enabled=False):  # TODO: see if this resolves nan issue
+
+----- context around line 588: def loss_fn(self, outputs, data_dict, training=True): -----
+0553:         )
+0554: 
+0555:     def _compute_single_output_loss(self, output_norm, gt_target_norm, weights, pred_exists_supervised,
+0556:                               log_var):
+0557:         return losses_utils.compute_single_output_loss(
+0558:             self.args,
+0559:             output_norm,
+0560:             gt_target_norm,
+0561:             weights,
+0562:             pred_exists_supervised,
+0563:             log_var,
+0564:             var_floor=VAR_FLOOR,
+0565:             var_ceiling=VAR_CEILING,
+0566:             uncertainty_logvar_weight=UNCERTAINTY_LOGVAR_WEIGHT,
+0567:         )
+0568:     
+0569:     @torch.no_grad()
+0570:     def _compute_single_output_metrics(self, output_flows, gt_flows, per_point_loss,
+0571:                                     weights, moved, static, pred_exists_supervised,
+0572:                                     log_var, pred_norm=None):
+0573:         return losses_utils.compute_single_output_metrics(
+0574:             self.args,
+0575:             output_flows,
+0576:             gt_flows,
+0577:             per_point_loss,
+0578:             weights,
+0579:             moved,
+0580:             static,
+0581:             pred_exists_supervised,
+0582:             log_var,
+0583:             pred_norm,
+0584:             var_floor=VAR_FLOOR,
+0585:             var_ceiling=VAR_CEILING,
+0586:         )
+0587:         
+0588:     def loss_fn(self, outputs, data_dict, training=True):
+0589:         return losses_utils.loss_fn(
+0590:             self,
+0591:             outputs,
+0592:             data_dict,
+0593:             training,
+0594:             var_floor=VAR_FLOOR,
+0595:             var_ceiling=VAR_CEILING,
+0596:             sim_domain_keywords=SIM_DOMAIN_KEYWORDS,
+0597:             sim_var_const=SIM_VAR_CONST,
+0598:             uncertainty_logvar_weight=UNCERTAINTY_LOGVAR_WEIGHT,
+0599:         )
+0600:     
+0601:     def _internal_loss_fn(self, outputs, data_dict, training=True):
+0602:         return losses_utils.internal_loss_fn(
+0603:             self,
+0604:             outputs,
+0605:             data_dict,
+0606:             training,
+0607:             var_floor=VAR_FLOOR,
+0608:             var_ceiling=VAR_CEILING,
+0609:             sim_domain_keywords=SIM_DOMAIN_KEYWORDS,
+0610:             sim_var_const=SIM_VAR_CONST,
+0611:             uncertainty_logvar_weight=UNCERTAINTY_LOGVAR_WEIGHT,
+0612:         )
+0613:     
+0614:     @torch.no_grad()
+0615:     def _collect_per_domain_metrics(self, 
+0616:                                     data_dict, 
+0617:                                     output_scene_flows,
+0618:                                     gt_scene_flows,
+0619:                                     per_point_loss,
+0620:                                     weights,
+0621:                                     moved,
+0622:                                     static,
+0623:                                     pred_exists_supervised,
+
+----- important lines -----
+0023: from scene_featurizer import SceneFeatureEncoder
+0028: from utils import handle_nan_outputs
+0032: CONTEXT_HORIZON = 1
+0033: PRED_HORIZON = 10
+0044:         return _PTV3_BLUEPRINT
+0056:     return _PTV3_BLUEPRINT
+0068:         raise ValueError(f"Domain list length ({len(domains)}) must match batch size ({B}).")
+0094:     return log_var.clamp(min=s_min, max=s_max)
+0111:     return cfg
+0120:     return value
+0132:     return tuple(out)
+0137:         return (int(patch_size),) * depth_len
+0141:         return tuple(int(v) for v in value)
+0147:         return (2,) * (len(enc_depths) - 1)
+0149:         return tuple(int(v) for v in value)
+0179:     return PointTransformerV3(
+0208: class DynamicsPredictor(nn.Module):
+0214:         self.predictor_model = build_ptv3(self.in_c, args)
+0216:         # Only predict T-1 timesteps since first timestep is input
+0232:         # Skip connection FiLM parameters for scene features
+0236:         # Robot global summary FiLM parameters
+0237:         self.robot_film_gamma = nn.Parameter(torch.ones(1, 1, in_channels))
+0238:         self.robot_film_beta = nn.Parameter(torch.zeros(1, 1, in_channels))
+0242:     def forward(self, scene_coord0, scene_feat0, scene_exists0, robot_coord_seq, robot_feat, robot_exists, normalize_fn=None, unnormalize_fn=None, training=True):
+0243:         B, Ns, _ = scene_coord0.shape
+0244:         T, Nr = robot_coord_seq.shape[1:3]
+0245:         device = scene_coord0.device
+0247:         coord = torch.cat([scene_coord0, robot_coord_seq.reshape(B, T*Nr, 3)], dim=1)  # (B, Ns+T*Nr, 3)
+0248:         feat  = torch.cat([scene_feat0,  robot_feat.reshape(B, T*Nr, robot_feat.shape[-1])], dim=1)  # (B, Ns+T*Nr, D)
+0249:         exists = torch.cat([scene_exists0, robot_exists.reshape(B, T*Nr)], dim=1)  # (B, Ns+T*Nr)
+0250:         is_robot = torch.cat([
+0254:         batch = torch.arange(B, device=device).repeat_interleave(Ns + T*Nr)  # (B*(Ns+T*Nr),)
+0258:             "coord": coord[exists],
+0259:             "feat" : feat[exists],
+0260:             "batch": batch[exists.flatten()],
+0261:             "is_robot": is_robot[exists.flatten()],
+0265:         point = self.predictor_model(data_dict)
+0267:         # Extract features with skip connection and robot global summary
+0269:             # Extract scene and robot features separately
+0270:             scene_mask = ~is_robot[exists.flatten()]
+0271:             robot_mask = is_robot[exists.flatten()]
+0273:             scene_feat_output = point.feat.new_zeros(B, Ns, self.in_c)  # (B,Ns,D)
+0274:             scene_feat_output[scene_exists0] = point.feat[scene_mask]  # (B,Ns,D)
+0276:             # Apply skip connection with FiLM modulation for input scene features
+0277:             skip_modulated = scene_feat0 * self.skip_film_gamma + self.skip_film_beta
+0279:             # Assert that we have robot features when not ignoring robot
+0280:             assert robot_mask.any(), "Expected robot features when not ignoring robot, but robot_mask is empty"
+0282:             # Create padded robot features tensor and fill with actual features
+0283:             padded_robot_features = torch.zeros(B, T*Nr, self.in_c, device=point.feat.device)  # (B, T*Nr, D)
+0284:             padded_robot_features[robot_exists.reshape(B, T*Nr)] = point.feat[robot_mask]  # Fill valid positions
+0287:             padded_robot_features = padded_robot_features.view(B, T, Nr, self.in_c)
+0289:             # Compute global robot summary for each batch
+0290:             robot_global_summaries = []
+0292:                 # Get valid robot features for this batch across all timesteps
+0293:                 batch_robot_exists = robot_exists[b]  # (T, Nr)
+0294:                 batch_robot_features = padded_robot_features[b]  # (T, Nr, D)
+0296:                 # Extract only valid robot features
+0297:                 valid_robot_features = batch_robot_features[batch_robot_exists]  # (N_valid_robot, D)
+0299:                 if valid_robot_features.shape[0] > 0:
+0300:             # Max pooling across all valid robot points for this batch
+0301:                     batch_summary = valid_robot_features.max(dim=0, keepdim=True)[0]  # (1, D)
+0303:                     # If no robot features in this batch, use zero
+0304:                     batch_summary = torch.zeros(1, self.in_c, device=point.feat.device)
+0306:                 robot_global_summaries.append(batch_summary)
+0308:             robot_global_summary = torch.stack(robot_global_summaries, dim=0)  # (B, 1, D)
+0309:             robot_global_summary = robot_global_summary.expand(-1, Ns, -1)  # (B, Ns, D)
+0310:             # Apply FiLM modulation for robot global summary
+0311:             robot_modulated = robot_global_summary * self.robot_film_gamma + self.robot_film_beta
+0312:             padded_scene_feat = scene_feat_output + skip_modulated + robot_modulated
+0315:             dynamics_head_output = self.dynamics_head(padded_scene_feat)  # (B,Ns,3*(T-1))
+0324:             log_var_output = self.log_var_head(padded_scene_feat)  # (B,Ns,u_dim*(T-1))
+0331:             outputs = {"pred": dynamics, "log_var": log_var}
+0333:         return outputs
+0342:         self.T = CONTEXT_HORIZON + PRED_HORIZON
+0345:         self.channels = args.predictor_dim
+0347:         # ---------------------------- scene encoder ---------------------------- #
+0348:         self.scene_feature_encoder = SceneFeatureEncoder(
+0353:             self.normalize_scene_features,
+0356:         self.robot_proj = MLP(data_info_dict['robot_features_dim'], self.channels, self.channels)
+0358:         self.robot_type_emb = nn.Parameter(torch.zeros(1, self.channels))
+0361:             nn.init.kaiming_normal_(self.robot_type_emb)
+0363:         # ---------------------------- dynamics predictor ---------------------------- #
+0364:         self.dynamics_predictor = DynamicsPredictor(args, self.channels, self.T)
+0369:         # Initialize consecutive NaN outputs counter
+0370:         self.consecutive_nan_outputs_count = 0
+0383:         self.register_buffer("robot_norm_mean", stats.robot_mean)              # (D, Fr)
+0384:         self.register_buffer("robot_norm_var", stats.robot_var)                # (D, Fr)
+0385:         self.register_buffer("scene_norm_mean", stats.scene_mean)              # (D, Ds)
+0386:         self.register_buffer("scene_norm_var", stats.scene_var)                # (D, Ds)
+0389:         return norm_stats_utils.normalize_output(
+0397:         return norm_stats_utils.unnormalize_output(
+0404:     def normalize_robot_features(self, robot_features):
+0405:         return norm_stats_utils.normalize_robot_features(
+0406:             robot_features,
+0408:             self.robot_norm_mean,
+0409:             self.robot_norm_var,
+0412:     def normalize_scene_features(self, scene_features):
+0413:         return norm_stats_utils.normalize_scene_features(
+0414:             scene_features,
+0416:             self.scene_norm_mean,
+0417:             self.scene_norm_var,
+0420:     def encode_scene_features(self, data_dict):
+0421:         B = data_dict["scene_flows"].shape[0]
+0423:             batch_domains = data_dict['__domain__']
+0424:             assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0425:             assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0427:                 [self._domain_to_index[dom] for dom in batch_domains],
+0431:         return self.scene_feature_encoder(data_dict)
+0434:     def forward(self, data_dict, training=True, encoded_scene_feat0=None):
+0440:         scene_coord0 = data_dict["scene_flows"][:, 0]  # (B,Ns,3)
+0441:         scene_feat0  = data_dict["scene_features"][:, 0]  # (B,Ns,Ds)
+0442:         scene_exists0 = data_dict["scene_exists"][:, 0]  # (B,Ns)
+0443:         robot_coord_seq = data_dict["robot_flows"]  # (B,T,Nr,3)
+0444:         robot_feat_seq  = data_dict["robot_features"]  # (B,T,Nr,Fr)
+0445:         robot_exists = data_dict["robot_exists"]  # (B,T,Nr)
+0447:         B, Ns, _ = scene_coord0.shape
+0448:         _, T, Nr, _ = robot_coord_seq.shape
+0450:         # ---------------------------- set batch domain indices ---------------------------- #
+0451:         batch_domains = data_dict['__domain__']
+0452:         assert isinstance(batch_domains, (list, tuple)), "data_dict['__domain__'] must be a list of domain strings"
+0453:         assert len(batch_domains) == B, f"Number of domains ({len(batch_domains)}) must match batch size ({B})"
+0454:         for dom in batch_domains:
+0455:             assert dom in self._domain_to_index, f"Unknown domain '{dom}' in batch."
+0457:             [self._domain_to_index[dom] for dom in batch_domains],
+0461:         # ---------------------------- scene encoder ---------------------------- #
+0462:         if encoded_scene_feat0 is not None:
+0463:             scene_feat0 = encoded_scene_feat0
+0465:             scene_feat0 = self.encode_scene_features(data_dict)
+0467:         # ---------------------------- robot features ---------------------------- #
+0468:         robot_feat_seq = self.normalize_robot_features(robot_feat_seq)
+0470:             robot_raw = self.robot_proj(robot_feat_seq)  # (B, T, Nr, C)
+0473:             robot_feat = robot_raw + time_emb + self.robot_type_emb.view(1, 1, 1, -1)  # (B, T, Nr, C)
+0475:         out = self.dynamics_predictor(
+0476:             scene_coord0, scene_feat0, scene_exists0,
+0477:             robot_coord_seq, robot_feat, robot_exists,
+0483:         pred_norm = out["pred"]
+0484:         pred = self.unnormalize(pred_norm)  # (B,T,Ns,3)
+0485:         out["scene_relative_norm"] = pred_norm
+0486:         out["scene_relative"] = pred
+0487:         out["scene_flows"] = scene_coord0.unsqueeze(1) + pred  # (B,T,Ns,3)
+0489:         # Check outputs for NaN values with consecutive counting logic
+0490:         should_skip_batch, self.consecutive_nan_outputs_count = handle_nan_outputs(
+0492:             self.consecutive_nan_outputs_count, 
+0493:             context=f"forward pass (batch size: {B})"
+0501:             skip_tensor = torch.tensor([1 if should_skip_batch else 0], 
+0505:             should_skip_batch = skip_tensor.item() > 0
+0508:         out['_has_nan_outputs'] = should_skip_batch
+0512:             raise RuntimeError("Model outputs missing log_var; cannot derive confidence.")
+0522:         return out
+0528:         return metrics_utils.make_nan_dict(template_keys)
+0536:         pred_exists_supervised,       # (B,T,NS)
+0539:         pred_norm=None                # Optional tensor (B,T,NS,3)
+0541:         return metrics_utils.collect_metrics(
+0547:             pred_exists_supervised,
+0550:             pred_norm,
+0555:     def _compute_single_output_loss(self, output_norm, gt_target_norm, weights, pred_exists_supervised,
+0557:         return losses_utils.compute_single_output_loss(
+0562:             pred_exists_supervised,
+0570:     def _compute_single_output_metrics(self, output_flows, gt_flows, per_point_loss,
+0571:                                     weights, moved, static, pred_exists_supervised,
+0572:                                     log_var, pred_norm=None):
+0573:         return losses_utils.compute_single_output_metrics(
+0575:             output_flows,
+0576:             gt_flows,
+0581:             pred_exists_supervised,
+0583:             pred_norm,
+0588:     def loss_fn(self, outputs, data_dict, training=True):
+0589:         return losses_utils.loss_fn(
+0591:             outputs,
+0601:     def _internal_loss_fn(self, outputs, data_dict, training=True):
+0602:         return losses_utils.internal_loss_fn(
+0604:             outputs,
+0617:                                     output_scene_flows,
+0618:                                     gt_scene_flows,
+0623:                                     pred_exists_supervised,
+0627:                                     pred_norm):
+0628:         return metrics_utils.collect_per_domain_metrics(
+0632:             output_scene_flows,
+0633:             gt_scene_flows,
+0638:             pred_exists_supervised,
+0642:             pred_norm,
+
+
+==================== training/trainer.py ====================
+
+----- important lines -----
+0057:             context = f"training checkpoint '{self.args.model_path}'"
+0058:             model_contract, _ = read_checkpoint_contract(checkpoint, context=context)
+0062:                 context=context,
+0092:                 scene_key = "scene_feature_encoder.scene_raw_feat_proj.weight"
+0093:                 robot_key = "robot_proj.fc1.weight"
+0094:                 if scene_key not in state:
+0095:                     raise KeyError(f"Checkpoint missing required key '{scene_key}'")
+0096:                 if robot_key not in state:
+0097:                     raise KeyError(f"Checkpoint missing required key '{robot_key}'")
+0098:                 scene_w = state[scene_key]
+0099:                 robot_w = state[robot_key]
+0101:                     'scene_features_dim': int(scene_w.shape[1]),
+0102:                     'robot_features_dim': int(robot_w.shape[1]),
+0136:         self.batch_count = 0
+0137:         self.curr_run_batch_count = 0
+0174:         return self.save_dir
+0229:         return self.exp_name, self.wandb_id
+0262:         # Sample a batch to inspect dimension info
+0264:         batch = next(sample_iter)
+0265:         robot_features = batch['robot_features']  # (B, T, NR, DR)
+0266:         scene_features = batch['scene_features']  # (B, T, NS, DS)
+0268:             'robot_features_dim': robot_features.shape[-1],
+0269:             'scene_features_dim': scene_features.shape[-1],
+0270:             'data_keys': list(batch.keys())
+0278:         return data_info_dict
+0280:     def _save_checkpoint_now(self, adjusted_batch_count, log_dict=None):
+0281:         return checkpointing_utils.save_checkpoint_now(self, adjusted_batch_count, log_dict)
+0284:         return checkpointing_utils.save_checkpoint(self, log_dict)
+0287:         return checkpointing_utils.load_checkpoint_from_path(self, model_path)
+0290:         return checkpointing_utils.load_checkpoint(self, checkpoint)
+0306:         last_batch = None
+0307:         last_outputs = None
+0308:         with tqdm(range(self.args.num_eval_batches),
+0314:                     batch = next(data_iter)
+0318:                     batch = next(data_iter)
+0320:                 batch = {k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
+0321:                          for k, v in batch.items()}
+0324:                     outputs = self.model(batch, training=False)
+0326:                         self.model.module.loss_fn(outputs, batch, training=False)
+0328:                         self.model.loss_fn(outputs, batch, training=False)
+0330:                 last_batch = batch
+0331:                 last_outputs = outputs
+0336:                             metrics[k] += v * self.args.batch_size
+0337:                             counts[k]  += self.args.batch_size
+0339:                         metrics[k] += v * self.args.batch_size
+0340:                         counts[k]  += self.args.batch_size
+0360:         return log_dict, data_iter
+0362:     def should_do(self, action_freq, last_batch, curr_batch):
+0364:         return action_freq > 0 and (curr_batch - last_batch >= action_freq)
+0371:         last_save_batch = 0 if self.args.save_freq > 0 else -1
+0373:         last_eval_batch = -self.args.eval_freq if self.args.eval_freq > 0 else -1
+0383:             for train_batch_idx in range(len(self.train_dataloader)):
+0384:                 # Get next batch from shared iterator
+0385:                 train_batch = next(self.train_iter)
+0388:                 # Calculate adjusted batch count for frequency checks (equivalent to elapsed time)
+0389:                 # Divide by world_size since each process contributes to the global batch count
+0391:                 adjusted_batch_count = self.curr_run_batch_count // self.world_size
+0393:                 # eval when batch count since last eval >= eval_freq
+0394:                 if self.should_do(self.args.eval_freq, last_eval_batch, adjusted_batch_count):
+0414:                     last_eval_batch = adjusted_batch_count
+0416:                 # save checkpoint when batch count since last save >= save_freq
+0417:                 if self.should_do(self.args.save_freq, last_save_batch, adjusted_batch_count):
+0418:                     self._save_checkpoint_now(adjusted_batch_count, log_dict=log_dict)
+0419:                     last_save_batch = adjusted_batch_count
+0423:                     global_batch_count = self.batch_count
+0428:                         f'B={global_batch_count}, S={global_sample_count}, '
+0434:                 train_batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in train_batch.items()}
+0440:                         outputs = self.model(train_batch, training=True)
+0442:                         # Check if outputs contain NaN and should be skipped
+0443:                         if outputs.get('_has_nan_outputs', False):
+0444:                             # Skip this batch and continue to next iteration
+0448:                             self.model.module.loss_fn(outputs, train_batch, training=True)
+0449:                             if self.args.distributed else self.model.loss_fn(outputs, train_batch, training=True)
+0453:                     check_tensor_for_nan(total_loss, "total_loss", f"training step (epoch {self.epoch_count:.3f}, batch {train_batch_idx})")
+0462:                     # Check gradient norm for NaN and skip batch if needed
+0463:                     should_skip_batch, self.consecutive_nan_grad_count = handle_nan_grad_norm(
+0464:                         grad_norm, self.consecutive_nan_grad_count, context=f"training step (epoch {self.epoch_count:.3f}, batch {train_batch_idx})"
+0467:                     if should_skip_batch:
+0472:                         continue  # Skip this batch and move to next iteration
+0475:                     check_model_parameters_for_nan(self.model, f"after backward pass (epoch {self.epoch_count:.3f}, batch {train_batch_idx})")
+0483:                     check_model_parameters_for_nan(self.model, f"after optimizer step (epoch {self.epoch_count:.3f}, batch {train_batch_idx})")
+0492:                         _print(f"Context: {nan_error.context}")
+0527:                 # batch_count is the global count across all processes and runs
+0528:                 # curr_run_batch_count is reset each time training starts
+0530:                 self.batch_count += 1 * self.world_size
+0531:                 self.curr_run_batch_count += 1 * self.world_size
+0532:                 self.sample_count += self.args.batch_size * self.world_size
+0536:                 log_dict['batch_count'] = self.batch_count
+0538:                 log_dict['curr_run_batch_count'] = self.curr_run_batch_count
+0540:                 curr_steps = self.curr_run_batch_count // self.world_size
+0544:                     self._save_checkpoint_now(adjusted_batch_count, log_dict={})
+0547:                     return 0
+0557:                     return 0
+0563:         return 0
+0566:     def full_eval(self, max_num_batches=1000):
+0578:         # Helper to accumulate metrics across multiple batches and GPUs
+0586:                 iterator = tqdm(dataloader, desc=f'Eval {prefix}', total=max_num_batches, leave=False)
+0588:             for i, batch in enumerate(iterator):
+0589:                 if i >= max_num_batches:
+0591:                 batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
+0594:                     outputs = self.model(batch, training=False)
+0595:                     total_loss, loss_dict = self.model.module.loss_fn(outputs, batch, training=False) if self.args.distributed else self.model.loss_fn(outputs, batch, training=False)
+0597:                 # Accumulate batch metrics
+0601:                             metrics[k] += v * self.args.batch_size
+0602:                             counts[k] += self.args.batch_size
+0604:                         metrics[k] += v * self.args.batch_size
+0605:                         counts[k] += self.args.batch_size
+0629:             return aggregated_metrics
+0642:         return all_metrics
+
+
+==================== dataset_components/collate.py ====================
+
+----- important lines -----
+0023: def custom_collate_fn(batch, args):
+0025:     Collate function that pads the variable number of points across samples
+0026:     to the maximum found in the batch. Also creates new keys 'scene_exists' and
+0027:     'robot_exists' which are boolean masks indicating real (True) vs. padded (False) points.
+0030:         batch: List of samples, where each sample is a dict of torch.Tensors
+0033:     Assumes each item in `batch` is a dict of torch.Tensors with shapes:
+0034:         - scene_flows: (T, N_scene, D_scene)
+0035:         - robot_flows: (T, N_robot, D_robot)
+0036:         - scene_features: (T, N_scene, F_scene), etc.
+0038:     Returns:
+0041:               - 'scene_exists': (B, T, max_N_scene)
+0042:               - 'robot_exists': (B, T, max_N_robot)
+0044:             Fields that don't have that shape are just stacked along the batch dimension.
+0054:             return False
+0055:         return (
+0065:         returns:
+0078:         return padded
+0087:                     return prefix, suffix
+0088:         return None, None
+0090:     # 1) Find max number of scene/robot points across the batch
+0091:     N_scene_list = []
+0092:     N_robot_list = []
+0093:     for sample in batch:
+0094:         N_scene_list.append(sample['scene_flows'].shape[1])  # shape (T, N_scene, D)
+0095:         N_robot_list.append(sample['robot_flows'].shape[1])  # shape (T, N_robot, D)
+0098:     max_N_scene = max(N_scene_list)
+0099:     max_N_robot = max(N_robot_list)
+0104:     # 2) Build non-camera key buffers over intersection across the batch.
+0108:     for sample in batch:
+0131:             for sample in batch:
+0140:     for sample in batch:
+0144:     # We'll store each key's padded/stacked outputs in a python list before final stacking.
+0149:         buffer_dict[f"{prefix}_exists"] = []
+0151:     # We also want 'scene_exists' and 'robot_exists' in the final dictionary:
+0152:     scene_exists_list = []
+0153:     robot_exists_list = []
+0155:     for sample in batch:
+0157:         T_s, N_scene = sample['scene_flows'].shape[:2]
+0158:         T_r, N_robot = sample['robot_flows'].shape[:2]
+0159:         assert T_s == T_r, "All time dimensions T must match in scene & robot for a given sample."
+0163:         scene_mask = torch.zeros((T, max_N_scene), dtype=torch.bool)
+0164:         scene_mask[:, :min(N_scene, max_N_scene)] = True
+0165:         scene_exists_list.append(scene_mask)
+0167:         robot_mask = torch.zeros((T, max_N_robot), dtype=torch.bool)
+0168:         robot_mask[:, :min(N_robot, max_N_robot)] = True
+0169:         robot_exists_list.append(robot_mask)
+0178:             # If it's a per-scene-point field (T, N_scene, ...), pad to max_N_scene
+0179:             if is_per_point_field(v, N_scene) and 'scene' in k:
+0180:                 buffer_dict[k].append(pad_time_n(v, max_N_scene))
+0181:             # If it's a per-robot-point field (T, N_robot, ...), pad to max_N_robot
+0182:             elif is_per_point_field(v, N_robot) and 'robot' in k:
+0183:                 buffer_dict[k].append(pad_time_n(v, max_N_robot))
+0185:                 # Otherwise just store as-is (will stack along batch dimension)
+0195:         # Fill camera payload keys for mixed camera-count batches.
+0198:             exists = all(key in sample for key in required_keys)
+0199:             buffer_dict[f"{prefix}_exists"].append(torch.tensor(exists, dtype=torch.bool))
+0220:             '__key__', '__domain__', '__out_of_bounds__', '__scene_exceeds_max__',
+0221:             # Embodiment‑specific kinematic fields: keep per-sample (lists) to support mixed-domain batches
+0231:             # Safe assert: check for shape consistency across batch samples
+0246:     # 4) Add the new 'scene_exists' and 'robot_exists' keys
+0247:     collated['scene_exists'] = torch.stack(scene_exists_list, dim=0)  # (B, T, max_N_scene)
+0248:     collated['robot_exists'] = torch.stack(robot_exists_list, dim=0)  # (B, T, max_N_robot)
+0251:     device = collated['scene_exists'].device
+0252:     selector_gt = collated['scene_selector_gt'].to(device)           # (B,T,N)
+0253:     moved = collated['scene_moved_mask'].bool().squeeze(-1).to(device)
+0254:     static = collated['scene_static_mask'].bool().squeeze(-1).to(device)
+0255:     context = collated['scene_context_mask'].bool().squeeze(-1).to(device)
+0256:     exists = collated['scene_exists'].bool().squeeze(-1).to(device)
+0257:     supervised = collated['scene_supervised_mask'].bool().squeeze(-1).to(device)
+0258:     pred = ~context
+0259:     pred_exists_supervised = pred & exists & supervised
+0260:     # num_valid_supervision = pred_exists_supervised.sum()
+0266:     w[~pred_exists_supervised] = 0.0
+0276:     return collated
+
+
+==================== dataset_components/dataloader.py ====================
+
+----- important lines -----
+0031: from dataset_components.decoders import decode_data, build_flow_sample
+0033: from dataset_components.robot import canonicalize_gripper_keys_and_flags
+0034: from robot_sampler import RobotSampler as TorchRobotSampler
+0035: from utils import resolve_robot_urdf
+0046:     Returns:
+0055:         if os.path.exists(split_dir):
+0065:         return paths
+0071:             # For non-train splits, allow empty and return None to skip
+0075:             return None
+0076:         return shard_paths
+0092:         return None
+0093:     return combined
+0106:         return override_splits
+0108:         return RELEASE_TRAIN_SPLITS
+0109:     return mode
+0112: def build_dataset(data_dir, domain, mode, args, rank=0, has_bimanual_robot=False, override_splits=None, force_resampled_eval=False):
+0120:         return None
+0122:     # Initialize robot sampler once for this dataset (TorchRobotSampler on CPU).
+0123:     urdf_path = resolve_robot_urdf(domain)
+0125:         robot_sampler = TorchRobotSampler(
+0131:         raise ValueError(f"Unsupported domain '{domain}' for robot sampler (expected droid or behavior).")
+0180:         .map(partial(build_flow_sample, domain=domain, robot_sampler=robot_sampler, max_robot_points=args.max_robot_points,
+0190:     dataset = sample_transform_pipeline(dataset, data_dir, domain, mode, args, has_bimanual_robot, rank=rank)
+0191:     return dataset
+0201:     has_bimanual_robot = any('behavior' in domain for domain in training_domains)
+0215:         dataset = build_dataset(data_dir, domain, mode, args, rank, has_bimanual_robot, override_splits=override_splits, force_resampled_eval=(force_resampled_eval and mode != 'train'))
+0234:         return None, {}
+0248:     # Calculate number of batches per rank such that all ranks together cover the full dataset
+0249:     total_batches_needed = int(np.ceil(total_samples / args.batch_size))
+0250:     batches_per_rank = int(np.ceil(total_batches_needed / world_size))
+0251:     assert batches_per_rank > 0, f"[{mode}] Batches per rank must be greater than 0, got {batches_per_rank} for total_batches_needed={total_batches_needed} and world_size={world_size}"
+0255:         print(f"[{mode}] Total batches needed: {total_batches_needed}")
+0256:         print(f"[{mode}] Batches per rank (world_size={world_size}): {batches_per_rank}")
+0257:         print(f"[{mode}] Epoch length set to: {batches_per_rank}")
+0268:         dataset,  # we are recommended to use dataset.batched() but it's not working with random mix
+0269:         batch_size=args.batch_size,
+0275:     ).with_length(batches_per_rank)
+0278:         'total_batches_needed': int(total_batches_needed),
+0279:         'batches_per_rank': int(batches_per_rank),
+0282:     return dataloader, info
+0293:     Returns:
+0313:     return total_count
+
+
+==================== dataset_components/transforms.py ====================
+
+----- important lines -----
+0025:     RELEASE_CONTEXT_HORIZON,
+0032: def _compute_bounds_mask_all_timesteps(flows, bounds_min, bounds_max):
+0034:     T, N = flows.shape[0], flows.shape[1]
+0039:             x, y, z = flows[t, i, 0], flows[t, i, 1], flows[t, i, 2]
+0044:     return keep_mask
+0047: def _erase_scene_indices(sample: dict, idx_remove: np.ndarray) -> None:
+0050:     scene-level array whose 2nd dim is N_scene.
+0053:         return
+0055:         if "scene" not in k:
+0068:     max_scene_points: int = 10000,
+0072:     Multi-sphere probabilistic SphereCrop for temporal scene/robot flow data.
+0075:         return sample
+0077:     robot_flat = sample["robot_flows"].reshape(-1, 3)
+0078:     robot_kdt = cKDTree(robot_flat)
+0081:     # Ensure at least one crop is made, then continue while we have too many points
+0083:            (spheres_used == 0 or sample["scene_flows"].shape[1] > max_scene_points)):
+0084:         pts0 = sample["scene_flows"][0]
+0085:         dist2robot, _ = robot_kdt.query(pts0, k=1)
+0087:         # pick the top-K farthest from robot
+0088:         cand_idx = np.argsort(-dist2robot)[:num_candidates]
+0094:         scene_kdt = cKDTree(pts0)
+0097:             d = dist2robot[idx]
+0102:             cnt = len(scene_kdt.query_ball_point(pts0[idx], r))
+0112:         idx_remove = scene_kdt.query_ball_point(pts0[best_center], best_r)
+0113:         _erase_scene_indices(sample, np.array(idx_remove, dtype=np.int64))
+0116:     assert sample["scene_flows"].shape[1] > 0, (
+0117:         f"no points left after sphere crop (scene_flows shape: {sample['scene_flows'].shape})"
+0119:     return sample
+0124:     Applies voxel-based downsampling (grid sampling) to "scene_flows" and
+0125:     "robot_flows". We collapse each unique voxel to exactly one point:
+0133:             - sample['scene_flows']: (T, N, 3)
+0134:             - sample['robot_flows']: (T, N, 3), etc.
+0138:     Returns:
+0142:     def select_indices(points_t0):
+0144:         Given points at t=0, return the set of indices that survive the grid-sample.
+0149:         if points_t0.shape[0] == 0:
+0150:             return np.array([], dtype=np.int64)
+0153:         scaled = points_t0 / grid_size
+0168:         _, inv, counts = np.unique(keys_sorted, return_inverse=True, return_counts=True)
+0172:             # Pick a random index offset within each voxel
+0173:             offsets = np.random.randint(0, counts.max(), size=counts.shape) % counts
+0176:             offsets = np.zeros_like(counts, dtype=np.int64)
+0178:         idx_picked = cumsum_counts + offsets
+0181:         return idx_selected
+0186:         for a given prefix: "scene" or "robot".
+0187:         Example keys: scene_flows, scene_colors, scene_normals, ...
+0189:         base_key = f"{prefix}_flows"
+0191:             return
+0195:         # Flows
+0198:         # Colors, normals, etc. if they exist
+0200:             f"{prefix}_colors",
+0210:     # 1) Scene Particles
+0212:     if "scene_flows" in sample and sample["scene_flows"].shape[1] > 0:
+0213:         idx_scene = select_indices(sample["scene_flows"][0])
+0214:         apply_selection_to_times(sample, "scene", idx_scene)
+0217:     # 2) Robot Particles
+0219:     if "robot_flows" in sample and sample["robot_flows"].shape[1] > 0:
+0220:         idx_robot = select_indices(sample["robot_flows"][0])
+0221:         apply_selection_to_times(sample, "robot", idx_robot)
+0223:     return sample
+0228:     Filter points to be within the bounds.
+0229:     For scene_flows, if a point is out of bounds at ANY timestep,
+0232:     scene_flows = sample['scene_flows']
+0233:     T = scene_flows.shape[0]
+0234:     N = scene_flows.shape[1]
+0238:         bounds_min = np.array(bounds_min, dtype=scene_flows.dtype)
+0240:         bounds_max = np.array(bounds_max, dtype=scene_flows.dtype)
+0243:     keep_mask = _compute_bounds_mask_all_timesteps(scene_flows, bounds_min, bounds_max)
+0247:         print(f"{prefix}Scene points out of bounds (keep percentage: {keep_mask.sum() / N:.6%})")
+0252:     # Apply the keep_mask to all scene_* tensors
+0253:     N_og = scene_flows.shape[1]
+0255:         if '__' not in k and 'scene_' in k and v.shape[0] == T and v.shape[1] == N_og:
+0262:     assert sample['scene_flows'].shape[1] > 0, "No scene points left after filtering"
+0263:     return sample
+0270:     dtype = sample['scene_flows'].dtype
+0274:     # centre of the first frame's scene cloud: compute once
+0275:     xyz0 = sample['scene_flows'][0]
+0278:     # Shift, rotate, shift back - scene
+0279:     sample['scene_flows'] -= center
+0280:     sample['scene_flows'] = np.require(sample['scene_flows'], requirements=['C'])
+0281:     _rotate_xy(sample['scene_flows'], cos_a, sin_a)
+0282:     sample['scene_flows'] += center
+0284:     # robot
+0285:     sample['robot_flows'] -= center
+0286:     sample['robot_flows'] = np.require(sample['robot_flows'], requirements=['C'])
+0287:     _rotate_xy(sample['robot_flows'], cos_a, sin_a)
+0288:     sample['robot_flows'] += center
+0323:     if 'scene_normals' in sample:
+0324:         sample['scene_normals'] = np.require(sample['scene_normals'], requirements=['C'])
+0325:         _rotate_xy(sample['scene_normals'], cos_a, sin_a)
+0326:     if 'robot_normals' in sample:
+0327:         sample['robot_normals'] = np.require(sample['robot_normals'], requirements=['C'])
+0328:         _rotate_xy(sample['robot_normals'], cos_a, sin_a)
+0330:     return sample
+0334:     dtype = sample['scene_flows'].dtype
+0335:     first_scene = sample['scene_flows'][0]
+0336:     first_robot = sample['robot_flows'][0]
+0337:     # Mean centering across scene and robot points (first frame)
+0338:     combined = np.concatenate([first_scene, first_robot], axis=0)
+0340:     sample['scene_flows'] -= shift
+0341:     sample['robot_flows'] -= shift
+0365:     return sample
+0368: def normalize_colors(sample):
+0369:     dtype = sample['scene_flows'].dtype
+0370:     sample['scene_colors'] = sample['scene_colors'].astype(dtype) / 255.0
+0371:     sample['robot_colors'] = sample['robot_colors'].astype(dtype) / 255.0
+0372:     return sample
+0376:     # Make gt copy for scene flows (robot flows are only needed for visualization)
+0377:     sample['gt_scene_flows'] = sample['scene_flows'].copy()
+0378:     return sample
+0381: def sample_and_apply_scene_context_mask(
+0383:     random_context_mode='fixed',
+0384:     context_horizon=RELEASE_CONTEXT_HORIZON,
+0387:     sample and apply context mask
+0390:     # sample context mask
+0392:     T, NS = sample['scene_flows'].shape[:2]
+0393:     if random_context_mode != 'fixed':
+0394:         raise ValueError(f"Release supports only random_context_mode='fixed' (got {random_context_mode})")
+0395:     scene_context_mask = np.ones((T, NS))
+0396:     scene_context_mask[context_horizon:, :] = 0
+0397:     scene_context_mask = scene_context_mask[..., np.newaxis]  # (T, NS, 1)
+0398:     sample['scene_context_mask'] = scene_context_mask  # (T, NS, 1)
+0400:     # apply context mask
+0402:     assert 'gt_scene_flows' in sample, "Expected key 'gt_scene_flows' in sample, so we don't overwrite gt values"
+0404:     # only apply context mask to scene_flows since we made gt copy of it at this point
+0406:         sample['scene_flows'][t] = np.where(scene_context_mask[t], sample['gt_scene_flows'][t], sample['scene_flows'][t-1])
+0407:         sample['scene_colors'][t] = np.where(scene_context_mask[t], sample['scene_colors'][t], sample['scene_colors'][t-1])
+0408:         sample['scene_normals'][t] = np.where(scene_context_mask[t], sample['scene_normals'][t], sample['scene_normals'][t-1])
+0409:     return sample
+0412: def compute_flow_derivatives(flows):
+0417:         flows: (T, N, 3) array of point positions over time
+0418:     Returns:
+0422:     T, N, D = flows.shape
+0423:     velocity = np.zeros_like(flows)
+0424:     acceleration = np.zeros_like(flows)
+0429:         velocity[0] = flows[1] - flows[0]
+0434:                 velocity[t] = (flows[t+1] - flows[t-1]) / 2.0
+0437:             velocity[T-1] = flows[T-1] - flows[T-2]
+0452:     return velocity, acceleration
+0455: def compute_robot_distances(scene_points, robot_points):
+0457:     Compute distances from each scene point to the nearest robot point.
+0460:         scene_points: (NS, 3) array of scene point positions
+0461:         robot_points: (NR, 3) array of robot point positions
+0462:     Returns:
+0465:     tree = cKDTree(robot_points)
+0466:     dists, _ = tree.query(scene_points)
+0467:     return dists
+0478:     dtype = sample['scene_flows'].dtype
+0481:     # --- flows ---
+0483:         if key.endswith('_flows'):
+0515:     return sample
+0520:     With probability p, reflect the whole scene across a random axis
+0521:     (x, y) but not z. Handles flows, normals, and the full 4x4 gripper pose.
+0524:         return sample
+0526:     dtype = sample['scene_flows'].dtype
+0536:     # --- flows & normals ---
+0538:         if key.endswith('_flows'):
+0564:     return sample
+0572:         return sample
+0603:     return sample
+0642:     return sample
+0647:     Apply auto contrast to scene colors.
+0651:         return sample
+0652:     if 'scene_colors' not in sample:
+0653:         raise ValueError("Expected 'scene_colors' in sample for chromatic auto contrast")
+0656:     t0 = sample['scene_colors'][0].astype(np.float32)
+0686:     for t in range(len(sample['scene_colors'])):
+0687:         colors = sample['scene_colors'][t].astype(np.float32)
+0689:         contrast_feat = (colors[:, :3] - lo[:, :3]) * scale[:, :3]
+0690:         new_rgb = (1 - effective_blend) * colors[:, :3] + effective_blend * contrast_feat
+0692:         new_rgb = np.clip(new_rgb, 0, 255).astype(sample['scene_colors'][t].dtype)
+0693:         sample['scene_colors'][t][:, :3] = new_rgb
+0695:     return sample
+0700:     Add random color translation to scene colors.
+0704:         return sample
+0706:     if 'scene_colors' not in sample:
+0707:         raise ValueError("Expected 'scene_colors' in sample for chromatic translation")
+0712:     # Apply to all scene color frames
+0713:     for t in range(len(sample['scene_colors'])):
+0714:         sample['scene_colors'][t][:, :3] = np.clip(
+0715:             sample['scene_colors'][t][:, :3] + tr, 0, 255
+0718:     return sample
+0723:     Add random color jitter (noise) to scene colors.
+0727:         return sample
+0729:     if 'scene_colors' not in sample:
+0730:         raise ValueError("Expected 'scene_colors' in sample for chromatic jitter")
+0733:     noise_shape = sample['scene_colors'][0].shape[0]
+0736:     # Apply to all scene color frames (assuming point correspondence)
+0737:     for t in range(len(sample['scene_colors'])):
+0738:         if sample['scene_colors'][t].shape[0] != noise_shape:
+0741:         sample['scene_colors'][t][:, :3] = np.clip(
+0742:             sample['scene_colors'][t][:, :3] + noise, 0, 255
+0745:     return sample
+0748: def enforce_max_num_points(sample, max_scene_points=None,
+0751:     Enforce maximum number of points by randomly subsampling if necessary.
+0755:     sample['__scene_exceeds_max__'] = False
+0757:     # Process scene points if needed
+0758:     if max_scene_points is not None and 'scene_flows' in sample:
+0759:         NS = sample['scene_flows'].shape[1]
+0760:         if NS > max_scene_points:
+0762:             sample['__scene_exceeds_max__'] = True
+0768:                 rs = np.random.RandomState(_stable_int_hash(base, key, 'scene'))
+0769:                 idx = rs.choice(NS, max_scene_points, replace=False)
+0771:                 idx = np.random.choice(NS, max_scene_points, replace=False)
+0774:             # Apply selection to all scene-related fields
+0776:                 if 'scene_' in key and isinstance(sample[key], np.ndarray):
+0781:     # Robot points are explicitly sampled elsewhere, so no enforcement needed
+0783:     return sample
+0789:     This function computes point deltas, delta norms, and identifies moving vs static points.
+0791:     # Skip if there's no gt_scene_flows (should always be there for training/eval)
+0792:     if 'gt_scene_flows' not in sample:
+0793:         return sample
+0795:     # Get ground truth scene flows
+0796:     gt_scene_flows = sample['gt_scene_flows']  # (T, NS, 3)
+0799:     gt_scene_flows_delta = gt_scene_flows[1:] - gt_scene_flows[:-1]  # (T-1, NS, 3)
+0801:     zeros_first_frame = np.zeros_like(gt_scene_flows[:1])  # (1, NS, 3)
+0802:     gt_scene_flows_delta = np.concatenate([zeros_first_frame, gt_scene_flows_delta], axis=0)  # (T, NS, 3)
+0805:     gt_scene_flows_relative = gt_scene_flows - gt_scene_flows[0:1]  # (T, NS, 3)
+0808:     delta_norm = np.linalg.norm(gt_scene_flows_delta, axis=-1)  # (T, NS)
+0811:     scene_selector_gt = make_soft_selector_labels(
+... truncated ...
+
+
+==================== dataset_components/decoders.py ====================
+
+----- important lines -----
+0031: from dataset_components.robot import (
+0034:     _get_robot_flows,
+0053:     return normals.astype(np.float32) / QUANTIZED_NORMALS_SCALE
+0064:     return output
+0069: def transform_points_kernel(local_points: np.ndarray,
+0071:                               world_flows: np.ndarray) -> None:
+0073:     Numba-accelerated kernel for transforming local points to world coordinates.
+0076:         local_points: (N, 3) local point positions
+0078:         world_flows: (T, N, 3) output array for world points across timesteps
+0080:     T, N = world_flows.shape[0], world_flows.shape[1]
+0085:             local_x, local_y, local_z = local_points[n, 0], local_points[n, 1], local_points[n, 2]
+0087:             world_flows[t, n, 0] = (pose_matrices[t, 0, 0] * local_x +
+0091:             world_flows[t, n, 1] = (pose_matrices[t, 1, 0] * local_x +
+0095:             world_flows[t, n, 2] = (pose_matrices[t, 2, 0] * local_x +
+0147:                     # Extract camera key (e.g., 'camera_left' from 'camera_left_scene_flows')
+0155:                 traj_key = f"{first_camera}_scene_mesh_trajectories.pyd"
+0171:                 # Extract camera key (e.g., 'camera_left' from 'camera_left_scene_flows')
+0180:             local_points_key = f"{camera_key}_local_scene_points"
+0181:             local_colors_key = f"{camera_key}_local_scene_colors"
+0182:             local_normals_key = f"{camera_key}_local_scene_normals"
+0183:             trajectories_key = f"{camera_key}_scene_mesh_trajectories"
+0184:             if not all(k in sample for k in [local_points_key, local_colors_key, local_normals_key, trajectories_key]):
+0187:             local_points = sample[local_points_key]
+0188:             local_colors = sample[local_colors_key]
+0192:             # Process mesh points
+0194:             mesh_names = list(local_points.keys())
+0195:             local_points_list = [local_points[name].astype(np.float32) for name in mesh_names]
+0196:             local_colors_list = [local_colors[name].astype(np.uint8) for name in mesh_names]
+0200:             flow_data = self._process_mesh_points_list(
+0201:                 local_points_list,
+0202:                 local_colors_list,
+0210:                 'scene_flows': flow_data['flows'],
+0211:                 'scene_colors': flow_data['colors'],
+0212:                 'scene_normals': flow_data['normals'],
+0213:                 'scene_visibility': flow_data['visibility'],
+0223:         return decoded_data
+0225:     def _process_mesh_points_list(self,
+0226:                                      local_points_list: list,
+0227:                                      local_colors_list: list,
+0235:             local_points_list: list of (N_i, 3) float32 arrays
+0236:             local_colors_list: list of (N_i, 3) uint8 arrays
+0240:         Returns:
+0241:             dict with 'flows', 'colors', 'normals', 'visibility'
+0243:         num_meshes = len(local_points_list)
+0245:             return {
+0246:                 'flows': np.zeros((num_frames, 0, 3), dtype=np.float32),
+0247:                 'colors': np.zeros((num_frames, 0, 3), dtype=np.uint8),
+0252:         total_points = sum(p.shape[0] for p in local_points_list)
+0253:         world_flows = np.zeros((num_frames, total_points, 3), dtype=np.float32)
+0254:         world_colors = np.zeros((num_frames, total_points, 3), dtype=np.uint8)
+0255:         world_normals = np.zeros((num_frames, total_points, 3), dtype=np.float32)
+0256:         visibility = np.ones((num_frames, total_points), dtype=bool)
+0258:         point_offset = 0
+0259:         for mesh_points, mesh_colors, mesh_normals, mesh_traj in zip(
+0260:             local_points_list, local_colors_list, local_normals_list, trajectories_list
+0262:             n_points = mesh_points.shape[0]
+0272:             mesh_world_flows = np.zeros((num_frames, n_points, 3), dtype=np.float32)
+0273:             mesh_world_normals = np.zeros((num_frames, n_points, 3), dtype=np.float32)
+0275:             transform_points_kernel(mesh_points, pose_matrices, mesh_world_flows)
+0278:             end_offset = point_offset + n_points
+0279:             world_flows[:, point_offset:end_offset] = mesh_world_flows
+0280:             world_normals[:, point_offset:end_offset] = mesh_world_normals
+0282:                 world_colors[t, point_offset:end_offset] = mesh_colors
+0284:             point_offset = end_offset
+0286:         return {
+0287:             'flows': world_flows,
+0288:             'colors': world_colors,
+0297:     Returns a new dict with the same keys, but arrays are loaded in memory.
+0305:     # Verify image/camera data exists.
+0328:             # Release dataset contract: scene normals must be int8 quantized and decoded with fixed scale.
+0329:             if new_key.endswith('_scene_normals'):
+0346:             # Handle pickled python dicts/objects (e.g., local points/normals/colors, trajectories)
+0349:             if new_key.endswith('_local_scene_normals'):
+0383:     return decoded_sample
+0386: def _get_droid_scene_data(sample: dict) -> dict:
+0388:     Process droid domain scene data directly from sample.
+0393:     Returns:
+0394:         Dictionary with camera scene data in standardized format
+0396:     scene_data = {}
+0400:         if key.endswith('_scene_flows'):
+0401:             camera_keys.add(key.split('_scene_flows')[0])
+0404:         # Load scene data directly (already in world coordinates)
+0405:         flows_key = f"{camera_key}_scene_flows"
+0406:         assert flows_key in sample, f"Expected key {flows_key} in sample but got {sample.keys()}"
+0407:         scene_data[camera_key] = {
+0408:             'scene_flows': sample[flows_key],
+0409:             'scene_colors': sample[f"{camera_key}_scene_colors"],
+0410:             'scene_normals': sample[f"{camera_key}_scene_normals"],
+0411:             'scene_visibility': sample[f"{camera_key}_scene_visibility"],
+0412:             'scene_depth_valid_mask': sample[f"{camera_key}_scene_depth_valid_mask"],
+0418:             scene_data[camera_key][img_key.replace('initial_', '')] = sample[key_new]
+0419:     return scene_data
+0422: def _flatten_camera_scene_data(decoded_scene_data: dict, raw_sample: dict) -> dict:
+0423:     """Turn per-camera decoded scene dict into flattened key-value pairs.
+0425:     - Adds scene_flows/colors/normals/visibility and depth_valid_mask
+0429:     for camera_key, camera_info in decoded_scene_data.items():
+0430:         camera_data[f"{camera_key}_scene_flows"] = camera_info['scene_flows']
+0431:         camera_data[f"{camera_key}_scene_normals"] = camera_info['scene_normals']
+0432:         camera_data[f"{camera_key}_scene_colors"] = camera_info['scene_colors']
+0433:         camera_data[f"{camera_key}_scene_visibility"] = camera_info['scene_visibility']
+0434:         camera_data[f"{camera_key}_scene_depth_valid_mask"] = (
+0435:             camera_info['scene_depth_valid_mask'] if 'scene_depth_valid_mask' in camera_info
+0436:             else np.ones_like(camera_info['scene_visibility'])
+0442:     return camera_data
+0445: def build_flow_sample(sample, domain, robot_sampler, max_robot_points: int,
+0448:     Build unified sample dict with scene and robot flows for both 'behavior' (sim) and 'droid' (real).
+0460:     # Get scene data based on domain
+0464:         decoded_scene_data = sim_decoder.decode_wds(sample)
+0467:         decoded_scene_data = _get_droid_scene_data(sample)
+0471:     robot_data = _get_robot_flows(sample, robot_sampler, max_robot_points, domain, sampler_filter, seed=seed if deterministic else None)
+0472:     camera_data = _flatten_camera_scene_data(decoded_scene_data, sample)
+0475:     combined_data = {**robot_data, **camera_data}
+0482:     return combined_data
+
+
+==================== dataset_components/pipeline.py ====================
+
+----- important lines -----
+0028:     RELEASE_CONTEXT_HORIZON,
+0032:     RELEASE_RANDOM_CONTEXT_MODE,
+0041: from dataset_components.robot import gather_features
+0049:     enforce_max_num_points,
+0053:     normalize_colors,
+0057:     sample_and_apply_scene_context_mask,
+0081:     return result
+0084: def sample_transform_pipeline(dataset, data_dir, domain, mode, args, has_bimanual_robot=False, rank: int = 0):
+0105:                 .map(partial(enforce_max_num_points,
+0106:                     max_scene_points=args.max_scene_points,
+0110:                 .map(normalize_colors)
+0112:                 .map(partial(sample_and_apply_scene_context_mask, random_context_mode=RELEASE_RANDOM_CONTEXT_MODE, context_horizon=RELEASE_CONTEXT_HORIZON))
+0125:                     max_scene_points=args.max_scene_points),
+0127:                 .map(partial(enforce_max_num_points,
+0128:                     max_scene_points=args.max_scene_points))
+0144:                 .map(normalize_colors)
+0146:                 .map(partial(sample_and_apply_scene_context_mask, random_context_mode=RELEASE_RANDOM_CONTEXT_MODE, context_horizon=RELEASE_CONTEXT_HORIZON))
+0152:             .map(partial(enforce_max_num_points,
+0153:                 max_scene_points=args.max_scene_points,
+0157:             .map(normalize_colors)
+0159:             .map(partial(sample_and_apply_scene_context_mask, random_context_mode=RELEASE_RANDOM_CONTEXT_MODE, context_horizon=RELEASE_CONTEXT_HORIZON))
+0168:         'scene_flows',
+0169:         'scene_features',
+0170:         'scene_visibility',
+0171:         'scene_depth_valid_mask',
+0172:         'robot_flows',
+0173:         'robot_features',
+0176:         'gt_scene_flows',
+0177:         'scene_context_mask',
+0181:         '__scene_exceeds_max__',
+0187:     if has_bimanual_robot:
+0206:         .map(partial(gather_features,
+0207:                      robot_features=args.robot_features,
+0208:                      scene_features=args.scene_features,
+0209:                     random_context_mode=RELEASE_RANDOM_CONTEXT_MODE,
+0210:                     context_horizon=RELEASE_CONTEXT_HORIZON,
+0211:                     has_bimanual_robot=has_bimanual_robot,
+0217:     return dataset
+0226:     has_bimanual_robot: bool = False,
+0228:     include_scene_data: bool = False,
+0229:     skip_scene_sampling: bool = False,
+0239:     if skip_scene_sampling:
+0240:         # Teleop uses pre-filtered scenes; keep counts stable.
+0254:             sample = enforce_max_num_points(
+0256:                 max_scene_points=args.max_scene_points,
+0261:             sample = normalize_colors(sample)
+0263:             sample = sample_and_apply_scene_context_mask(
+0265:                 random_context_mode=RELEASE_RANDOM_CONTEXT_MODE,
+0266:                 context_horizon=RELEASE_CONTEXT_HORIZON,
+0278:                 max_scene_points=args.max_scene_points,
+0280:             sample = enforce_max_num_points(sample, max_scene_points=args.max_scene_points)
+0300:             sample = normalize_colors(sample)
+0302:             sample = sample_and_apply_scene_context_mask(
+0304:                 random_context_mode=RELEASE_RANDOM_CONTEXT_MODE,
+0305:                 context_horizon=RELEASE_CONTEXT_HORIZON,
+0308:         if not skip_scene_sampling:
+0310:             sample = enforce_max_num_points(
+0312:                 max_scene_points=args.max_scene_points,
+0317:             sample.setdefault('__scene_exceeds_max__', False)
+0319:         sample = normalize_colors(sample)
+0321:         sample = sample_and_apply_scene_context_mask(
+0323:             random_context_mode=RELEASE_RANDOM_CONTEXT_MODE,
+0324:             context_horizon=RELEASE_CONTEXT_HORIZON,
+0331:         'scene_flows',
+0332:         'scene_features',
+0333:         'scene_visibility',
+0334:         'scene_depth_valid_mask',
+0335:         'robot_flows',
+0336:         'robot_features',
+0339:         'gt_scene_flows',
+0340:         'scene_context_mask',
+0344:         '__scene_exceeds_max__',
+0350:     if has_bimanual_robot:
+0362:     if include_scene_data:
+0363:         final_fields += ['scene_colors', 'scene_normals']
+0368:     sample = gather_features(
+0370:         robot_features=args.robot_features,
+0371:         scene_features=args.scene_features,
+0372:         random_context_mode=RELEASE_RANDOM_CONTEXT_MODE,
+0373:         context_horizon=RELEASE_CONTEXT_HORIZON,
+0374:         has_bimanual_robot=has_bimanual_robot,
+0380:     return sample
+
+
+==================== dataset_components/robot.py ====================
+
+----- important lines -----
+0021: from dataset_components.constants import RELEASE_CONTEXT_HORIZON
+0022: from dataset_components.transforms import compute_flow_derivatives, compute_robot_distances
+0024: from robot_sampler import (
+0025:     RobotSampler as TorchRobotSampler,
+0027:     build_robotiq_joint_dict,
+0039:         return not has_collision and min_distance > 0.2
+0057:             return 'right'
+0059:             return 'left'
+0062:             return 'left'
+0064:             return 'right'
+0066:     return 'both'
+0073:     return 'left' if (h & 1) else 'right'
+0077:     """Keep both-arm robot flows but collapse gripper features onto a single side."""
+0079:         return sample
+0097:     return sample
+0100: def _allocate_bimanual_features(sample, feature_keys, fixed_dims, has_bimanual_robot):
+0102:     Unified helper function for allocating fixed dimensions for bimanual robot features.
+0104:     if has_bimanual_robot:
+0105:         T = sample['scene_flows'].shape[0]  # Get timesteps
+0128:         # Original behavior for non-bimanual robot domains
+0129:         features = [sample[key] for key in sorted(feature_keys)]
+0130:         feat = np.concatenate(features, axis=-1)
+0132:     return feat
+0135: def gather_features(
+0137:     robot_features=['robot_flows', 'robot_colors', 'robot_normals', 'gripper_open', 'robot_velocity', 'robot_acceleration'],
+0138:     scene_features=['scene_flows', 'scene_colors', 'scene_normals', 'gripper_open', 'dist2robot'],
+0139:     random_context_mode='fixed',
+0140:     context_horizon=RELEASE_CONTEXT_HORIZON,
+0141:     has_bimanual_robot=False,
+0144:     T, NS = sample['scene_flows'].shape[:2]
+0145:     _, NR = sample['robot_flows'].shape[:2]
+0147:     # Precompute derivatives for robot and scene flows if needed
+0148:     if 'robot_velocity' in robot_features or 'robot_acceleration' in robot_features:
+0149:         robot_velocity, robot_acceleration = compute_flow_derivatives(sample['robot_flows'])
+0150:     # Check if dist2robot is needed
+0151:     need_robot_dist = ('dist2robot' in scene_features)
+0153:     # Precompute robot distances if needed
+0155:     if need_robot_dist:
+0156:         # Initialize arrays to store per-timestep robot distances
+0159:         # Calculate for each timestep (always aggregate robot distances for all timesteps)
+0160:         assert context_horizon == RELEASE_CONTEXT_HORIZON, (
+0161:             f"the current implementation only supports context_horizon={RELEASE_CONTEXT_HORIZON}"
+0163:         scene_points_0 = sample['scene_flows'][0]  # (NS, 3)
+0165:             robot_points_t = sample['robot_flows'][t]  # (NR, 3)
+0166:             all_dists[t] = compute_robot_distances(scene_points_0, robot_points_t)
+0169:     # gather robot features
+0172:     for feat_name in robot_features:
+0173:         if feat_name == 'robot_colors':
+0174:             # use magenta for robot colors
+0180:             if has_bimanual_robot:
+0182:                 feat = _allocate_bimanual_features(sample, keys, 2, has_bimanual_robot)
+0186:         elif feat_name == 'robot_velocity':
+0187:             feat = robot_velocity  # Already computed above
+0188:         elif feat_name == 'robot_acceleration':
+0189:             feat = robot_acceleration  # Already computed above
+0195:     # assert all features have the same shape except for the last dimension
+0197:         "All features must have the same shape except for the last dimension"
+0199:     sample['robot_features'] = np.concatenate(feat_list, axis=-1)  # (T, NR, D)
+0202:     # gather scene features - only compute for first timestep (t=0) for memory efficiency
+0203:     # scene_features will be (1, NS, D) which can be expanded to (T, NS, D) if needed
+0206:     for feat_name in scene_features:
+0208:             if has_bimanual_robot:
+0210:                 gripper_open_all = _allocate_bimanual_features(sample, keys, 2, has_bimanual_robot)
+0215:         elif feat_name == 'dist2robot':
+0216:             assert random_context_mode == 'fixed', (
+0217:                 "the current implementation of dist2robot is only supported for fixed context mode"
+0219:             assert all_dists is not None, "dist2robot is needed but robot relations were not precomputed"
+0220:             # Aggregate dist2robot across all timesteps
+0232:     # assert all features have the same shape except for the last dimension
+0234:         "All scene features must have the same shape except for the last dimension"
+0236:     sample['scene_features'] = np.concatenate(feat_list, axis=-1)  # (1, NS, D)
+0237:     return sample
+0240: def _get_robot_flows(sample, robot_sampler, max_robot_points: int, domain: str,
+0243:         return _get_robot_flows_behavior(sample, robot_sampler, max_robot_points, gripper_filter, seed=seed)
+0245:         return _get_robot_flows_droid(sample, robot_sampler, max_robot_points, seed=seed)
+0254:         return sample
+0266:         return cleaned_sample
+0279:     return cleaned_sample
+0285:     T = sample['scene_flows'].shape[0]
+0289:         return np.tile(np.array([0, 0, 0, 0, 0, 0, 1], dtype=np.float32)[None, :], (T, 1))
+0292:         return np.zeros((T, 1), dtype=np.float32)
+0331:     return sample
+0334: def _get_robot_flows_behavior(sample, robot_sampler: TorchRobotSampler, max_robot_points: int,
+0337:     Get robot flows for behavior domain using the robot sampler.
+0339:     # Presample robot points with gripper filtering
+0340:     robot_sampler.presample(max_robot_points, gripper_filter=gripper_filter, seed=seed)
+0342:     # Convert joint positions to the format expected by GPU robot sampler
+0349:     effective_joint_names = [name for name in robot_sampler.joint_names if name in name_to_idx]
+0351:         f"No matching joint names found between robot_sampler ({robot_sampler.joint_names}) and saved data ({sample['joint_names']}). "
+0356:     # Generate robot points in robot frame
+0357:     robot_flows, robot_colors, robot_normals = robot_sampler.compute_points(joint_dict)
+0359:     # Transform robot points to world frame using base pose if available
+0362:     robot_flows = robot_flows.cpu().numpy()  # (T, N, 3) in robot/base frame
+0363:     robot_normals = robot_normals.cpu().numpy()  # (T, N, 3) in robot/base frame
+0364:     robot_colors = robot_colors.cpu().numpy()
+0365:     # Apply per-frame rigid transform: for each t, apply T_b[t] to robot_flows[t]
+0366:     ones = np.ones(robot_flows.shape[:-1] + (1,), dtype=robot_flows.dtype)  # (T, N, 1)
+0367:     pts_h = np.concatenate([robot_flows, ones], axis=-1)  # (T, N, 4)
+0369:     robot_flows = np.einsum('tij,tkj->tki', T_b, pts_h)[..., :3]
+0372:     robot_normals = np.einsum('tij,tkj->tki', R_b, robot_normals)
+0374:     # Convert colors to float32 [0,1]
+0375:     if robot_colors.dtype == np.uint8:
+0376:         robot_colors = robot_colors.astype(np.float32) / 255.0
+0378:     # Store robot data
+0379:     robot_data = {
+0380:         'robot_flows': robot_flows,
+0381:         'robot_normals': robot_normals,
+0382:         'robot_colors': robot_colors,
+0388:             robot_data[key] = sample[key]
+0390:     return robot_data
+0393: def _get_robot_flows_droid(sample, robot_sampler: TorchRobotSampler, max_robot_points: int,
+0396:     Get robot flows for droid domain using the robot sampler.
+0398:     robot_sampler.presample(max_robot_points, seed=seed)
+0400:     device = robot_sampler.device
+0401:     dtype = robot_sampler.dtype
+0406:     missing = [name for name in expected_joints if name not in robot_sampler.joint_names]
+0409:     if 'finger_joint' not in robot_sampler.joint_names:
+0410:         raise KeyError("Expected 'finger_joint' in URDF for Robotiq gripper")
+0415:     joint_dict.update(build_robotiq_joint_dict(gripper_positions, robot_sampler.joint_names))
+0417:     robot_flows, robot_colors, robot_normals = robot_sampler.compute_points(joint_dict)
+0418:     robot_flows = robot_flows.cpu().numpy()
+0419:     robot_normals = robot_normals.cpu().numpy()
+0420:     robot_colors = robot_colors.cpu().numpy()
+0422:     robot_data = {
+0423:         'robot_flows': robot_flows,
+0424:         'robot_normals': robot_normals,
+0425:         'robot_colors': robot_colors,
+0430:             robot_data[clean_key] = sample[key]
+0431:     return robot_data
+0438:     "_allocate_bimanual_features",
+0439:     "gather_features",
+0440:     "_get_robot_flows",
+0443:     "_get_robot_flows_behavior",
+0444:     "_get_robot_flows_droid",
+
+
+==================== pointworld/losses.py ====================
+
+----- context around line 253: def loss_fn( -----
+0218:     #  Filtered metrics (eval only)                                      #
+0219:     # ------------------------------------------------------------------ #
+0220:     if (not training) and ("scene_filter_mask" in data_dict):
+0221:         conf_seed = data_dict.get("confidence_seed", None)
+0222:         if conf_seed is not None:
+0223:             if isinstance(conf_seed, torch.Tensor):
+0224:                 if conf_seed.numel() == 1:
+0225:                     seed_val = int(conf_seed.item())
+0226:                 else:
+0227:                     unique = torch.unique(conf_seed.detach().view(-1))
+0228:                     assert unique.numel() == 1, "Mixed confidence seeds detected in batch"
+0229:                     seed_val = int(unique.item())
+0230:             else:
+0231:                 seed_val = int(conf_seed)
+0232:             assert seed_val == int(model.args.seed), (
+0233:                 f"Confidence seed mismatch: file seed={seed_val}, args.seed={model.args.seed}"
+0234:             )
+0235: 
+0236:         l2_full = torch.norm(output_scene_flows - gt_scene_flows, dim=-1)  # (B,T,Ns)
+0237: 
+0238:         filt = data_dict["scene_filter_mask"].to(l2_full.device).bool()
+0239:         valid = filt & pred_exists_supervised
+0240: 
+0241:         def _masked_mean(x, m):
+0242:             if m.any():
+0243:                 return x[m].mean().item()
+0244:             return float("nan")
+0245: 
+0246:         log_dict["filtered_l2/mean"] = _masked_mean(l2_full, valid)
+0247:         log_dict["filtered_l2_moved/mean"] = _masked_mean(l2_full, valid & moved)
+0248:         log_dict["filtered_l2_static/mean"] = _masked_mean(l2_full, valid & static)
+0249: 
+0250:     return total_loss, log_dict
+0251: 
+0252: 
+0253: def loss_fn(
+0254:     model,
+0255:     outputs,
+0256:     data_dict,
+0257:     training: bool,
+0258:     var_floor: float,
+0259:     var_ceiling: float,
+0260:     sim_domain_keywords: list[str],
+0261:     sim_var_const: float,
+0262:     uncertainty_logvar_weight: float,
+0263: ):
+0264:     def _compute_loss():
+0265:         return internal_loss_fn(
+0266:             model,
+0267:             outputs,
+0268:             data_dict,
+0269:             training,
+0270:             var_floor=var_floor,
+0271:             var_ceiling=var_ceiling,
+0272:             sim_domain_keywords=sim_domain_keywords,
+0273:             sim_var_const=sim_var_const,
+0274:             uncertainty_logvar_weight=uncertainty_logvar_weight,
+0275:         )
+0276: 
+0277:     return safe_loss_computation(
+0278:         _compute_loss,
+0279:         f"loss computation (training={training})",
+0280:     )
+
+----- important lines -----
+0028:     pred_exists_supervised,
+0034:     # Standard continuous prediction loss
+0062:     return total_loss, per_point_loss
+0068:     output_flows,
+0069:     gt_flows,
+0074:     pred_exists_supervised,
+0076:     pred_norm,
+0080:     l2 = torch.norm(output_flows - gt_flows, dim=-1)  # (B,T,NS)
+0088:         pred_exists_supervised,
+0091:         pred_norm,
+0096:     return metrics
+0101:     outputs,
+0113:     output_scene_flows = outputs["scene_flows"]  # (B,T,NS,3)
+0114:     gt_scene_flows = data_dict["gt_scene_flows"]  # (B,T,NS,3)
+0119:     gt_target = data_dict["gt_scene_flows_relative"]
+0120:     output_norm = outputs["scene_relative_norm"]
+0123:     log_var = outputs["log_var"]
+0125:     moved = data_dict["scene_moved_mask"].squeeze(-1).bool()
+0126:     static = data_dict["scene_static_mask"].squeeze(-1).bool()
+0127:     context = data_dict["scene_context_mask"].squeeze(-1).bool()
+0128:     exists = data_dict["scene_exists"].squeeze(-1).bool()
+0129:     supervised = data_dict["scene_supervised_mask"].squeeze(-1).bool()
+0130:     pred = ~context
+0131:     pred_exists_supervised = pred & exists & supervised
+0161:         return _log_var.clamp(min=s_min, max=s_max)
+0171:         pred_exists_supervised,
+0179:         output_scene_flows,
+0180:         gt_scene_flows,
+0185:         pred_exists_supervised,
+0187:         outputs["pred"],
+0198:         output_scene_flows,
+0199:         gt_scene_flows,
+0204:         pred_exists_supervised,
+0208:         outputs["pred"],
+0220:     if (not training) and ("scene_filter_mask" in data_dict):
+0228:                     assert unique.numel() == 1, "Mixed confidence seeds detected in batch"
+0236:         l2_full = torch.norm(output_scene_flows - gt_scene_flows, dim=-1)  # (B,T,Ns)
+0238:         filt = data_dict["scene_filter_mask"].to(l2_full.device).bool()
+0239:         valid = filt & pred_exists_supervised
+0243:                 return x[m].mean().item()
+0244:             return float("nan")
+0250:     return total_loss, log_dict
+0253: def loss_fn(
+0255:     outputs,
+0265:         return internal_loss_fn(
+0267:             outputs,
+0277:     return safe_loss_computation(
+
+
+==================== pointworld/metrics.py ====================
+
+----- important lines -----
+0020:     return {k: float("nan") for k in template_keys}
+0030:     pred_exists_supervised,
+0033:     pred_norm,
+0037:     assert pred_norm is not None
+0043:     num_valid_supervision = pred_exists_supervised.sum().float()
+0044:     num_moved = (moved_mask & pred_exists_supervised).sum().float()
+0045:     num_static = (static_mask & pred_exists_supervised).sum().float()
+0058:     #  L2 position errors and prediction magnitude statistics            #
+0072:     _safe_stat(l2, moved_mask & pred_exists_supervised, "l2_moved")
+0073:     _safe_stat(l2, static_mask & pred_exists_supervised, "l2_static")
+0074:     _safe_stat(l2, pred_exists_supervised, "l2")
+0075:     _safe_stat(pred_norm, pred_exists_supervised, "pred", max_min=True)
+0076:     _safe_stat(pred_norm, pred_exists_supervised & moved_mask, "pred_moved", max_min=True)
+0077:     _safe_stat(pred_norm, pred_exists_supervised & static_mask, "pred_static", max_min=True)
+0083:     mask_flat = pred_exists_supervised.view(-1)
+0107:     conf = conf_flat.view_as(pred_exists_supervised)
+0117:     _safe_stat(l2, moved_mask & pred_exists_supervised & conf_mask, "l2_moved_conf")
+0118:     _safe_stat(l2, static_mask & pred_exists_supervised & conf_mask, "l2_static_conf")
+0119:     _safe_stat(l2, pred_exists_supervised & conf_mask, "l2_conf")
+0130:     metrics["supervised_percentage"] = num_valid_supervision.item() / l2.numel()
+0132:     return metrics
+0140:     output_scene_flows,
+0141:     gt_scene_flows,
+0146:     pred_exists_supervised,
+0150:     pred_norm,
+0164:                 output_scene_flows[idx],
+0165:                 gt_scene_flows[idx],
+0170:                 pred_exists_supervised[idx],
+0172:                 pred_norm[idx],
+0178:     return log_dict
+
+
+==================== visualization/prediction_viz/sample.py ====================
+
+----- important lines -----
+0024: from ..viser_tools.robot_state_adapter import RobotKinematics, parse_robot_kinematics
+0031: class PredictionVisualizerSample:
+0035:     scene_prediction: Optional[np.ndarray]
+0036:     scene_ground_truth: np.ndarray
+0037:     scene_colors: Optional[np.ndarray]
+0038:     scene_exists: np.ndarray
+0039:     scene_supervised_mask: np.ndarray
+0040:     # Robot state (generic)
+0041:     robot_flows: Optional[np.ndarray]
+0042:     robot_exists: np.ndarray
+0056: class PredictionVisualizerLiveSession:
+0101:     predictions: Optional[Dict[str, np.ndarray]] = None,
+0102: ) -> PredictionVisualizerSample:
+0155:     # Normalize robot kinematics across domains (Panda/droid vs R1Pro/behavior)
+0156:     kin: RobotKinematics = parse_robot_kinematics(sample_dict)
+0158:     gt_scene = _ensure_float_array(sample_dict["gt_scene_flows"]) if "gt_scene_flows" in sample_dict else _ensure_float_array(sample_dict["scene_flows"])
+0159:     pred_scene = None
+0160:     if predictions is not None and "scene_flows" in predictions:
+0161:         pred_scene = _ensure_float_array(predictions["scene_flows"])
+0163:     scene_colors: Optional[np.ndarray]
+0164:     if "scene_colors" in sample_dict:
+0165:         scene_colors_raw = np.asarray(sample_dict["scene_colors"])  # preserve dtype for u8
+0166:         if scene_colors_raw.ndim == 2:
+0167:             if scene_colors_raw.shape[1] != 3:
+0168:                 raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0169:             scene_colors = scene_colors_raw.astype(np.uint8, copy=False)
+0170:         elif scene_colors_raw.ndim == 3:
+0171:             if scene_colors_raw.shape[2] != 3:
+0172:                 raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0173:             scene_colors = scene_colors_raw.astype(np.uint8, copy=False)
+0175:             raise ValueError("scene_colors must have shape (N,3) or (T,N,3)")
+0177:         # Fall back to extracting RGB from scene_features channels 3:6
+0178:         if "scene_features" not in sample_dict:
+0179:             raise KeyError("Sample must include either 'scene_colors' or 'scene_features' (with RGB in channels 3:6)")
+0180:         feats = np.asarray(sample_dict["scene_features"])  # keep original dtype to infer range
+0183:                 raise ValueError("scene_features last dim < 6; cannot extract RGB at 3:6")
+0187:                 raise ValueError("scene_features last dim < 6; cannot extract RGB at 3:6")
+0190:             raise ValueError("scene_features must have shape (N,F) or (T,N,F)")
+0195:             raise ValueError("scene_features RGB channels invalid (non-finite or non-positive)")
+0200:         scene_colors = rgb_u8
+0202:     robot_flows = None
+0203:     if "robot_flows" in sample_dict:
+0204:         robot_flows = _ensure_float_array(sample_dict["robot_flows"])
+0207:     if "scene_exists" not in sample_dict:
+0208:         raise KeyError("Sample must include 'scene_exists' mask from custom_collate_fn")
+0209:     if "robot_exists" not in sample_dict:
+0210:         raise KeyError("Sample must include 'robot_exists' mask from custom_collate_fn")
+0211:     if "scene_supervised_mask" not in sample_dict:
+0212:         raise KeyError("Sample must include 'scene_supervised_mask' to drop unsupervised points")
+0220:             return np.broadcast_to(mm, (expected_T, expected_N)).copy()
+0224:             return m.astype(bool)
+0227:     T = gt_scene.shape[0]
+0228:     N = gt_scene.shape[1]
+0229:     scene_exists = _normalize_mask_time(sample_dict["scene_exists"], T, N, "scene_exists")
+0230:     robot_N = robot_flows.shape[1] if robot_flows is not None else 0
+0231:     robot_exists = _normalize_mask_time(sample_dict["robot_exists"], T, robot_N, "robot_exists") if robot_N > 0 else np.zeros((T, 0), dtype=bool)
+0232:     scene_supervised_mask = _normalize_mask_time(sample_dict["scene_supervised_mask"], T, N, "scene_supervised_mask")
+0266:     return PredictionVisualizerSample(
+0270:         scene_prediction=pred_scene,
+0271:         scene_ground_truth=gt_scene,
+0272:         scene_colors=scene_colors,
+0273:         scene_exists=scene_exists,
+0274:         scene_supervised_mask=scene_supervised_mask,
+0275:         robot_flows=robot_flows,
+0276:         robot_exists=robot_exists,
+0290:     "PredictionVisualizerSample",
+0291:     "PredictionVisualizerLiveSession",
+
+
+==================== visualization/prediction_viz/visualizer.py ====================
+
+----- important lines -----
+0031:     robot_clearance_mask,
+0033: from ..viser_flow.robot_sampler_lite import get_mesh_stable_id
+0034: from ..viser_flow.robot_flow import RobotFlow
+0035: from ..viser_flow.scene_builder import SceneBuilder
+0036: from ..viser_flow.timeline import (
+0037:     FlowTimeline,
+0040:     build_rainbow_flow_timeline,
+0041:     build_constant_flow_timeline,
+0044: from ..viser_flow.upsampling import (
+0050: from .config import PredictionVisualizerConfig
+0051: from .sample import PredictionVisualizerSample, PredictionVisualizerLiveSession
+0060: class PredictionVisualizer:
+0063:         config: PredictionVisualizerConfig,
+0069:         if not self._urdf_path.exists():
+0071:         # Built-in per-domain URDF mapping to support mixed-domain batches.
+0080:         return str(self._config.viewer_host), int(self._config.viewer_port)
+0082:     def _resolve_urdf_path(self, sample: "PredictionVisualizerSample") -> Path:
+0087:                 # Only return if path exists, else fall back
+0089:                 if p.exists():
+0090:                     return p
+0091:         return self._urdf_path
+0109:             return [round(float(x), 8) for x in v.reshape(3)]
+0122:         return "### Viewer camera pose\n```json\n" + snippet + "\n```"
+0126:         live_session: PredictionVisualizerLiveSession,
+0130:             return
+0178:     def _build_robot_flows(
+0180:         sample: PredictionVisualizerSample,
+0182:     ) -> Tuple[RobotFlow, RobotFlow, list[list[trimesh.Trimesh]]]:
+0183:         # Unified entry: build flows/overlays using whatever state is available.
+0185:         # that uses (joint_names, joint_positions_full, base_pose) and sample.robot_flows.
+0186:         from ..viser_tools.robot_overlays import build_robot_flows as _build
+0189:         return _build(
+0192:             total_samples=int(self._config.robot_samples),
+0193:             min_samples_per_mesh=int(self._config.robot_min_samples),
+0194:             magenta_blend=float(self._config.robot_magenta_blend),
+0203:             robot_flows=sample.robot_flows,
+0208:         sample: PredictionVisualizerSample,
+0211:         live_session: Optional[PredictionVisualizerLiveSession] = None,
+0214:             return self._visualize_impl(
+0221:             print("[prediction_visualizer] KeyboardInterrupt — skipping current sample.")
+0222:             return {"live_session": live_session}
+0227:         sample: PredictionVisualizerSample,
+0230:         live_session: Optional[PredictionVisualizerLiveSession],
+0237:                 return cam
+0258:             return CameraObservation(
+0270:             scene_point_size = float(self._config.behavior_scene_point_size)
+0271:             robot_point_size = float(self._config.behavior_robot_point_size)
+0275:             scene_point_size = float(self._config.droid_scene_point_size)
+0276:             robot_point_size = float(self._config.droid_robot_point_size)
+0282:         # Dynamic workspace bounds from scene flows over all timesteps (world frame)
+0283:         exists_mask_all = sample.scene_exists.astype(bool)
+0284:         pts_all = np.asarray(sample.scene_ground_truth, dtype=np.float32)
+0286:             raise ValueError("scene_ground_truth must have shape (T, N, 3)")
+0287:         if exists_mask_all.shape != pts_all.shape[:2]:
+0288:             raise ValueError("scene_exists must match scene_ground_truth shape (T, N)")
+0289:         if not np.any(exists_mask_all):
+0290:             raise ValueError("No valid scene points to compute dynamic bounds")
+0291:         pts_valid = pts_all[exists_mask_all]
+0302:         background_points, background_colors = merge_camera_point_cloud(
+0306:             include_out_of_bounds=self._config.include_out_of_bounds_points,
+0309:         num_frames = int(sample.scene_ground_truth.shape[0])
+0312:         robot_flow, full_flow, clearance_meshes = self._build_robot_flows(sample, overlay_indices)
+0332:             apply_to_trajectories = sample.robot_flows is None or not np.asarray(sample.robot_flows).size
+0333:             if apply_to_trajectories and robot_flow.trajectories.size:
+0334:                 robot_flow.trajectories = (
+0335:                     np.einsum("ij,tkj->tki", R, robot_flow.trajectories).astype(np.float32)
+0338:             if robot_flow.overlay_meshes:
+0339:                 for parts in robot_flow.overlay_meshes:
+0342:             if full_flow.overlay_meshes:
+0343:                 for parts in full_flow.overlay_meshes:
+0351:         if robot_flow.overlay_meshes:
+0352:             robot_flow.overlay_opacities = [1.0 for _ in robot_flow.overlay_meshes]
+0353:         if full_flow.overlay_meshes:
+0354:             full_flow.overlay_opacities = [0.5 for _ in full_flow.overlay_meshes]
+0356:         if self._config.robot_magenta_blend > 0.0:
+0358:             apply_magenta_blend(robot_flow, float(self._config.robot_magenta_blend))
+0360:         robot_tracks = None
+0361:         if sample.robot_flows is not None and np.asarray(sample.robot_flows).size:
+0362:             robot_tracks = _ensure_float_array(sample.robot_flows)
+0363:             if robot_tracks.ndim != 3 or robot_tracks.shape[-1] != 3:
+0364:                 raise ValueError("robot_flows must have shape (T, N, 3)")
+0365:             robot_flow.trajectories = robot_tracks.astype(np.float32, copy=False)
+0367:             robot_tracks = robot_flow.trajectories
+0369:         # Robot mask: require existence across all timesteps for flow
+0370:         if robot_tracks.size:
+0371:             if sample.robot_exists.ndim != 2 or sample.robot_exists.shape[0] != robot_tracks.shape[0] or sample.robot_exists.shape[1] != robot_tracks.shape[1]:
+0372:                 raise ValueError("robot_exists (T,N) mismatch with robot_flows")
+0373:             robot_all_mask = sample.robot_exists.all(axis=0)
+0374:             if np.any(~robot_all_mask):
+0375:                 robot_tracks = robot_tracks[:, robot_all_mask, :]
+0376:                 robot_flow.trajectories = robot_tracks
+0377:                 robot_exists_current = sample.robot_exists[:, robot_all_mask]
+0379:                 robot_exists_current = sample.robot_exists
+0381:             robot_exists_current = sample.robot_exists
+0383:         # New background filtering: keep only voxels that contain at least one scene point at t=0
+0385:         p0 = sample.scene_ground_truth[0]
+0386:         exists0 = sample.scene_exists[0]
+0393:         background_points, background_colors = _filter_background_to_point_voxels(
+0394:             background_points,
+0395:             background_colors,
+0397:             exists0,
+0403:         filter_to_gripper_meshes(robot_flow)
+0405:         # Remove robot points from background using clearance meshes (first overlay frame)
+0406:         if clearance_meshes and background_points.size:
+0409:                 # Domain-specific robot clearance (configurable)
+0410:                 eff_clearance = (float(self._config.behavior_robot_point_clearance) if ("behavior" in dom) else float(self._config.droid_robot_point_clearance))
+0411:                 keep_mask = robot_clearance_mask(
+0412:                     background_points,
+0416:                 if np.asarray(keep_mask).dtype == bool and keep_mask.shape[0] == background_points.shape[0]:
+0417:                     background_points = background_points[keep_mask]
+0418:                     background_colors = background_colors[keep_mask]
+0420:         # Note: 2D mask-based culling of background points is disabled to match
+0423:         # Build base colors (T, N, 3)
+0424:         Tn, Nn = sample.scene_exists.shape
+0425:         base_colors_T: Optional[np.ndarray] = None
+0426:         if sample.scene_colors is not None:
+0427:             cols = np.asarray(sample.scene_colors)
+0430:                     raise ValueError("scene_colors last dim must be 3")
+0438:                 base_colors_T = np.broadcast_to(cols2[None, ...], (Tn, Nn, 3)).copy().astype(np.uint8)
+0441:                     raise ValueError("scene_colors expected last dim 3 (RGB)")
+0446:                     # Broadcast single-frame colors across time
+0449:                     raise ValueError(f"scene_colors time dimension mismatch; expected T={Tn}, got {Tcols}")
+0451:                     base_colors_T = cols.astype(np.uint8, copy=False)
+0454:                     base_colors_T = np.concatenate([cols, pad], axis=1).astype(np.uint8, copy=False)
+0456:                     base_colors_T = cols[:, :Nn, :].astype(np.uint8, copy=False)
+0458:                 raise ValueError("scene_colors must be (N,3) or (T,N,3)")
+0460:             base_colors_T = np.zeros((Tn, Nn, 3), dtype=np.uint8)
+0463:         exists_mask = sample.scene_exists.astype(bool)
+0464:         supervised_mask = sample.scene_supervised_mask.astype(bool)
+0465:         pred_positions = sample.scene_prediction.astype(np.float32) if sample.scene_prediction is not None else None
+0466:         if pred_positions is not None and pred_positions.shape[:2] != (Tn, Nn):
+0467:             raise ValueError("scene_prediction shape mismatch with ground truth")
+0468:         gt_positions = sample.scene_ground_truth.astype(np.float32)
+0470:         # Green-tinted GT colors for unsupervised at each timestep
+0471:         gt_colors_tinted = blend_with_green(
+0472:             base_colors_T,
+0473:             ~supervised_mask,
+0478:         coarse_pred_tl: Optional[PointTimeline] = None
+0479:         if pred_positions is not None:
+0480:             coarse_pred_tl = build_point_timeline(pred_positions, base_colors_T, exists_mask)
+0481:         coarse_gt_tl = build_point_timeline(gt_positions, gt_colors_tinted, exists_mask)
+0483:         # Flow timelines (rainbow for both pred and GT)
+0484:         if pred_positions is not None:
+0485:             # For behavior, mirror GT logic: only fully supervised points contribute to flows
+0487:                 gt_fully_supervised_tmp = supervised_mask.all(axis=0)
+0488:                 if np.any(gt_fully_supervised_tmp):
+0489:                     flow_pred_tl = build_rainbow_flow_timeline(
+0490:                         pred_positions[:, gt_fully_supervised_tmp, :],
+0491:                         exists_mask[:, gt_fully_supervised_tmp],
+0492:                         colormap=lambda u: __import__("matplotlib").cm.get_cmap(self._config.flow_colormap)(u),
+0493:                         min_brightness=float(self._config.min_flow_brightness),
+0496:                     flow_pred_tl = FlowTimeline.empty(Tn)
+0498:                 flow_pred_tl = build_rainbow_flow_timeline(
+0499:                     pred_positions,
+0500:                     exists_mask,
+0501:                     colormap=lambda u: __import__("matplotlib").cm.get_cmap(self._config.flow_colormap)(u),
+0502:                     min_brightness=float(self._config.min_flow_brightness),
+0505:             flow_pred_tl = FlowTimeline.empty(Tn)
+0506:         # Use the dataset-provided supervision for both domains: only fully-supervised points render GT flows.
+0507:         gt_fully_supervised = supervised_mask.all(axis=0)
+0508:         if np.any(gt_fully_supervised):
+0509:             flow_gt_tl = build_rainbow_flow_timeline(
+0510:                 gt_positions[:, gt_fully_supervised, :],
+0511:                 exists_mask[:, gt_fully_supervised],
+0512:                 colormap=lambda u: __import__("matplotlib").cm.get_cmap(self._config.flow_colormap)(u),
+0513:                 min_brightness=float(self._config.min_flow_brightness),
+0516:             flow_gt_tl = FlowTimeline.empty(Tn)
+0518:         # Robot flow timeline (constant color) and optional robot point timeline
+0519:         robot_flow_tl: FlowTimeline = FlowTimeline.empty(Tn)
+0520:         robot_flows_tl: Optional[PointTimeline] = None
+0521:         if robot_tracks is not None and robot_tracks.size:
+0522:             tracks_for_lines = np.asarray(robot_tracks, dtype=np.float32)
+0523:             robot_flow_tl = build_constant_flow_timeline(
+0525:                 robot_exists_current.astype(bool),
+0527:                 color_rgb=self._config.robot_color_rgb,
+0528:                 min_brightness=float(self._config.min_robot_transparency),
+0532:             robot_colors_T = np.broadcast_to(mag[None, ...], (Tn, Nr, 3)).copy()
+0533:             robot_flows_tl = build_point_timeline(tracks_for_lines, robot_colors_T, robot_exists_current.astype(bool))
+0537:             background_points,
+0538:             background_colors,
+0540:             exists_mask,
+0543:         upsample_pred_tl: Optional[PointTimeline] = None
+0544:         if pred_positions is not None:
+0545:             upsample_pred_tl = current_assignment.build_timeline(
+0546:                 pred_positions,
+0547:                 exists_mask,
+0548:                 supervised=None,
+0552:             exists_mask,
+0553:             supervised=supervised_mask,
+0569:         scene_builder = SceneBuilder(
+0570:             point_size=float(scene_point_size),
+0571:             scene_line_width=float(self._config.scene_line_width),
+0572:             robot_line_width=float(self._config.robot_line_width),
+0584:             "scene_points": int(background_points.shape[0]),
+0585:             "robot_samples": int(robot_flow.num_points),
+0592:         live_session_obj: Optional[PredictionVisualizerLiveSession] = None
+0596:             builder_handles = scene_builder.populate_existing(
+0598:                 scene_points=background_points,
+0599:                 scene_colors=background_colors,
+0600:                 scene_flow_points=np.empty((0, 2, 3), dtype=np.float32),
+0601:                 scene_flow_colors=np.empty((0, 2, 3), dtype=np.uint8),
+0602:                 robot_flow_points=np.empty((0, 2, 3), dtype=np.float32),
+0603:                 robot_flow_colors=np.empty((0, 2, 3), dtype=np.uint8),
+0618:                     coarse_pred_tl=coarse_pred_tl,
+0620:                     upsample_pred_tl=upsample_pred_tl,
+0622:                     flow_pred_tl=flow_pred_tl,
+0623:                     flow_gt_tl=flow_gt_tl,
+0624:                     robot_flow_tl=robot_flow_tl,
+0625:                     robot_flows_tl=robot_flows_tl,
+0626:                     gripper_overlays=robot_flow.overlay_meshes or [],
+0627:                     full_overlays=full_flow.overlay_meshes or [],
+0628:                     default_gt_checked=(pred_positions is None),
+0629:                     exists_mask=exists_mask,
+0630:                     pred_positions_orig=pred_positions,
+0631:                     scene_point_size=scene_point_size,
+0632:                     robot_point_size=robot_point_size,
+0634:             live_session.builder = scene_builder
+0640:                 live_server, stopper, builder_handles = scene_builder.launch_interactive(
+0641:                     scene_points=background_points,
+0642:                     scene_colors=background_colors,
+... truncated ...
+
+
+==================== visualization/viser_flow/scene_builder.py ====================
+
+----- important lines -----
+0031: class SceneBuilder:
+0035:         scene_line_width: float = 1.6,
+0036:         robot_line_width: float = 2.2,
+0046:         self._scene_line_width = float(scene_line_width)
+0047:         self._robot_line_width = float(robot_line_width)
+0058:     def _add_scene_background(
+0061:         points: np.ndarray,
+0062:         colors: np.ndarray,
+0065:         if points.size == 0:
+0066:             return None
+0071:             if colors.shape[-1] != 3:
+0072:                 raise ValueError(f"background colors must be RGB (N,3), got shape {colors.shape}")
+0073:             # Override background point colors entirely.
+0074:             colors = np.empty_like(colors, dtype=np.uint8)
+0075:             colors[:, 0] = int(r)
+0076:             colors[:, 1] = int(g)
+0077:             colors[:, 2] = int(b)
+0078:         # Dim background colors to improve contrast with overlays
+0079:         if colors.shape[-1] == 3 and self._background_dimness > 0.0:
+0081:             colors = (colors.astype(np.float32) * dim).astype(np.uint8)
+0082:         return server.scene.add_point_cloud(
+0083:             "scene/background",
+0084:             points=points.astype(np.float32),
+0085:             colors=colors.astype(np.uint8),
+0092:     def _add_scene_flow(
+0094:         points: np.ndarray,
+0095:         colors: np.ndarray,
+0098:         if points.size == 0:
+0099:             return
+0100:         server.scene.add_line_segments(
+0101:             "scene/flow",
+0102:             points=points.astype(np.float32),
+0103:             colors=colors.astype(np.uint8),
+0133:         colors = np.array(
+0142:             handle = server.scene.add_line_segments(
+0144:                 points=segments,
+0145:                 colors=colors,
+0149:             return None
+0150:         return handle
+0153:     def _add_robot_flow(server: viser.ViserServer, points: np.ndarray, colors: np.ndarray, line_width: float) -> None:
+0154:         if points.size == 0:
+0155:             return
+0156:         server.scene.add_line_segments(
+0157:             "robot/flow",
+0158:             points=points.astype(np.float32),
+0159:             colors=colors.astype(np.uint8),
+0170:             return []
+0182:         return list(handles_map.values())
+0186:         server.scene.enable_default_lights()
+0187:         server.scene.world_axes.visible = False
+0189:     def _populate_scene(
+0192:         scene_points: np.ndarray,
+0193:         scene_colors: np.ndarray,
+0194:         scene_flow_points: np.ndarray,
+0195:         scene_flow_colors: np.ndarray,
+0196:         robot_flow_points: np.ndarray,
+0197:         robot_flow_colors: np.ndarray,
+0216:                 server.scene.set_background_image(bg, format="png")
+0221:             server.scene.set_up_direction((self._initial_cam_up[0], self._initial_cam_up[1], self._initial_cam_up[2]))
+0224:         server.scene.world_axes.visible = False
+0238:         background_handle = self._add_scene_background(server, scene_points, scene_colors, self._point_size)
+0244:         self._add_scene_flow(server, scene_flow_points, scene_flow_colors, self._scene_line_width)
+0245:         self._add_robot_flow(server, robot_flow_points, robot_flow_colors, self._robot_line_width)
+0251:                 f"- **Scene points**: {metadata.get('scene_points', '?')}",
+0252:                 f"- **Robot samples**: {metadata.get('robot_samples', '?')}",
+0267:         return gui_handles
+0271:             return img
+0275:             return img
+0279:         return resized
+0284:             return handles
+0295:         return handles
+0299:             return np.zeros((1, 1, 3), dtype=np.uint8)
+0317:         return depth_color
+0321:         scene_points: np.ndarray,
+0322:         scene_colors: np.ndarray,
+0323:         scene_flow_points: np.ndarray,
+0324:         scene_flow_colors: np.ndarray,
+0325:         robot_flow_points: np.ndarray,
+0326:         robot_flow_colors: np.ndarray,
+0340:         gui_handles = self._populate_scene(
+0342:             scene_points,
+0343:             scene_colors,
+0344:             scene_flow_points,
+0345:             scene_flow_colors,
+0346:             robot_flow_points,
+0347:             robot_flow_colors,
+0363:         return server, stopper, gui_handles
+0368:         scene_points: np.ndarray,
+0369:         scene_colors: np.ndarray,
+0370:         scene_flow_points: np.ndarray,
+0371:         scene_flow_colors: np.ndarray,
+0372:         robot_flow_points: np.ndarray,
+0373:         robot_flow_colors: np.ndarray,
+0381:         server.scene.reset()
+0382:         return self._populate_scene(
+0384:             scene_points,
+0385:             scene_colors,
+0386:             scene_flow_points,
+0387:             scene_flow_colors,
+0388:             robot_flow_points,
+0389:             robot_flow_colors,
+
+
+========== Unique batch keys ==========
+robot_features
+scene_features
+
+
+========== Unique output keys ==========
+log_var
+pred
+scene_flows
+scene_relative_norm

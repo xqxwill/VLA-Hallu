@@ -1,0 +1,260 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import os
+import json
+import math
+import sys
+from pathlib import Path
+import numpy as np
+import torch
+from datetime import datetime
+from tqdm import tqdm
+
+from collections import Counter, defaultdict
+from typing import Dict
+
+from training.trainer import Trainer
+from pointworld.checkpoint_contract import (
+    apply_model_contract_to_args,
+    read_checkpoint_contract,
+    train_domains_from_data_contract,
+)
+from utils import resolve_default_robot_urdf
+from arguments import DOMAIN_TO_DATA_DIR
+from dataset_components.dataloader import build_dataloader
+from dataset_components.constants import RELEASE_EVAL_SPLITS
+from evaluation.metrics import _WeightedStat, _metric_base_name, _should_emit_detail
+from evaluation.meta import _EvaluationMetaAccumulator
+from evaluation.annotation import ConfidenceHelper
+
+class Tester(Trainer):
+    def __init__(self, args):
+        # Match dev eval numeric settings (train.py sets this in the dev repo).
+        torch.set_float32_matmul_precision("high")
+
+        os.environ["WANDB_MODE"] = "disabled"
+
+        self._allow_missing_confidence_mask = bool(args.allow_missing_confidence_mask)
+        self._eval_skip_viz = bool(args.eval_skip_viz)
+        self._eval_viz_num = int(args.eval_viz_num)
+
+        if not self._allow_missing_confidence_mask:
+            print("Overwriting seed for eval")
+            args.seed = 42
+
+        if args.distributed:
+            print("Warning: eval.py is non-DDP; setting distributed=False")
+            args.distributed = False
+
+        os.makedirs("eval_logs", exist_ok=True)
+        splits_tag = "+".join(RELEASE_EVAL_SPLITS)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        eval_dir = os.path.join(
+            "eval_logs",
+            f"{timestamp}-{args.eval_exp_name}-split={splits_tag}-seed={args.seed}"
+        )
+        os.makedirs(eval_dir, exist_ok=True)
+        print(f"Using eval dir: {eval_dir}")
+
+        assert args.model_path is not None or args.eval_exp_name is not None, "Provide --model_path or --eval_exp_name"
+        if args.eval_exp_name:
+            assert args.model_path is None, "Cannot specify both --eval_exp_name and --model_path"
+            local_model_path = os.path.join(args.log_dir, args.eval_exp_name, "model-last.pt")
+            assert os.path.exists(local_model_path), f"Model not found at {local_model_path}"
+            args.model_path = local_model_path
+
+        eval_domains_requested = list(args.domains)
+        if not eval_domains_requested:
+            raise ValueError("Evaluation requires at least one domain in --domains.")
+        eval_dir_overrides = dict(zip(eval_domains_requested, getattr(args, "data_dirs", [])))
+
+        def _resolve_eval_data_dir(dom: str) -> str:
+            if dom in eval_dir_overrides:
+                return eval_dir_overrides[dom]
+            if dom in DOMAIN_TO_DATA_DIR:
+                return DOMAIN_TO_DATA_DIR[dom]
+            valid = ", ".join(sorted(DOMAIN_TO_DATA_DIR.keys()))
+            raise KeyError(f"No dataset directory mapping for domain {dom}. Valid keys: {valid}")
+
+        self._preloaded_checkpoint = None
+
+        train_domains: list[str] = []
+        if args.model_path is not None:
+            try:
+                checkpoint_meta = torch.load(args.model_path, map_location="cpu", weights_only=False)
+            except Exception as exc:
+                raise RuntimeError(f"Failed to load checkpoint metadata from {args.model_path}: {exc}") from exc
+            self._preloaded_checkpoint = checkpoint_meta
+            context = f"evaluation checkpoint '{args.model_path}'"
+            model_contract, data_contract = read_checkpoint_contract(
+                checkpoint_meta, context=context
+            )
+            changed = apply_model_contract_to_args(
+                args,
+                model_contract,
+                context=context,
+                explicit_cli_dests=set(getattr(args, "_explicit_cli_dests", set())),
+            )
+            if changed:
+                print("Applied canonical checkpoint model_contract for evaluation model initialization.")
+            train_domains = train_domains_from_data_contract(data_contract, context=context)
+
+        if not train_domains:
+            raise RuntimeError("Checkpoint is missing training domains; cannot evaluate.")
+
+        missing_eval_domains = [dom for dom in eval_domains_requested if dom not in set(train_domains)]
+        if missing_eval_domains:
+            raise ValueError(
+                f"Eval domains {missing_eval_domains} not found in checkpoint domains {train_domains}."
+            )
+
+        eval_dir_map: dict[str, str] = {}
+        for dom in eval_domains_requested:
+            if dom in eval_dir_map:
+                raise ValueError(f"Duplicate eval domain requested: {dom}")
+            eval_dir_map[dom] = _resolve_eval_data_dir(dom)
+
+        args.domains = list(train_domains)
+        args.data_dirs = []
+        for dom in args.domains:
+            if dom in eval_dir_map:
+                args.data_dirs.append(eval_dir_map[dom])
+            else:
+                if dom not in DOMAIN_TO_DATA_DIR:
+                    valid = ", ".join(sorted(DOMAIN_TO_DATA_DIR.keys()))
+                    raise KeyError(
+                        f"No default dataset directory mapping for checkpoint domain {dom}. Valid keys: {valid}"
+                    )
+                args.data_dirs.append(DOMAIN_TO_DATA_DIR[dom])
+        self._sim_keywords = ["behavior"]
+
+        args.train_domains_for_eval = list(train_domains)
+        args.eval_domain_whitelist = list(eval_domains_requested)
+        args._eval_override_active = True
+
+        self._eval_domain_pairs = [(dom, eval_dir_map[dom]) for dom in eval_domains_requested]
+
+        self.eval_dir = eval_dir
+        super().__init__(args, inference_only=True, data_info_dict=None)
+
+        def _is_sim_domain(domain: str) -> bool:
+            dom = str(domain)
+            for kw in self._sim_keywords:
+                if kw and kw in dom:
+                    return True
+            return False
+
+        self.domain_to_dir = {
+            d: dd for d, dd in self._eval_domain_pairs if not _is_sim_domain(d)
+        }
+        self._confidence_helper = ConfidenceHelper(
+            self.args,
+            self.device,
+            self.domain_to_dir,
+            self._sim_keywords,
+            self._build_eval_loader,
+            self.model,
+        )
+
+    def try_to_get_checkpoint(self, save_dir, model_path=None):
+        if self._preloaded_checkpoint is not None:
+            checkpoint = self._preloaded_checkpoint
+            self._preloaded_checkpoint = None
+            return checkpoint
+        return super().try_to_get_checkpoint(save_dir, model_path)
+
+    # ----------------------------- helpers ----------------------------- #
+    def _build_eval_loader(self, split, enable_mask=False):
+        orig_eval_workers = self.args.eval_num_workers
+        self.args.eval_num_workers = self.args.num_workers
+        dl, info = build_dataloader(self.args, mode="test", rank=self.rank, world_size=self.world_size, override_splits=split)
+        self.args.eval_num_workers = orig_eval_workers
+        assert dl is not None, f"No dataloader for split {split}"
+        return dl, info
+
+    # ----------------------------- evaluation -------------------------- #
+    @torch.no_grad()
+    def _accumulate_metrics(self, dl, split, apply_confidence_mask=False):
+        self.model.eval()
+        metric_accumulators: dict[str, _WeightedStat] = defaultdict(_WeightedStat)
+        meta_acc = _EvaluationMetaAccumulator()
+        domains_set = set(str(d) for d in self.args.domains)
+        total = self.args.eval_num_batches if self.args.eval_num_batches > 0 else None
+        iterator = tqdm(dl, desc=f"Eval [{split}]", total=total)
+
+        conf_files = self._confidence_helper.open_conf_files(split, mode="r") if apply_confidence_mask else None
+        for i, batch in enumerate(iterator):
+            if total is not None and i >= total:
+                break
+            batch = {k: v.to(self.device, non_blocking=True) if isinstance(v, torch.Tensor) else v for k, v in batch.items()}
+
+            if apply_confidence_mask:
+                self._confidence_helper.inject_confidence_mask(batch, conf_files)
+
+            outputs = self.model(batch, training=False)
+            total_loss, loss_dict = self.model.loss_fn(outputs, batch, training=False)
+
+            domains_list = [str(d) for d in batch["__domain__"]]
+            domain_counts = Counter(domains_list)
+            batch_size = len(domains_list)
+
+            def _prepare_mask(tensor_name: str) -> torch.Tensor:
+                tensor = batch[tensor_name]
+                assert isinstance(tensor, torch.Tensor), f"Expected tensor for {tensor_name}"
+                tensor = tensor.to(torch.bool)
+                if tensor.dim() == 4 and tensor.shape[-1] == 1:
+                    tensor = tensor.squeeze(-1)
+                return tensor
+
+            scene_exists_mask = _prepare_mask("scene_exists")
+            robot_exists_mask = _prepare_mask("robot_exists")
+            context_mask = _prepare_mask("scene_context_mask")
+            supervised_mask = _prepare_mask("scene_supervised_mask")
+            pred_exists_mask = (~context_mask) & scene_exists_mask & supervised_mask
+
+            scene_counts_per_frame = scene_exists_mask.sum(dim=2)
+            robot_counts_per_frame = robot_exists_mask.sum(dim=2)
+            supervised_counts_per_frame = pred_exists_mask.sum(dim=2)
+
+            if apply_confidence_mask:
+                filter_mask = batch["scene_filter_mask"].to(torch.bool)
+                kept_counts_per_frame = (filter_mask & pred_exists_mask).sum(dim=2)
+                kept_counts_np = kept_counts_per_frame.detach().cpu().numpy()
+                supervised_counts_np = supervised_counts_per_frame.detach().cpu().numpy()
+                conf_total_np = supervised_counts_np
+            else:
+                kept_counts_np = None
+                conf_total_np = None
+                supervised_counts_np = supervised_counts_per_frame.detach().cpu().numpy()
+
+            scene_counts_np = scene_counts_per_frame.detach().cpu().numpy()
+            robot_counts_np = robot_counts_per_frame.detach().cpu().numpy()
+
+            meta_acc.update(
+                domains_list,
+                scene_counts_np,
+                robot_counts_np,
+                supervised_counts_np,
+                kept_counts_np,
+                conf_total_np,
+            )
+
+            for k, v in loss_dict.items():
+                value: float | None = None
+                if isinstance(v, torch.Tensor):
+                    if v.numel() == 1:
+                        scalar = float(v.item())
+                        if math.isfinite(scalar):

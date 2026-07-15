@@ -1,0 +1,10 @@
+{
+  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
+  "joint_positions": [10.9, -18.8, -23.0, -0.9, 50.8, -1.0],
+  "unit": "degree",
+  "tcp_pose": {
+    "position_mm": [273.1, 50.2, 72.1],
+    "rpy_degree": [179.6, 9.0, 12.5],
+    "frame": "xarm_base"
+  }
+}

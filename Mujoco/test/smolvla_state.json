@@ -1,0 +1,26 @@
+{
+  "coordinate_frame": "robot_base_link0",
+  "state_names": [
+    "x",
+    "y",
+    "z",
+    "roll",
+    "pitch",
+    "yaw",
+    "gripper"
+  ],
+  "state": [
+    0.5478296380924016,
+    0.3982117370207501,
+    0.2559803483538274,
+    -2.720187397864056,
+    -0.12746637561273833,
+    0.29070297554809343,
+    5.118753694680083e-05
+  ],
+  "units": {
+    "position": "meter",
+    "rotation": "radian",
+    "gripper": "meter"
+  }
+}

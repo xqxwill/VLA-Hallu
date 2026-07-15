@@ -1,0 +1,48 @@
+{
+  "cam0": {
+    "rgb": "cam0_rgb.png",
+    "depth": "cam0_depth.png",
+    "depth_dtype": "uint16",
+    "depth_scale": 0.001,
+    "depth_aligned_to_color": true,
+    "color": {
+      "width": 640,
+      "height": 480,
+      "fx": 607.0440063476562,
+      "fy": 606.90185546875,
+      "cx": 314.9056396484375,
+      "cy": 243.29226684570312
+    },
+    "depth_intrinsic": {
+      "width": 640,
+      "height": 480,
+      "fx": 386.36578369140625,
+      "fy": 386.36578369140625,
+      "cx": 322.7698059082031,
+      "cy": 237.6254119873047
+    }
+  },
+  "cam1": {
+    "rgb": "cam1_rgb.png",
+    "depth": "cam1_depth.png",
+    "depth_dtype": "uint16",
+    "depth_scale": 0.001,
+    "depth_aligned_to_color": true,
+    "color": {
+      "width": 640,
+      "height": 480,
+      "fx": 603.4336547851562,
+      "fy": 603.5935668945312,
+      "cx": 317.5604553222656,
+      "cy": 236.49574279785156
+    },
+    "depth_intrinsic": {
+      "width": 640,
+      "height": 480,
+      "fx": 379.07220458984375,
+      "fy": 379.07220458984375,
+      "cx": 319.1564025878906,
+      "cy": 238.51333618164062
+    }
+  }
+}
